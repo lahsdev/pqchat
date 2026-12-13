@@ -3,93 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PQChat - Public Quotum Chat</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>PQChat — Public Quotum Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #eef2f7;
-            --bg-sidebar-top: #1d4ed8;
-            --bg-sidebar-bot: #dbeafe;
-            --bg-topbar: #93c5fd;
+            --bg-canvas: #dfe6ef;
+            --bg-pattern: radial-gradient(#c5d1e0 1px, transparent 1px);
+            --header-top: linear-gradient(180deg, #6fa3ef 0%, #4b83d6 100%);
+            --brand-bg: linear-gradient(180deg, #4b83d6 0%, #2b5cab 100%);
+            --sidebar-nav: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+            --sidebar-bottom: #ccd9ec;
             --card-bg: #ffffff;
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            --accent-blue: #2563eb;
-            --accent-green: #16a34a;
-            --accent-red: #dc2626;
-            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-            --radius: 12px;
+            --card-tint: #f8fafd;
+            --text-main: #182232;
+            --text-muted: #5a6a82;
+            --blue-primary: #2563eb;
+            --blue-hover: #1d4ed8;
+            --green-primary: #15803d;
+            --green-bright: #22c55e;
+            --red-accent: #dc2626;
+            --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-inset: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+            --radius: 8px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-        body { background: var(--bg-main); color: var(--text-dark); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-canvas);
+            background-image: var(--bg-pattern);
+            background-size: 16px 16px;
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
 
         /* TOP HEADER */
         header {
-            height: 68px;
+            height: 64px;
             display: grid;
-            grid-template-columns: 260px 1fr;
-            background: var(--bg-topbar);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            z-index: 10;
+            grid-template-columns: 250px 1fr;
+            background: var(--header-top);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15), var(--shadow-inset);
+            z-index: 20;
         }
         .brand {
-            background: #60a5fa;
+            background: var(--brand-bg);
             display: flex;
             align-items: center;
-            padding: 0 24px;
-            font-size: 28px;
+            padding: 0 22px;
+            font-size: 27px;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            cursor: pointer;
         }
-        .brand span:first-child { color: var(--accent-red); }
-        .brand span:last-child { color: #1e3a8a; font-weight: 700; font-size: 24px; }
+        .brand .pqc { color: #ff3b30; }
+        .brand .hat { color: #e0ecff; font-weight: 700; font-size: 23px; }
 
         .topbar-right {
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 28px;
+            gap: 16px;
         }
         .search-bar {
             width: 100%;
-            max-width: 480px;
-            padding: 10px 16px;
+            max-width: 460px;
+            padding: 9px 15px;
             border: none;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.92);
-            font-size: 14px;
+            border-radius: 6px;
+            background: #ffffff;
+            font-size: 13.5px;
+            color: var(--text-main);
+            box-shadow: inset 0 1px 3px rgba(15,23,42,0.12);
             outline: none;
-            box-shadow: var(--shadow);
         }
+        .search-bar::placeholder { color: #8796ab; font-style: italic; }
+
         .online-badge {
-            background: var(--accent-green);
-            color: white;
-            font-weight: 600;
-            font-size: 13px;
-            padding: 8px 16px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 12.5px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15), var(--shadow-inset);
+            white-space: nowrap;
         }
 
-        /* MAIN LAYOUT */
+        /* MAIN GRID */
         .app-container {
             display: grid;
-            grid-template-columns: 260px 1fr;
-            height: calc(100vh - 68px);
+            grid-template-columns: 250px 1fr;
+            height: calc(100vh - 64px);
         }
 
         /* LEFT SIDEBAR */
         aside {
+            background: var(--sidebar-bottom);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: var(--bg-sidebar-bot);
+            box-shadow: 2px 0 8px rgba(15, 23, 42, 0.06);
             overflow-y: auto;
         }
         .nav-menu {
-            background: var(--bg-sidebar-top);
-            padding: 16px 0;
+            background: var(--sidebar-nav);
+            padding: 12px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
         }
         .nav-item {
             display: block;
@@ -97,730 +122,1072 @@
             text-align: left;
             background: none;
             border: none;
-            color: white;
-            font-size: 16px;
-            font-weight: 600;
-            padding: 12px 24px;
+            color: #eff6ff;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 10px 22px;
             cursor: pointer;
-            transition: background 0.15s;
+            transition: all 0.12s ease;
         }
-        .nav-item:hover, .nav-item.active { background: rgba(255, 255, 255, 0.15); }
-        .nav-item::before { content: "> "; opacity: 0.7; }
+        .nav-item::before { content: "> "; color: #93c5fd; font-family: 'JetBrains Mono', monospace; }
+        .nav-item:hover { background: rgba(255,255,255,0.12); padding-left: 26px; }
+        .nav-item.active { background: rgba(255,255,255,0.2); color: #ffffff; }
 
-        .sidebar-cards { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-        .side-card {
+        .sidebar-widgets {
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .widget-box {
             background: var(--card-bg);
             border-radius: var(--radius);
-            padding: 14px;
+            padding: 12px 14px;
             text-align: center;
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-card);
         }
-        .side-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-        .side-card .notif { color: var(--accent-red); font-size: 13px; font-weight: 600; }
-        .side-card .online-txt { color: var(--accent-green); font-size: 13px; font-weight: 600; }
+        .widget-title { font-size: 14.5px; font-weight: 800; color: var(--text-main); margin-bottom: 3px; }
+        .widget-sub-red { font-size: 12px; font-weight: 700; color: var(--red-accent); }
+        .widget-sub-green { font-size: 12px; font-weight: 700; color: var(--green-primary); }
 
-        /* CURRENT USER BOX (BOTTOM LEFT) */
-        .user-box { padding: 16px; margin-top: auto; }
-        .user-box-header { font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-        .user-box-content { display: flex; gap: 12px; align-items: center; }
-        .pfp-small {
-            width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: #cbd5e1;
+        /* USER STATUS CARD (BOTTOM LEFT) */
+        .me-card {
+            padding: 14px;
+            margin-top: auto;
+            background: rgba(255,255,255,0.45);
         }
-        .status-area { flex: 1; }
-        .status-label { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-        .dot-green { width: 9px; height: 9px; background: var(--accent-green); border-radius: 50%; display: inline-block; }
-        .status-pill {
-            background: var(--accent-blue);
-            color: white;
-            font-size: 12px;
-            padding: 6px 10px;
-            border-radius: 6px;
+        .me-name { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; color: #0f172a; }
+        .me-row { display: flex; gap: 10px; align-items: center; }
+        .me-pfp {
+            width: 54px; height: 54px; border-radius: 7px; object-fit: cover;
+            background: #94a3b8; box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .me-status-wrap { flex: 1; }
+        .status-header {
+            font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-bottom: 4px;
+        }
+        .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 6px var(--green-bright); }
+        .status-input {
             width: 100%;
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
             border: none;
+            border-radius: 5px;
+            padding: 6px 9px;
+            font-size: 12px;
+            font-weight: 600;
             outline: none;
+            box-shadow: var(--shadow-inset);
         }
 
-        /* MAIN CONTENT FEED */
+        /* MAIN WORKSPACE */
         main {
-            padding: 28px 36px;
+            padding: 24px 32px;
             overflow-y: auto;
         }
-        .feed-header {
+        .page-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
-        .feed-header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
-        .refresh-link {
+        .page-top h1 {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #0f172a;
+        }
+        .whats-new {
             text-align: right;
             cursor: pointer;
-            color: var(--accent-blue);
+            color: var(--blue-primary);
+            user-select: none;
         }
-        .refresh-link strong { display: block; font-size: 16px; }
-        .refresh-link span { font-size: 12px; opacity: 0.8; }
+        .whats-new strong { display: block; font-size: 15px; font-weight: 800; }
+        .whats-new span { font-size: 11.5px; color: var(--text-muted); font-style: italic; }
+        .whats-new:hover strong { text-decoration: underline; }
 
-        /* CONTROLS: SORT & SUBFORUMS */
-        .controls-bar {
+        /* FILTER & ALGORITHM BAR */
+        .toolbar {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
             justify-content: space-between;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 18px;
+            background: rgba(255,255,255,0.65);
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
         }
-        .pill-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .pill-btn {
-            background: white;
+        .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .pill {
+            background: #ffffff;
             border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
-            box-shadow: var(--shadow);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+            transition: all 0.12s;
         }
-        .pill-btn.active { background: var(--accent-blue); color: white; }
+        .pill:hover { color: var(--text-main); background: #f1f5f9; }
+        .pill.active {
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: var(--shadow-inset);
+        }
 
-        /* CREATE POST BOX */
-        .composer {
-            background: white;
+        /* COMPOSER */
+        .card {
+            background: var(--card-bg);
             border-radius: var(--radius);
-            padding: 18px;
-            margin-bottom: 24px;
-            box-shadow: var(--shadow);
+            padding: 16px 18px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 18px;
+        }
+        .form-row { display: flex; gap: 10px; margin-bottom: 10px; }
+        .input-clean, .select-clean, .textarea-clean {
+            width: 100%;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            background: #f1f5f9;
+            font-size: 13.5px;
+            color: var(--text-main);
+            outline: none;
+            box-shadow: inset 0 1px 2px rgba(15,23,42,0.07);
+        }
+        .textarea-clean { resize: vertical; min-height: 64px; margin-bottom: 10px; }
+        .composer-actions {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 10px;
         }
-        .composer-row { display: flex; gap: 10px; }
-        .composer input, .composer textarea, .composer select {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            border: none;
-            background: #f1f5f9;
-            font-size: 14px;
-            outline: none;
+        .file-label {
+            background: #e2e8f0;
+            color: #334155;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
         }
-        .btn-primary {
-            background: var(--accent-blue);
-            color: white;
+        .file-label:hover { background: #cbd5e1; }
+        .btn-blue {
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+            color: #ffffff;
             border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12), var(--shadow-inset);
+        }
+        .btn-blue:hover { filter: brightness(1.06); }
+        .btn-green {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        /* POST CARD (MATCHING WIREFRAME STRUCTURE) */
+        /* FEED POST CARD (CLASSIC PQC LAYOUT, CLEAN & MODERN) */
         .post-card {
-            background: white;
+            background: var(--card-bg);
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-card);
             display: grid;
-            grid-template-columns: 120px 1fr;
+            grid-template-columns: 118px 1fr;
             overflow: hidden;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .post-left {
+            background: var(--card-tint);
             display: flex;
             flex-direction: column;
-            background: #f8fafc;
+            justify-content: space-between;
         }
         .post-pfp {
             width: 100%;
-            height: 110px;
+            height: 112px;
             object-fit: cover;
-            background: #e2e8f0;
+            background: #cbd5e1;
         }
-        .read-more-btn {
-            background: var(--accent-green);
-            color: white;
+        .read-more-bar {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+            color: #ffffff;
             border: none;
-            padding: 8px;
+            padding: 7px 6px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
-            margin-top: auto;
+            text-align: center;
+            width: 100%;
         }
+        .read-more-bar:hover { filter: brightness(1.06); }
+
         .post-right {
-            padding: 16px 20px;
+            padding: 14px 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-        .post-top {
+        .post-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-        }
-        .post-author { font-size: 17px; font-weight: 700; }
-        .post-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-        .post-time { text-align: right; font-size: 12px; color: var(--text-muted); font-weight: 500; }
-        .post-title { font-size: 20px; font-weight: 800; margin: 12px 0 6px; }
-        .post-body { font-size: 14px; color: #334155; line-height: 1.5; margin-bottom: 12px; display: none; }
-        .post-body.open { display: block; }
-        .post-footer {
-            display: flex;
             gap: 12px;
-            align-items: center;
-            font-size: 13px;
         }
-        .like-btn {
-            background: #eff6ff;
-            color: var(--accent-blue);
-            border: none;
-            padding: 5px 12px;
+        .post-username { font-size: 16.5px; font-weight: 800; color: #0f172a; }
+        .post-since { font-size: 11.5px; color: var(--text-muted); font-style: italic; margin-top: 1px; }
+        .post-timestamp {
+            text-align: right;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .post-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 10px 0 6px;
+            line-height: 1.25;
+        }
+        .post-expanded {
+            display: none;
+            margin-top: 8px;
+            padding-top: 10px;
+            background: #f8fafd;
             border-radius: 6px;
-            font-weight: 600;
+            padding: 12px;
+        }
+        .post-expanded.open { display: block; }
+        .post-text { font-size: 13.5px; line-height: 1.55; color: #334155; white-space: pre-wrap; margin-bottom: 10px; }
+        .post-attachment {
+            max-width: 100%;
+            max-height: 340px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            display: block;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* COMMENTS INSIDE EXPANDED POST */
+        .comments-box { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .comment-item {
+            background: #ffffff;
+            padding: 7px 10px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .comment-item strong { color: var(--blue-primary); margin-right: 6px; }
+        .comment-form { display: flex; gap: 6px; margin-top: 8px; }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .action-pill {
+            background: #eff6ff;
+            color: var(--blue-primary);
+            border: none;
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
             cursor: pointer;
         }
-        .sub-tag {
+        .action-pill:hover { background: #dbeafe; }
+        .sub-badge {
             background: #f1f5f9;
             color: var(--text-muted);
             padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
         }
 
-        /* FRIENDS SECTION (BOTTOM OF FEED) */
-        .section-title { font-size: 22px; font-weight: 800; margin: 28px 0 16px; }
+        /* WHAT YOUR FRIENDS ARE DOING */
+        .friends-heading {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 26px 0 14px;
+            color: #0f172a;
+        }
         .friends-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 14px;
         }
         .friend-card {
-            background: white;
+            background: var(--card-bg);
             border-radius: var(--radius);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-card);
             display: flex;
             overflow: hidden;
-            position: relative;
+            min-height: 96px;
         }
-        .friend-card img { width: 90px; height: 95px; object-fit: cover; background: #e2e8f0; }
-        .friend-info { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        .friend-bubble {
-            background: var(--accent-blue);
-            color: white;
-            font-size: 11px;
+        .friend-pfp { width: 92px; height: 100%; object-fit: cover; background: #cbd5e1; }
+        .friend-body {
+            padding: 11px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .speech-bubble {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 4px 10px;
+            padding: 5px 10px;
             border-radius: 6px;
             margin-bottom: 6px;
+            position: relative;
             display: inline-block;
             align-self: flex-start;
         }
-        .friend-name { font-weight: 700; font-size: 15px; }
-        .friend-state { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-        .friend-last { font-size: 11px; color: var(--text-muted); text-align: right; margin-bottom: 4px; }
+        .speech-bubble::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 8px;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-right: 6px solid #2563eb;
+        }
+        .last-online-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+            text-align: right;
+            margin-bottom: 4px;
+        }
+        .friend-name { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+        .friend-state { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+        .friend-state.is-online { color: var(--green-primary); }
 
-        /* PROFILE & BANNER VIEW */
-        .profile-banner {
-            height: 160px;
+        /* PROFILE BANNER */
+        .banner-preview {
+            height: 170px;
+            border-radius: var(--radius);
             background-size: cover;
             background-position: center;
             background-color: #3b82f6;
-            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
             margin-bottom: 16px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 16px;
         }
-
-        /* MINI GAME VIEW */
-        .game-box {
-            background: white;
-            padding: 24px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            max-width: 480px;
-        }
-        .target-btn {
-            margin: 20px auto;
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: var(--accent-blue);
+        .banner-overlay-user {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            padding: 10px 16px;
+            border-radius: 8px;
             color: white;
-            font-weight: 800;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            box-shadow: var(--shadow);
         }
+        .banner-overlay-user img { width: 54px; height: 54px; border-radius: 6px; object-fit: cover; }
 
-        /* LOGIN OVERLAY */
-        #auth-screen {
-            position: fixed; inset: 0; background: var(--bg-main);
-            display: flex; align-items: center; justify-content: center; z-index: 100;
+        /* AUTH SCREEN */
+        #auth-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-canvas);
+            background-image: var(--bg-pattern);
+            background-size: 16px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
         }
-        .auth-card {
-            background: white; padding: 32px; border-radius: var(--radius);
-            box-shadow: var(--shadow); width: 100%; max-width: 380px;
-            display: flex; flex-direction: column; gap: 12px;
+        .auth-box {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(15,23,42,0.12);
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
-        .auth-card input { padding: 12px; border-radius: 8px; border: none; background: #f1f5f9; }
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-<!-- AUTH SCREEN -->
-<div id="auth-screen">
-    <div class="auth-card">
-        <div class="brand" style="background:none; padding:0; margin-bottom:8px;">
-            <span>PQC</span><span>hat</span>
+<!-- AUTHENTICATION OVERLAY -->
+<div id="auth-overlay">
+    <div class="auth-box">
+        <div style="font-size:28px; font-weight:800; letter-spacing:-0.6px;">
+            <span style="color:#ff3b30;">PQC</span><span style="color:#1e3a8a;">hat</span>
         </div>
-        <p style="font-size:13px; color:var(--text-muted);">Sign in or create an account to enter Public Quotum Chat.</p>
-        <input type="text" id="auth-username" placeholder="Username (for new accounts)">
-        <input type="email" id="auth-email" placeholder="Email address">
-        <input type="password" id="auth-pass" placeholder="Password (min. 6 characters)">
-        <button class="btn-primary" onclick="handleLogin()">Sign In</button>
-        <button class="pill-btn" onclick="handleRegister()">Create Account</button>
-        <p id="auth-error" style="color:var(--accent-red); font-size:12px;"></p>
+        <p style="font-size:13px; color:var(--text-muted);">Public Quotum Chat — Log in or register a new profile.</p>
+        <input type="text" id="auth-user" class="input-clean" placeholder="Username (required for registration)">
+        <input type="email" id="auth-email" class="input-clean" placeholder="Email address">
+        <input type="password" id="auth-pass" class="input-clean" placeholder="Password (min. 6 characters)">
+        <button class="btn-blue" onclick="loginUser()">Sign In</button>
+        <button class="pill" style="text-align:center; padding:9px;" onclick="registerUser()">Create New Account</button>
+        <p id="auth-msg" style="color:var(--red-accent); font-size:12px; font-weight:600;"></p>
     </div>
 </div>
 
-<!-- HEADER -->
+<!-- TOP BAR -->
 <header>
-    <div class="brand"><span>PQC</span><span>hat</span></div>
+    <div class="brand" onclick="openTab('home', document.querySelector('.nav-item'))">
+        <span class="pqc">PQC</span><span class="hat">hat</span>
+    </div>
     <div class="topbar-right">
-        <input type="text" id="search-input" class="search-bar" placeholder="Search Public Quotum Chat . . ." oninput="renderPosts()">
-        <div class="online-badge" id="online-counter">0 users online</div>
+        <input type="text" id="global-search" class="search-bar" placeholder="Search Public Quotum Chat . . ." oninput="renderWall()">
+        <div class="online-badge" id="online-count-badge">0 users online</div>
     </div>
 </header>
 
-<!-- BODY -->
+<!-- APP LAYOUT -->
 <div class="app-container">
-    <!-- SIDEBAR -->
+    <!-- LEFT SIDEBAR -->
     <aside>
         <div>
             <nav class="nav-menu">
-                <button class="nav-item active" onclick="switchTab('home', this)">Home</button>
-                <button class="nav-item" onclick="switchTab('community', this)">Community</button>
-                <button class="nav-item" onclick="switchTab('friends', this)">Friends</button>
-                <button class="nav-item" onclick="switchTab('account', this)">Account</button>
-                <button class="nav-item" onclick="switchTab('news', this)">PQC News</button>
-                <button class="nav-item" onclick="switchTab('games', this)">Explore Games</button>
+                <button class="nav-item active" onclick="openTab('home', this)">Home</button>
+                <button class="nav-item" onclick="openTab('community', this)">Community</button>
+                <button class="nav-item" onclick="openTab('friends', this)">Friends</button>
+                <button class="nav-item" onclick="openTab('account', this)">Account</button>
+                <button class="nav-item" onclick="openTab('news', this)">PQC News</button>
+                <button class="nav-item" onclick="openTab('explore', this)">Explore</button>
             </nav>
 
-            <div class="sidebar-cards">
-                <div class="side-card">
-                    <h4 id="active-sub-label">r/General</h4>
-                    <div class="notif" id="notif-count">0 Notifications</div>
+            <div class="sidebar-widgets">
+                <div class="widget-box">
+                    <div class="widget-title" id="side-sub-1">r/All</div>
+                    <div class="widget-sub-red" id="side-notif">0 Posts in feed</div>
                 </div>
-                <div class="side-card">
-                    <h4 id="active-sub-label-2">r/General</h4>
-                    <div class="online-txt" id="sub-online-count">1 Online</div>
+                <div class="widget-box">
+                    <div class="widget-title" id="side-sub-2">r/All</div>
+                    <div class="widget-sub-green" id="side-online">0 Online</div>
                 </div>
             </div>
         </div>
 
         <!-- CURRENT USER BOX -->
-        <div class="user-box">
-            <div class="user-box-header" id="me-username">Guest</div>
-            <div class="user-box-content">
-                <img id="me-pfp" class="pfp-small" src="https://api.dicebear.com/9.x/shapes/svg?seed=pqc" alt="pfp">
-                <div class="status-area">
-                    <div class="status-label">Status: <span class="dot-green"></span></div>
-                    <input type="text" id="me-status" class="status-pill" value="Chilling on PQChat" onchange="updateStatus()">
+        <div class="me-card">
+            <div class="me-name" id="me-username">Loading...</div>
+            <div class="me-row">
+                <img id="me-pfp" class="me-pfp" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqc" alt="pfp">
+                <div class="me-status-wrap">
+                    <div class="status-header">Status; <span class="status-dot"></span></div>
+                    <input type="text" id="me-status" class="status-input" value="Online" onchange="saveMyStatus()">
                 </div>
             </div>
         </div>
     </aside>
 
-    <!-- MAIN PANEL -->
+    <!-- MAIN CONTENT -->
     <main>
-        <!-- TAB: HOME / COMMUNITY / NEWS -->
-        <div id="tab-feed">
-            <div class="feed-header">
-                <h1 id="welcome-heading">Welcome, User!</h1>
-                <div class="refresh-link" onclick="loadData()">
+        <!-- FEED VIEW (HOME / PQC NEWS / EXPLORE) -->
+        <div id="view-feed">
+            <div class="page-top">
+                <h1 id="welcome-title">Welcome!</h1>
+                <div class="whats-new" onclick="renderWall()">
                     <strong>What's new?</strong>
                     <span>(refreshes the page)</span>
                 </div>
             </div>
 
-            <!-- ALGORITHM & SUBFORUM FILTERS -->
-            <div class="controls-bar">
-                <div class="pill-group" id="subforum-pills">
-                    <button class="pill-btn active" onclick="setSubforum('All', this)">All</button>
-                    <button class="pill-btn" onclick="setSubforum('General', this)">General</button>
-                    <button class="pill-btn" onclick="setSubforum('Gaming', this)">Gaming</button>
-                    <button class="pill-btn" onclick="setSubforum('Music', this)">Music</button>
-                    <button class="pill-btn" onclick="setSubforum('PQC News', this)">PQC News</button>
-                </div>
+            <!-- SUBFORUM & ALGORITHM BAR -->
+            <div class="toolbar">
+                <div class="pill-group" id="subforum-bar"></div>
                 <div class="pill-group">
-                    <button class="pill-btn active" onclick="setSort('newest', this)">Newest</button>
-                    <button class="pill-btn" onclick="setSort('liked', this)">Most Liked</button>
-                    <button class="pill-btn" onclick="setSort('random', this)">Random</button>
+                    <button class="pill active" onclick="changeSort('newest', this)">Newest</button>
+                    <button class="pill" onclick="changeSort('liked', this)">Most Liked</button>
+                    <button class="pill" onclick="changeSort('random', this)">Random</button>
                 </div>
             </div>
 
-            <!-- NEW POST COMPOSER -->
-            <div class="composer">
-                <div class="composer-row">
-                    <input type="text" id="post-title" placeholder="Post title...">
-                    <select id="post-subforum" style="max-width:160px;">
-                        <option value="General">General</option>
-                        <option value="Gaming">Gaming</option>
-                        <option value="Music">Music</option>
-                        <option value="PQC News">PQC News</option>
-                    </select>
+            <!-- POST COMPOSER -->
+            <div class="card">
+                <div class="form-row">
+                    <input type="text" id="new-title" class="input-clean" placeholder="Post title...">
+                    <select id="new-subforum" class="select-clean" style="max-width:190px;"></select>
                 </div>
-                <textarea id="post-body" rows="2" placeholder="Write something for the public wall..."></textarea>
-                <div style="display:flex; justify-content:flex-end;">
-                    <button class="btn-primary" onclick="createPost()">Publish Post</button>
+                <textarea id="new-body" class="textarea-clean" placeholder="Write something for the public wall..."></textarea>
+                <div class="composer-actions">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <label class="file-label">
+                            Attach Image
+                            <input type="file" id="new-file" accept="image/*" class="hidden" onchange="previewAttachment(this)">
+                        </label>
+                        <span id="file-status" style="font-size:12px; color:var(--text-muted); font-weight:600;"></span>
+                    </div>
+                    <button class="btn-blue" id="publish-btn" onclick="publishPost()">Post to Wall</button>
                 </div>
             </div>
 
-            <!-- POSTS CONTAINER -->
-            <div id="posts-list"></div>
+            <!-- PUBLIC WALL POSTS -->
+            <div id="wall-container"></div>
 
             <!-- WHAT YOUR FRIENDS ARE DOING -->
-            <h2 class="section-title">What your friends are doing:</h2>
-            <div class="friends-grid" id="friends-activity"></div>
+            <h2 class="friends-heading">What your friends are doing:</h2>
+            <div class="friends-grid" id="friends-activity-grid"></div>
         </div>
 
-        <!-- TAB: FRIENDS -->
-        <div id="tab-friends" class="hidden">
-            <h1>Friends & Users</h1>
-            <p style="color:var(--text-muted); margin: 8px 0 20px;">Add users to your friend list to follow their live status.</p>
-            <div class="friends-grid" id="all-users-list"></div>
+        <!-- COMMUNITY VIEW (CREATE & BROWSE SUBFORUMS - MAX 1 PER PROFILE) -->
+        <div id="view-community" class="hidden">
+            <div class="page-top">
+                <h1>Communities & Subforums</h1>
+            </div>
+
+            <div class="card" id="create-subforum-card" style="max-width:560px;">
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">Create Your Subforum</h3>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Each user profile can create up to <strong>1 custom subforum</strong> for everyone to post in.</p>
+                <div class="form-row">
+                    <input type="text" id="sub-name" class="input-clean" placeholder="Subforum name (e.g. Groningen or Music)">
+                </div>
+                <input type="text" id="sub-desc" class="input-clean" style="margin-bottom:10px;" placeholder="Short description of your subforum...">
+                <button class="btn-blue" onclick="createSubforum()">Create Subforum</button>
+            </div>
+
+            <h3 style="font-size:18px; font-weight:800; margin:20px 0 12px;">All Active Subforums</h3>
+            <div class="friends-grid" id="subforums-list"></div>
         </div>
 
-        <!-- TAB: ACCOUNT -->
-        <div id="tab-account" class="hidden">
-            <h1>Account & Appearance</h1>
-            <div class="profile-banner" id="profile-banner-preview" style="margin-top:16px;"></div>
-            <div class="composer" style="max-width:540px;">
-                <label style="font-size:13px; font-weight:600;">Profile Picture URL</label>
-                <input type="text" id="edit-pfp" placeholder="https://...">
-                <label style="font-size:13px; font-weight:600;">Banner Image URL</label>
-                <input type="text" id="edit-banner" placeholder="https://...">
-                <div style="display:flex; gap:10px; margin-top:8px;">
-                    <button class="btn-primary" onclick="saveProfile()">Save Appearance</button>
-                    <button class="pill-btn" onclick="handleLogout()">Sign Out</button>
+        <!-- FRIENDS VIEW -->
+        <div id="view-friends" class="hidden">
+            <div class="page-top">
+                <h1>Friends & Members</h1>
+            </div>
+            <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">Add members to your friends list to see their live status on your home feed.</p>
+            <div class="friends-grid" id="all-members-grid"></div>
+        </div>
+
+        <!-- ACCOUNT VIEW (PROFILE PIC, BANNER, BIO) -->
+        <div id="view-account" class="hidden">
+            <div class="page-top">
+                <h1>Account & Profile Appearance</h1>
+                <button class="pill" onclick="logoutUser()">Sign Out</button>
+            </div>
+
+            <div class="banner-preview" id="account-banner-box">
+                <div class="banner-overlay-user">
+                    <img id="account-pfp-preview" src="" alt="pfp">
+                    <div>
+                        <div style="font-weight:800; font-size:17px;" id="account-name-preview">User</div>
+                        <div style="font-size:12px; opacity:0.85;" id="account-since-preview">Member since: --/--/----</div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- TAB: GAMES -->
-        <div id="tab-games" class="hidden">
-            <h1>Explore Games</h1>
-            <p style="color:var(--text-muted); margin: 8px 0 20px;">Play built-in PQC mini-games and compete on the live leaderboard.</p>
-            <div class="game-box">
-                <h3>Quotum Reflex Clicker</h3>
-                <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Click the blue circle as fast as possible in 10 seconds!</p>
-                <button class="target-btn" id="game-btn" onclick="clickGame()">START</button>
-                <p style="font-weight:700;">Score: <span id="game-score">0</span> | Time: <span id="game-time">10</span>s</p>
-                <div style="margin-top:20px; text-align:left;">
-                    <h4 style="font-size:14px; margin-bottom:8px;">High Scores:</h4>
-                    <div id="leaderboard" style="font-size:13px; color:var(--text-muted);"></div>
+            <div class="card" style="max-width:560px;">
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">Upload Profile Picture & Banner</h3>
+                <div style="margin-bottom:12px;">
+                    <label class="file-label">
+                        Upload New Profile Picture
+                        <input type="file" accept="image/*" class="hidden" onchange="uploadProfileImage(this, 'pfp')">
+                    </label>
                 </div>
+                <div style="margin-bottom:14px;">
+                    <label class="file-label">
+                        Upload New Profile Banner
+                        <input type="file" accept="image/*" class="hidden" onchange="uploadProfileImage(this, 'banner')">
+                    </label>
+                </div>
+                <p id="upload-feedback" style="font-size:12.5px; color:var(--green-primary); font-weight:700;"></p>
             </div>
         </div>
     </main>
 </div>
 
-<!-- FIREBASE SDK -->
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, setDoc, doc, getDoc, getDocs, updateDoc, onSnapshot, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, setDoc, doc, updateDoc, onSnapshot, arrayUnion, arrayRemove, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // VERVANG DIT BLOK MET JOUW EIGEN FIREBASE CONFIG (ZIE STAP 2)
+    // JOUW EIGEN FIREBASE CONFIG
     const firebaseConfig = {
-    apiKey: "AIzaSyDXJFI9fSJ4VUDogQR92b24JYLE1PaNzvY",
-    authDomain: "pqchat-270c5.firebaseapp.com",
-    projectId: "pqchat-270c5",
-    storageBucket: "pqchat-270c5.firebasestorage.app",
-    messagingSenderId: "591526573058",
-    appId: "1:591526573058:web:21d4b75b8c0b7f6387231b",
-    measurementId: "G-GT3XK04SS8"
-  };
+        apiKey: "AIzaSyDXJFI9fSJ4VUDogQR92b24JYLE1PaNzvY",
+        authDomain: "pqchat-270c5.firebaseapp.com",
+        projectId: "pqchat-270c5",
+        storageBucket: "pqchat-270c5.firebasestorage.app",
+        messagingSenderId: "591526573058",
+        appId: "1:591526573058:web:21d4b75b8c0b7f6387231b",
+        measurementId: "G-GT3XK04SS8"
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUser = null;
-    let currentUserData = null;
-    let allPosts = [];
+    let me = null;
+    let meData = null;
+    let usersMap = {};
     let allUsers = [];
-    let currentSort = 'newest';
-    let currentSubforum = 'All';
+    let allPosts = [];
+    let customSubforums = [];
+    let activeSub = 'All';
+    let sortMode = 'newest';
+    let pendingImageBase64 = "";
+
+    const defaultSubs = ["General", "PQC News", "Music", "Tech"];
+
+    // IMAGE COMPRESSOR (SLIMME UPLOAD ZONDER EXTRA SERVER)
+    function compressImage(file, maxWidth, quality = 0.72) {
+        return new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    let w = img.width, h = img.height;
+                    if (w > maxWidth) {
+                        h = Math.round((h * maxWidth) / w);
+                        w = maxWidth;
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 
     // AUTHENTICATION
-    window.handleRegister = async () => {
-        const email = document.getElementById('auth-email').value;
+    window.registerUser = async () => {
+        const username = document.getElementById('auth-user').value.trim();
+        const email = document.getElementById('auth-email').value.trim();
         const pass = document.getElementById('auth-pass').value;
-        const username = document.getElementById('auth-username').value.trim() || email.split('@')[0];
+        if (!username) {
+            document.getElementById('auth-msg').innerText = "Please enter a username first.";
+            return;
+        }
         try {
-            const res = await createUserWithEmailAndPassword(auth, email, pass);
-            const today = new Date().toLocaleDateString('en-GB');
-            await setDoc(doc(db, "users", res.user.uid), {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            const dateStr = new Date().toLocaleDateString('en-GB');
+            await setDoc(doc(db, "users", cred.user.uid), {
                 username,
-                memberSince: today,
-                pfp: `https://api.dicebear.com/9.x/shapes/svg?seed=${username}`,
-                banner: "https://images.unsplash.com/photo-1557683316-973673baf926?w=1000",
-                status: "Just joined PQChat!",
-                online: true,
-                lastOnline: today,
+                memberSince: dateStr,
+                pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(username)}`,
+                banner: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
+                status: "Online on PQChat",
+                lastSeen: Date.now(),
+                lastOnlineDate: dateStr,
                 friends: [],
-                highScore: 0
+                createdSubforum: ""
             });
-        } catch (e) { document.getElementById('auth-error').innerText = e.message; }
+        } catch (err) {
+            document.getElementById('auth-msg').innerText = err.message;
+        }
     };
 
-    window.handleLogin = async () => {
-        const email = document.getElementById('auth-email').value;
+    window.loginUser = async () => {
+        const email = document.getElementById('auth-email').value.trim();
         const pass = document.getElementById('auth-pass').value;
         try {
             await signInWithEmailAndPassword(auth, email, pass);
-        } catch (e) { document.getElementById('auth-error').innerText = e.message; }
+        } catch (err) {
+            document.getElementById('auth-msg').innerText = err.message;
+        }
     };
 
-    window.handleLogout = async () => {
-        if (currentUser) {
-            await updateDoc(doc(db, "users", currentUser.uid), {
-                online: false,
-                lastOnline: new Date().toLocaleDateString('en-GB')
+    window.logoutUser = async () => {
+        if (me) {
+            await updateDoc(doc(db, "users", me.uid), {
+                lastSeen: 0,
+                lastOnlineDate: new Date().toLocaleDateString('en-GB')
             });
         }
         await signOut(auth);
     };
 
-    onAuthStateChanged(auth, async (user) => {
+    // HEARTBEAT FOR ACCURATE ONLINE STATUS (ACTIVE WITHIN LAST 2 MINUTES)
+    function startHeartbeat() {
+        if (!me) return;
+        const beat = () => {
+            if (!me) return;
+            updateDoc(doc(db, "users", me.uid), {
+                lastSeen: Date.now(),
+                lastOnlineDate: new Date().toLocaleDateString('en-GB')
+            }).catch(() => {});
+        };
+        beat();
+        setInterval(beat, 45000);
+        window.addEventListener("beforeunload", () => {
+            if (me) updateDoc(doc(db, "users", me.uid), { lastSeen: 0 });
+        });
+    }
+
+    onAuthStateChanged(auth, (user) => {
         if (user) {
-            currentUser = user;
-            document.getElementById('auth-screen').classList.add('hidden');
-            await updateDoc(doc(db, "users", user.uid), { online: true });
-            listenRealtime();
+            me = user;
+            document.getElementById('auth-overlay').classList.add('hidden');
+            startHeartbeat();
+            initRealtimeStreams();
         } else {
-            document.getElementById('auth-screen').classList.remove('hidden');
+            me = null;
+            document.getElementById('auth-overlay').classList.remove('hidden');
         }
     });
 
-    // REALTIME LISTENERS
-    function listenRealtime() {
+    function isUserOnline(u) {
+        return u.lastSeen && (Date.now() - u.lastSeen) < 120000;
+    }
+
+    // REALTIME FIRESTORE LISTENERS
+    function initRealtimeStreams() {
         onSnapshot(collection(db, "users"), (snap) => {
             allUsers = [];
-            let onlineCount = 0;
+            usersMap = {};
+            let onlineTotal = 0;
+
             snap.forEach(d => {
-                const data = { id: d.id, ...d.data() };
-                allUsers.push(data);
-                if (data.online) onlineCount++;
-                if (d.id === currentUser.uid) {
-                    currentUserData = data;
-                    document.getElementById('welcome-heading').innerText = `Welcome, ${data.username}!`;
-                    document.getElementById('me-username').innerText = data.username;
-                    document.getElementById('me-pfp').src = data.pfp;
-                    document.getElementById('me-status').value = data.status;
-                    document.getElementById('edit-pfp').value = data.pfp;
-                    document.getElementById('edit-banner').value = data.banner;
-                    document.getElementById('profile-banner-preview').style.backgroundImage = `url('${data.banner}')`;
+                const u = { id: d.id, ...d.data() };
+                allUsers.push(u);
+                usersMap[d.id] = u;
+                if (isUserOnline(u)) onlineTotal++;
+
+                if (d.id === me.uid) {
+                    meData = u;
+                    document.getElementById('welcome-title').innerText = `Welcome, ${u.username}!`;
+                    document.getElementById('me-username').innerText = u.username;
+                    document.getElementById('me-pfp').src = u.pfp;
+                    if (document.activeElement !== document.getElementById('me-status')) {
+                        document.getElementById('me-status').value = u.status || "";
+                    }
+                    document.getElementById('account-banner-box').style.backgroundImage = `url('${u.banner}')`;
+                    document.getElementById('account-pfp-preview').src = u.pfp;
+                    document.getElementById('account-name-preview').innerText = u.username;
+                    document.getElementById('account-since-preview').innerText = `Member since: ${u.memberSince}`;
+
+                    if (u.createdSubforum) {
+                        document.getElementById('create-subforum-card').innerHTML = `
+                            <h3 style="font-size:16px; font-weight:800; color:var(--green-primary);">Your Subforum: r/${u.createdSubforum}</h3>
+                            <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">You have already created your 1 allowed subforum.</p>
+                        `;
+                    }
                 }
             });
-            document.getElementById('online-counter').innerText = `${onlineCount} users online`;
-            document.getElementById('sub-online-count').innerText = `${onlineCount} Online`;
-            renderFriends();
-            renderLeaderboard();
+
+            document.getElementById('online-count-badge').innerText = `${onlineTotal} users online`;
+            document.getElementById('side-online').innerText = `${onlineTotal} Online`;
+            renderFriendsUI();
+        });
+
+        onSnapshot(collection(db, "subforums"), (snap) => {
+            customSubforums = [];
+            snap.forEach(d => customSubforums.push({ id: d.id, ...d.data() }));
+            renderSubforumsUI();
         });
 
         onSnapshot(collection(db, "posts"), (snap) => {
             allPosts = [];
             snap.forEach(d => allPosts.push({ id: d.id, ...d.data() }));
-            document.getElementById('notif-count').innerText = `${allPosts.length} Posts Total`;
-            renderPosts();
+            renderWall();
         });
     }
 
-    // POSTS & ALGORITHM
-    window.createPost = async () => {
-        const title = document.getElementById('post-title').value.trim();
-        const body = document.getElementById('post-body').value.trim();
-        const subforum = document.getElementById('post-subforum').value;
+    // SUBFORUMS (MAX 1 PER PROFILE)
+    window.createSubforum = async () => {
+        if (meData?.createdSubforum) return;
+        const rawName = document.getElementById('sub-name').value.trim().replace(/^r\//i, '');
+        const desc = document.getElementById('sub-desc').value.trim();
+        if (!rawName) return;
+
+        await addDoc(collection(db, "subforums"), {
+            name: rawName,
+            description: desc || "Community subforum",
+            creatorName: meData.username,
+            creatorId: me.uid
+        });
+        await updateDoc(doc(db, "users", me.uid), { createdSubforum: rawName });
+    };
+
+    function renderSubforumsUI() {
+        const allSubNames = [...defaultSubs, ...customSubforums.map(s => s.name)];
+        const bar = document.getElementById('subforum-bar');
+        bar.innerHTML = `<button class="pill ${activeSub === 'All' ? 'active' : ''}" onclick="filterSub('All')">All</button>` +
+            allSubNames.map(name => `<button class="pill ${activeSub === name ? 'active' : ''}" onclick="filterSub('${name}')">${name}</button>`).join('');
+
+        const select = document.getElementById('new-subforum');
+        const prev = select.value;
+        select.innerHTML = allSubNames.map(name => `<option value="${name}">${name}</option>`).join('');
+        if (prev && allSubNames.includes(prev)) select.value = prev;
+
+        const list = document.getElementById('subforums-list');
+        list.innerHTML = allSubNames.map(name => {
+            const custom = customSubforums.find(s => s.name === name);
+            return `
+                <div class="card" style="margin-bottom:0; cursor:pointer;" onclick="filterSub('${name}'); openTab('home', document.querySelector('.nav-item'));">
+                    <div style="font-weight:800; font-size:16px; color:var(--blue-primary);">r/${name}</div>
+                    <p style="font-size:12.5px; color:var(--text-muted); margin:6px 0;">${custom ? custom.description : 'Official PQChat channel'}</p>
+                    <div style="font-size:11px; color:#64748b;">${custom ? 'Created by ' + custom.creatorName : 'System Subforum'}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    window.filterSub = (name) => {
+        activeSub = name;
+        document.getElementById('side-sub-1').innerText = `r/${name}`;
+        document.getElementById('side-sub-2').innerText = `r/${name}`;
+        renderSubforumsUI();
+        renderWall();
+    };
+
+    // FILE ATTACHMENTS & PROFILE UPLOADS
+    window.previewAttachment = async (input) => {
+        if (!input.files || !input.files[0]) return;
+        document.getElementById('file-status').innerText = "Compressing image...";
+        pendingImageBase64 = await compressImage(input.files[0], 720, 0.72);
+        document.getElementById('file-status').innerText = `Ready: ${input.files[0].name}`;
+    };
+
+    window.uploadProfileImage = async (input, type) => {
+        if (!input.files || !input.files[0]) return;
+        const fb = document.getElementById('upload-feedback');
+        fb.innerText = "Uploading...";
+        const maxW = type === 'banner' ? 1000 : 260;
+        const dataUrl = await compressImage(input.files[0], maxW, 0.78);
+        await updateDoc(doc(db, "users", me.uid), { [type]: dataUrl });
+        fb.innerText = `${type === 'banner' ? 'Banner' : 'Profile picture'} updated!`;
+    };
+
+    // CREATE & RENDER POSTS
+    window.publishPost = async () => {
+        const title = document.getElementById('new-title').value.trim();
+        const body = document.getElementById('new-body').value.trim();
+        const subforum = document.getElementById('new-subforum').value;
         if (!title) return;
+
+        const btn = document.getElementById('publish-btn');
+        btn.disabled = true;
+        btn.innerText = "Posting...";
 
         const now = new Date();
         await addDoc(collection(db, "posts"), {
-            authorId: currentUser.uid,
-            username: currentUserData.username,
-            memberSince: currentUserData.memberSince,
-            pfp: currentUserData.pfp,
+            authorId: me.uid,
             title,
             body,
             subforum,
+            image: pendingImageBase64 || "",
             likes: 0,
+            comments: [],
             timestamp: Date.now(),
             timeStr: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             dateStr: now.toLocaleDateString('en-GB')
         });
-        document.getElementById('post-title').value = '';
-        document.getElementById('post-body').value = '';
+
+        document.getElementById('new-title').value = "";
+        document.getElementById('new-body').value = "";
+        document.getElementById('new-file').value = "";
+        document.getElementById('file-status').innerText = "";
+        pendingImageBase64 = "";
+        btn.disabled = false;
+        btn.innerText = "Post to Wall";
     };
 
-    window.likePost = async (postId) => {
-        await updateDoc(doc(db, "posts", postId), { likes: increment(1) });
+    window.likePost = async (id) => {
+        await updateDoc(doc(db, "posts", id), { likes: increment(1) });
     };
 
-    window.setSort = (type, btn) => {
-        currentSort = type;
-        btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+    window.addComment = async (postId, inputId) => {
+        const inp = document.getElementById(inputId);
+        const text = inp.value.trim();
+        if (!text) return;
+        await updateDoc(doc(db, "posts", postId), {
+            comments: arrayUnion({
+                user: meData.username,
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            })
+        });
+        inp.value = "";
+    };
+
+    window.changeSort = (mode, btn) => {
+        sortMode = mode;
+        btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
-        renderPosts();
+        renderWall();
     };
 
-    window.setSubforum = (sub, btn) => {
-        currentSubforum = sub;
-        document.getElementById('active-sub-label').innerText = `r/${sub}`;
-        document.getElementById('active-sub-label-2').innerText = `r/${sub}`;
-        btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderPosts();
-    };
-
-    window.renderPosts = () => {
-        const search = document.getElementById('search-input').value.toLowerCase();
-        let filtered = allPosts.filter(p => {
-            const matchSub = currentSubforum === 'All' || p.subforum === currentSubforum;
-            const matchSearch = p.title.toLowerCase().includes(search) || p.username.toLowerCase().includes(search);
-            return matchSub && matchSearch;
+    window.renderWall = () => {
+        const q = document.getElementById('global-search').value.toLowerCase();
+        let list = allPosts.filter(p => {
+            const author = usersMap[p.authorId] || {};
+            const matchSub = activeSub === 'All' || p.subforum === activeSub;
+            const matchQ = p.title.toLowerCase().includes(q) ||
+                           (p.body || "").toLowerCase().includes(q) ||
+                           (author.username || "").toLowerCase().includes(q);
+            return matchSub && matchQ;
         });
 
-        if (currentSort === 'newest') filtered.sort((a, b) => b.timestamp - a.timestamp);
-        if (currentSort === 'liked') filtered.sort((a, b) => b.likes - a.likes);
-        if (currentSort === 'random') filtered.sort(() => Math.random() - 0.5);
+        document.getElementById('side-notif').innerText = `${list.length} Posts in feed`;
 
-        const container = document.getElementById('posts-list');
-        container.innerHTML = filtered.map(p => `
-            <div class="post-card">
-                <div class="post-left">
-                    <img class="post-pfp" src="${p.pfp}" alt="pfp">
-                    <button class="read-more-btn" onclick="this.closest('.post-card').querySelector('.post-body').classList.toggle('open')">Read more</button>
-                </div>
-                <div class="post-right">
-                    <div class="post-top">
+        if (sortMode === 'newest') list.sort((a, b) => b.timestamp - a.timestamp);
+        if (sortMode === 'liked') list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+        if (sortMode === 'random') list.sort(() => Math.random() - 0.5);
+
+        const wall = document.getElementById('wall-container');
+        if (list.length === 0) {
+            wall.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No posts in this feed yet. Be the first to post!</div>`;
+            return;
+        }
+
+        wall.innerHTML = list.map(p => {
+            const author = usersMap[p.authorId] || { username: "Member", memberSince: "--/--/----", pfp: "https://api.dicebear.com/9.x/identicon/svg?seed=x" };
+            const comments = p.comments || [];
+            return `
+                <div class="post-card">
+                    <div class="post-left">
+                        <img class="post-pfp" src="${author.pfp}" alt="pfp">
+                        <button class="read-more-bar" onclick="document.getElementById('exp-${p.id}').classList.toggle('open')">
+                            Read more (${comments.length})
+                        </button>
+                    </div>
+                    <div class="post-right">
                         <div>
-                            <div class="post-author">${p.username}</div>
-                            <div class="post-meta">Member since: ${p.memberSince}</div>
+                            <div class="post-header">
+                                <div>
+                                    <div class="post-username">${author.username}</div>
+                                    <div class="post-since">Member since: ${author.memberSince}</div>
+                                </div>
+                                <div class="post-timestamp">
+                                    <div>${p.timeStr}</div>
+                                    <div>${p.dateStr}</div>
+                                </div>
+                            </div>
+                            <div class="post-title">${p.title}</div>
+
+                            <div class="post-expanded" id="exp-${p.id}">
+                                <div class="post-text">${p.body || "No description provided."}</div>
+                                ${p.image ? `<img class="post-attachment" src="${p.image}" alt="attachment">` : ""}
+                                <div class="comments-box">
+                                    ${comments.map(c => `<div class="comment-item"><strong>${c.user}:</strong> ${c.text}</div>`).join('')}
+                                </div>
+                                <div class="comment-form">
+                                    <input type="text" id="cinp-${p.id}" class="input-clean" placeholder="Write a reply...">
+                                    <button class="btn-blue" onclick="addComment('${p.id}', 'cinp-${p.id}')">Reply</button>
+                                </div>
+                            </div>
                         </div>
-                        <div class="post-time">
-                            <div>${p.timeStr}</div>
-                            <div>${p.dateStr}</div>
+
+                        <div class="post-actions">
+                            <button class="action-pill" onclick="likePost('${p.id}')">Like (${p.likes || 0})</button>
+                            <span class="sub-badge">r/${p.subforum}</span>
+                            ${p.image ? `<span class="sub-badge">Image attached</span>` : ""}
                         </div>
-                    </div>
-                    <div class="post-title">${p.title}</div>
-                    <div class="post-body">${p.body || 'No additional text.'}</div>
-                    <div class="post-footer">
-                        <button class="like-btn" onclick="likePost('${p.id}')">Like (${p.likes})</button>
-                        <span class="sub-tag">${p.subforum}</span>
                     </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     };
 
     // FRIENDS & STATUS
-    window.updateStatus = async () => {
-        const status = document.getElementById('me-status').value;
-        await updateDoc(doc(db, "users", currentUser.uid), { status });
+    window.saveMyStatus = async () => {
+        const val = document.getElementById('me-status').value;
+        await updateDoc(doc(db, "users", me.uid), { status: val });
     };
 
-    window.addFriend = async (uid) => {
-        await updateDoc(doc(db, "users", currentUser.uid), { friends: arrayUnion(uid) });
+    window.toggleFriend = async (targetId) => {
+        const myFriends = meData?.friends || [];
+        if (myFriends.includes(targetId)) {
+            await updateDoc(doc(db, "users", me.uid), { friends: arrayRemove(targetId) });
+        } else {
+            await updateDoc(doc(db, "users", me.uid), { friends: arrayUnion(targetId) });
+        }
     };
 
-    function renderFriends() {
-        const myFriends = currentUserData?.friends || [];
-        const friendObjs = allUsers.filter(u => myFriends.includes(u.id) || u.id !== currentUser.uid).slice(0, 4);
+    function renderFriendsUI() {
+        const myFriends = meData?.friends || [];
+        const friendUsers = allUsers.filter(u => myFriends.includes(u.id));
 
-        document.getElementById('friends-activity').innerHTML = friendObjs.map(u => `
-            <div class="friend-card">
-                <img src="${u.pfp}" alt="pfp">
-                <div class="friend-info">
-                    ${u.online
-                        ? `<div class="friend-bubble">${u.status}</div>`
-                        : `<div class="friend-last">Last online: ${u.lastOnline}</div>`
-                    }
-                    <div class="friend-name">${u.username}</div>
-                    <div class="friend-state">${u.online ? 'online' : 'offline'}</div>
-                </div>
-            </div>
-        `).join('');
+        const actGrid = document.getElementById('friends-activity-grid');
+        if (friendUsers.length === 0) {
+            actGrid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--text-muted); font-size:13.5px;">You haven't added any friends yet. Go to <strong>Friends</strong> in the left menu to add members!</div>`;
+        } else {
+            actGrid.innerHTML = friendUsers.map(u => {
+                const online = isUserOnline(u);
+                return `
+                    <div class="friend-card">
+                        <img class="friend-pfp" src="${u.pfp}" alt="pfp">
+                        <div class="friend-body">
+                            ${online
+                                ? `<div class="speech-bubble">${u.status || "Online"}</div>`
+                                : `<div class="last-online-tag">Last online; ${u.lastOnlineDate || "recently"}</div>`
+                            }
+                            <div class="friend-name">${u.username}</div>
+                            <div class="friend-state ${online ? 'is-online' : ''}">${online ? 'online' : 'offline'}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
-        document.getElementById('all-users-list').innerHTML = allUsers.filter(u => u.id !== currentUser.uid).map(u => `
-            <div class="friend-card">
-                <img src="${u.pfp}" alt="pfp">
-                <div class="friend-info">
-                    <div class="friend-name">${u.username}</div>
-                    <div class="friend-state">${u.status}</div>
-                    <button class="like-btn" style="margin-top:8px; width:fit-content;" onclick="addFriend('${u.id}')">
-                        ${myFriends.includes(u.id) ? 'Friends' : 'Add Friend'}
-                    </button>
-                </div>
-            </div>
-        `).join('');
+        const others = allUsers.filter(u => u.id !== me.uid);
+        const membersGrid = document.getElementById('all-members-grid');
+        if (others.length === 0) {
+            membersGrid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--text-muted);">No other registered members yet. Share your GitHub link with friends!</div>`;
+        } else {
+            membersGrid.innerHTML = others.map(u => {
+                const isFriend = myFriends.includes(u.id);
+                const online = isUserOnline(u);
+                return `
+                    <div class="friend-card">
+                        <img class="friend-pfp" src="${u.pfp}" alt="pfp">
+                        <div class="friend-body">
+                            <div class="friend-name">${u.username}</div>
+                            <div class="friend-state ${online ? 'is-online' : ''}">${online ? 'Online — ' + u.status : 'Offline'}</div>
+                            <button class="${isFriend ? 'pill' : 'btn-green'}" style="margin-top:8px; width:fit-content;" onclick="toggleFriend('${u.id}')">
+                                ${isFriend ? 'Remove Friend' : 'Add Friend'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
     }
-
-    // PROFILE
-    window.saveProfile = async () => {
-        const pfp = document.getElementById('edit-pfp').value;
-        const banner = document.getElementById('edit-banner').value;
-        await updateDoc(doc(db, "users", currentUser.uid), { pfp, banner });
-        alert("Profile updated!");
-    };
 
     // NAVIGATION
-    window.switchTab = (tab, btn) => {
+    window.openTab = (tabName, btn) => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-feed').classList.add('hidden');
-        document.getElementById('tab-friends').classList.add('hidden');
-        document.getElementById('tab-account').classList.add('hidden');
-        document.getElementById('tab-games').classList.add('hidden');
+        if (btn) btn.classList.add('active');
 
-        if (tab === 'home' || tab === 'community' || tab === 'news') {
-            document.getElementById('tab-feed').classList.remove('hidden');
-            if (tab === 'news') setSubforum('PQC News', document.querySelector('#subforum-pills button:last-child'));
+        ['view-feed', 'view-community', 'view-friends', 'view-account'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+
+        if (tabName === 'home' || tabName === 'news' || tabName === 'explore') {
+            document.getElementById('view-feed').classList.remove('hidden');
+            if (tabName === 'news') filterSub('PQC News');
+            if (tabName === 'explore') {
+                filterSub('All');
+                sortMode = 'random';
+                renderWall();
+            }
         } else {
-            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
         }
     };
-
-    window.loadData = () => renderPosts();
-
-    // MINI GAME
-    let score = 0, timeLeft = 10, playing = false, timer = null;
-    window.clickGame = () => {
-        if (!playing) {
-            playing = true; score = 0; timeLeft = 10;
-            document.getElementById('game-score').innerText = 0;
-            document.getElementById('game-btn').innerText = "CLICK!";
-            timer = setInterval(async () => {
-                timeLeft--;
-                document.getElementById('game-time').innerText = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(timer);
-                    playing = false;
-                    document.getElementById('game-btn').innerText = "AGAIN";
-                    if (score > (currentUserData.highScore || 0)) {
-                        await updateDoc(doc(db, "users", currentUser.uid), { highScore: score });
-                    }
-                }
-            }, 1000);
-        } else {
-            score++;
-            document.getElementById('game-score').innerText = score;
-        }
-    };
-
-    function renderLeaderboard() {
-        const sorted = [...allUsers].sort((a, b) => (b.highScore || 0) - (a.highScore || 0)).slice(0, 5);
-        document.getElementById('leaderboard').innerHTML = sorted.map((u, i) => `<div>${i + 1}. ${u.username} — ${u.highScore || 0} pts</div>`).join('');
-    }
 </script>
 </body>
 </html>
