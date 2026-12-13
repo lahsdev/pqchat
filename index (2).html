@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PQChat &amp; PQCmedia — Public Quotum Chat</title>
+  <style>
+    :root {
+      --bg-page: #dce6f2;
+      --bg-gradient-top: #c8daf0;
+      --bg-gradient-bot: #eef3f9;
+      --panel-bg: #ffffff;
+      --panel-header: linear-gradient(180deg, #3b6ea5 0%, #244b7a 100%);
+      --panel-header-orange: linear-gradient(180deg, #ff9a2e 0%, #e06d06 100%);
+      --panel-header-purple: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      --panel-header-green: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      --border-main: #a8bed8;
+      --border-dark: #6c8bb3;
+      --text-main: #1b2838;
+      --text-muted: #5a6d82;
+      --accent-blue: #2563eb;
+      --accent-red: #d92626;
+      --accent-orange: #f97316;
+      --btn-grad: linear-gradient(180deg, #ffffff 0%, #e2ebf5 100%);
+      --btn-hover: linear-gradient(180deg, #f0f6fc 0%, #cfe0f2 100%);
+      --btn-primary: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      --shadow-card: 0 2px 6px rgba(24, 48, 82, 0.12);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --font-main: Tahoma, Verdana, Arial, sans-serif;
+    }
+
+    body.dark-theme {
+      --bg-page: #0f172a;
+      --bg-gradient-top: #0b1120;
+      --bg-gradient-bot: #1e293b;
+      --panel-bg: #1e293b;
+      --border-main: #334155;
+      --border-dark: #475569;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --btn-grad: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+      --btn-hover: linear-gradient(180deg, #475569 0%, #334155 100%);
+      --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      font-size: 13px;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-gradient-top) 0%, var(--bg-gradient-bot) 380px);
+      background-color: var(--bg-page);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top Classic Navbar */
+    .topbar {
+      background: linear-gradient(180deg, #1e3a5f 0%, #132640 100%);
+      border-bottom: 3px solid #f97316;
+      color: #fff;
+      padding: 0 16px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 54px;
+      flex-wrap: wrap;
+      padding: 6px 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .brand-logo .pqc-red {
+      color: #ff4d4d;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .brand-logo .pqc-white {
+      color: #ffffff;
+    }
+
+    .brand-badge {
+      background: #f97316;
+      color: #fff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(180deg, #ff9a2e 0%, #e06d06 100%);
+      border-color: #ffb86c;
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .badge-count {
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 99px;
+      font-weight: bold;
+    }
+
+    .topbar-search {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .topbar-search input {
+      padding: 5px 9px;
+      border: 1px solid #476996;
+      border-radius: 3px;
+      font-size: 12px;
+      width: 200px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--btn-grad);
+      border: 1px solid var(--border-dark);
+      color: var(--text-main);
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: 0.12s;
+    }
+
+    .btn:hover {
+      background: var(--btn-hover);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary);
+      border-color: #1e40af;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+    }
+
+    .btn-orange {
+      background: var(--panel-header-orange);
+      border-color: #b45309;
+      color: #fff;
+    }
+
+    .btn-orange:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-danger {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      border-color: #991b1b;
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--panel-header-green);
+      border-color: #166534;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 3px 7px;
+      font-size: 11px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: var(--font-main);
+      font-size: 12px;
+      padding: 6px 8px;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      background: var(--panel-bg);
+      color: var(--text-main);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1320px;
+      margin: 14px auto;
+      padding: 0 14px 40px;
+    }
+
+    .auth-banner {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .auth-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .status-error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    .status-ok {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: 270px 1fr 310px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .grid-3col {
+        grid-template-columns: 240px 1fr;
+      }
+      .right-col {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .grid-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Classic Portal Box / Panel */
+    .box {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .box-header {
+      background: var(--panel-header);
+      color: #fff;
+      padding: 7px 12px;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .box-header.orange { background: var(--panel-header-orange); }
+    .box-header.purple { background: var(--panel-header-purple); }
+    .box-header.green { background: var(--panel-header-green); }
+
+    .box-body {
+      padding: 12px;
+    }
+
+    /* Profile Card */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-main);
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      border: 2px solid #f97316;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .avatar-sm {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+      border-width: 1px;
+    }
+
+    .online-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #22c55e;
+      border: 2px solid #fff;
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+    }
+
+    .online-dot.away { background: #f59e0b; }
+    .online-dot.offline { background: #94a3b8; }
+
+    /* Online Users List */
+    .user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px;
+      border-bottom: 1px solid rgba(168, 190, 216, 0.35);
+      gap: 8px;
+    }
+    .user-row:last-child { border-bottom: none; }
+
+    /* Tabs inside pages */
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+    }
+
+    /* Chat Window */
+    .chat-messages {
+      height: 360px;
+      overflow-y: auto;
+      background: rgba(241, 245, 249, 0.55);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    body.dark-theme .chat-messages {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .msg-bubble {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+      padding: 8px 10px;
+      max-width: 85%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      position: relative;
+    }
+
+    .msg-bubble.mine {
+      align-self: flex-end;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    body.dark-theme .msg-bubble.mine {
+      background: #1e3a5f;
+      border-color: #3b82f6;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .msg-author {
+      font-weight: bold;
+      color: var(--accent-blue);
+    }
+
+    .msg-read {
+      font-size: 10px;
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    .chat-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .emoji-popover {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      margin-top: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .emoji-popover.open {
+      display: flex;
+    }
+
+    .emoji-btn {
+      font-size: 18px;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+    .emoji-btn:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: #93c5fd;
+    }
+
+    /* Glitter Sticky Notes (Chats & Profiles) */
+    @keyframes glitterShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .glitter-card {
+      position: relative;
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #1e1b4b;
+      border: 2px solid rgba(255,255,255,0.85);
+      box-shadow: 2px 4px 10px rgba(0,0,0,0.18);
+      transform: rotate(-0.7deg);
+      transition: transform 0.15s;
+      overflow: hidden;
+    }
+
+    .glitter-card:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+
+    .glitter-card:hover {
+      transform: rotate(0deg) scale(1.01);
+      z-index: 2;
+    }
+
+    .glitter-gold {
+      background: linear-gradient(125deg, #fef08a, #fde047, #fffbeb, #facc15, #fef08a);
+      background-size: 300% 300%;
+      animation: glitterShimmer 4s ease infinite;
+    }
+
+    .glitter-pink {
+      background: linear-gradient(125deg, #fbcfe8, #f472b6, #fdf2f8, #f9a8d4, #fbcfe8);
+      background-size: 300% 300%;
+      animation: glitterShimmer 3.6s ease infinite;
+    }
+
+    .glitter-cyan {
+      background: linear-gradient(125deg, #bae6fd, #38bdf8, #f0f9ff, #7dd3fc, #bae6fd);
+      background-size: 300% 300%;
+      animation: glitterShimmer 4.2s ease infinite;
+    }
+
+    .glitter-lime {
+      background: linear-gradient(125deg, #bbf7d0, #4ade80, #f0fdf4, #86efac, #bbf7d0);
+      background-size: 300% 300%;
+      animation: glitterShimmer 3.8s ease infinite;
+    }
+
+    .glitter-sparkles::after {
+      content: "✦ ✧ ✨ ✦";
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 0 4px rgba(255,215,0,0.9);
+      pointer-events: none;
+      animation: sparkleFloat 2.2s infinite;
+    }
+
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .canvas-draw-wrap {
+      border: 2px dashed var(--border-dark);
+      border-radius: 6px;
+      padding: 8px;
+      background: rgba(255,255,255,0.6);
+      margin-top: 8px;
+    }
+
+    canvas.sticky-canvas {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: 150px;
+      touch-action: none;
+    }
+
+    /* Classic Roblox Groups */
+    .group-header-card {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-main);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .group-emblem {
+      width: 84px;
+      height: 84px;
+      border: 2px solid #475569;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      text-align: center;
+      padding: 4px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .shout-banner {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 4px solid #f97316;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      color: #451a03;
+    }
+
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+
+    .member-tile {
+      border: 1px solid var(--border-main);
+      border-radius: 5px;
+      padding: 8px;
+      text-align: center;
+      background: rgba(248, 250, 252, 0.7);
+    }
+
+    body.dark-theme .member-tile {
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .ally-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-dark);
+      background: rgba(241, 245, 249, 0.85);
+      color: #0f172a;
+      font-size: 12px;
+      margin: 3px;
+    }
+
+    /* PQCmedia Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .media-card {
+      border: 1px solid var(--border-main);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--panel-bg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media-thumb {
+      height: 155px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-thumb img, .media-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-channel-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fb923c;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(251, 146, 60, 0.4);
+    }
+
+    .media-views-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .media-body {
+      padding: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Notifications List */
+    .notif-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-main);
+      font-size: 12px;
+    }
+
+    .notif-item.unread {
+      background: rgba(254, 243, 199, 0.55);
+      border-left: 3px solid #f97316;
+    }
+
+    body.dark-theme .notif-item.unread {
+      background: rgba(249, 115, 22, 0.14);
+    }
+
+    /* Tables */
+    table.classic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.classic-table th, table.classic-table td {
+      border: 1px solid var(--border-main);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.classic-table th {
+      background: rgba(59, 110, 165, 0.15);
+      font-weight: bold;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--panel-bg);
+      border: 2px solid var(--border-dark);
+      border-radius: 8px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 1px 5px;
+      font-size: 10px;
+      font-family: monospace;
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #94a3b8;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-logo" onclick="switchView('chat')">
+        <span><span class="pqc-red">PQC</span><span class="pqc-white">hat</span></span>
+        <span class="brand-badge">PQCmedia</span>
+      </div>
+
+      <nav class="nav-tabs" id="mainNav">
+        <button class="nav-tab active" data-view="chat" onclick="switchView('chat')">💬 PQChat &amp; Sticky Notes</button>
+        <button class="nav-tab" data-view="profile" onclick="switchView('profile')">👤 Profile &amp; Krabbels</button>
+        <button class="nav-tab" data-view="groups" onclick="switchView('groups')">🛡️ Classic Groups</button>
+        <button class="nav-tab" data-view="media" onclick="switchView('media')">📺 PQCmedia</button>
+        <button class="nav-tab" data-view="notifications" onclick="switchView('notifications')">
+          🔔 Notifications <span class="badge-count" id="navNotifCount">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-search">
+        <input type="text" id="globalSearchInput" placeholder="Search posts, PQCmedia, groups... (/)" oninput="handleGlobalSearch()" />
+        <button class="btn btn-sm" id="soundToggleBtn" onclick="toggleSound()" title="Toggle UI sound effects">🔊 SFX: ON</button>
+        <button class="btn btn-sm" onclick="toggleDarkTheme()" title="Switch Light/Dark theme">🌓 Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ACCOUNT / AUTH BAR -->
+    <section class="auth-banner">
+      <div id="loggedOutBar" class="auth-form-row">
+        <strong>Public Quotum Chat &amp; PQCmedia</strong>
+        <input type="text" id="authUsername" placeholder="Username (e.g. lahsdev)" value="lahsdev" />
+        <input type="email" id="authEmail" placeholder="Email address (required)" />
+        <input type="password" id="authPassword" placeholder="Password" />
+        <button class="btn btn-primary" onclick="handleSignIn()">Sign In</button>
+        <button class="btn btn-orange" onclick="handleCreateAccount()">Create Account</button>
+        <button class="btn btn-sm" onclick="quickGuestLogin()" title="Instant local demo session">⚡ Quick Demo Login</button>
+      </div>
+
+      <div id="loggedInBar" class="auth-form-row" style="display:none; width:100%; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span>Signed in as <strong id="currentUserDisplay" style="color:var(--accent-blue);">@lahsdev</strong></span>
+          <select id="presenceSelect" onchange="updatePresence(this.value)">
+            <option value="online">🟢 Online</option>
+            <option value="away">🟡 Away</option>
+            <option value="offline">⚫ Invisible</option>
+          </select>
+          <span style="font-size:11px; color:var(--text-muted);">Shortcuts: <span class="kbd">Alt+1..5</span> Views · <span class="kbd">/</span> Search · <span class="kbd">Enter</span> Send</span>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="handleLogout()">Log Out</button>
+      </div>
+
+      <div id="authFeedback" class="status-msg" style="display:none;"></div>
+    </section>
+
+    <!-- 3-COLUMN PORTAL LAYOUT -->
+    <div class="grid-3col">
+      <!-- LEFT SIDEBAR: PROFILE SUMMARY & ONLINE USERS -->
+      <aside>
+        <div class="box">
+          <div class="box-header">
+            <span>My Status Card</span>
+            <span style="font-size:11px;">v4.2 Clean</span>
+          </div>
+          <div class="box-body">
+            <div class="profile-hero">
+              <div class="avatar" id="sidebarAvatar">
+                L
+                <span class="online-dot" id="sidebarStatusDot"></span>
+              </div>
+              <div>
+                <div style="font-weight:bold; font-size:14px;" id="sidebarUsername">lahsdev</div>
+                <div style="font-size:11px; color:var(--text-muted);" id="sidebarBio">Building PQChat &amp; PQCmedia ✨</div>
+                <div style="margin-top:4px; font-size:11px;">
+                  <a onclick="switchView('profile')">Edit Profile</a> · <a onclick="switchView('groups')">My Groups</a>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; gap:4px; font-size:11px;">
+              <div style="background:rgba(59,130,246,0.08); padding:5px; border-radius:4px;">
+                <strong id="statKrabbels">0</strong><br/>Krabbels
+              </div>
+              <div style="background:rgba(249,115,22,0.08); padding:5px; border-radius:4px;">
+                <strong id="statStickies">0</strong><br/>Glitter Notes
+              </div>
+              <div style="background:rgba(34,197,94,0.08); padding:5px; border-radius:4px;">
+                <strong id="statMedia">0</strong><br/>Videos
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-header green">
+            <span>🟢 Users Online (<span id="onlineUsersCount">4</span>)</span>
+            <button class="btn btn-sm" onclick="pingRandomUser()" title="Poke / Krabbel a friend">👋 Poke</button>
+          </div>
+          <div class="box-body" id="onlineUsersList"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-header purple">
+            <span>✨ Quick Glitter Note</span>
+          </div>
+          <div class="box-body">
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">Drop a glittery post-it directly into chat or a friend's wall:</p>
+            <select id="quickStickyTarget" style="width:100%; margin-bottom:6px;">
+              <option value="chat">Target: Public PQChat Room</option>
+              <option value="profile:lahsdev">Target: @lahsdev's Profile</option>
+              <option value="profile:dqwqdfwqwwq">Target: @dqwqdfwqwwq's Profile</option>
+              <option value="profile:GroningenDev">Target: @GroningenDev's Profile</option>
+            </select>
+            <select id="quickStickyColor" style="width:100%; margin-bottom:6px;">
+              <option value="glitter-gold">✨ Gold Starlight Glitter</option>
+              <option value="glitter-pink">💖 Bubblegum Sparkle</option>
+              <option value="glitter-cyan">💎 Electric Ice Glitter</option>
+              <option value="glitter-lime">🍀 Neon Mint Shimmer</option>
+            </select>
+            <textarea id="quickStickyText" rows="2" style="width:100%; margin-bottom:6px;" placeholder="Write a glittery message..."></textarea>
+            <button class="btn btn-orange" style="width:100%;" onclick="postQuickSticky()">✨ Stick Glitter Note</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: DYNAMIC VIEWS -->
+      <section>
+        <!-- VIEW 1: PQCHAT + GLITTER STICKY NOTES -->
+        <div id="view-chat" class="view-section active">
+          <div class="box">
+            <div class="box-header">
+              <span>💬 PQChat — Live Room &amp; Glitter Board</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select id="chatRoomSelect" onchange="switchChatRoom(this.value)" style="padding:2px 6px; font-size:11px;">
+                  <option value="general">#general-lobby</option>
+                  <option value="roblox">#classic-roblox-dev</option>
+                  <option value="media">#pqcmedia-creators</option>
+                </select>
+                <button class="btn btn-sm" onclick="clearChatMessages()">Clear</button>
+              </div>
+            </div>
+            <div class="box-body">
+              <!-- Pinned Chat Glitter Sticky Notes Strip -->
+              <div style="margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="font-size:12px;">✨ Pinned Chat Glitter Sticky Notes</strong>
+                  <button class="btn btn-sm btn-orange" onclick="openStickyCreator('chat')">+ Draw / Post Glitter Note</button>
+                </div>
+                <div id="chatStickyBoard" class="sticky-grid"></div>
+              </div>
+
+              <!-- Message Feed -->
+              <div id="chatMessages" class="chat-messages"></div>
+              <div id="typingIndicator" style="font-size:11px; color:var(--text-muted); height:16px; margin-top:4px;"></div>
+
+              <!-- Composer -->
+              <div class="chat-toolbar">
+                <input type="text" id="chatInput" style="flex:1; min-width:180px;" placeholder="Type a message in PQChat... (Press Enter to send)" onkeydown="handleChatKey(event)" oninput="triggerTyping()" />
+                <button class="btn btn-sm" onclick="toggleEmojiPicker()" title="Emoji &amp; Stickers">😀 Emoji</button>
+                <button class="btn btn-sm" onclick="toggleGifInput()" title="Insert Tenor / GIF URL">🎞️ GIF</button>
+                <button class="btn btn-sm btn-orange" onclick="openStickyCreator('chat')" title="Draw or write a glitter sticky note">✨ Sticky</button>
+                <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+              </div>
+
+              <!-- GIF URL Bar -->
+              <div id="gifUrlBar" style="display:none; margin-top:6px; gap:6px; align-items:center;">
+                <input type="url" id="gifUrlInput" style="flex:1;" placeholder="Paste Tenor / Giphy direct .gif or image URL..." />
+                <button class="btn btn-sm btn-green" onclick="sendGifMessage()">Post GIF</button>
+              </div>
+
+              <!-- Emoji & Classic Sticker Picker -->
+              <div id="emojiPopover" class="emoji-popover"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: PROFILE, KRABBELS & PROFILE GLITTER STICKY NOTES -->
+        <div id="view-profile" class="view-section">
+          <div class="box">
+            <div class="box-header orange">
+              <span>👤 Friend &amp; User Profile Wall</span>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span style="font-size:11px;">Viewing:</span>
+                <select id="profileSelect" onchange="loadProfileWall(this.value)" style="padding:2px 6px; font-size:11px;">
+                  <option value="lahsdev">@lahsdev (You)</option>
+                  <option value="dqwqdfwqwwq">@dqwqdfwqwwq</option>
+                  <option value="GroningenDev">@GroningenDev</option>
+                  <option value="RetroBloxxer">@RetroBloxxer</option>
+                </select>
+              </div>
+            </div>
+            <div class="box-body">
+              <div id="profileHeaderDetails" style="margin-bottom:14px;"></div>
+
+              <!-- Profile Glitter Sticky Notes Section -->
+              <div style="margin-bottom:16px; padding:10px; border:1px dashed var(--border-dark); border-radius:6px; background:rgba(255,251,235,0.4);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong>✨ Glitter Sticky Notes on <span id="profileWallOwnerName">@lahsdev</span>'s Profile</strong>
+                  <button class="btn btn-sm btn-orange" onclick="openStickyCreator('profile')">+ Stick Drawable Glitter Note</button>
+                </div>
+                <div id="profileStickyBoard" class="sticky-grid"></div>
+              </div>
+
+              <!-- Classic Krabbels (Scrapbook Wall) -->
+              <div>
+                <h4 style="margin-bottom:8px;">📝 Krabbels (Scrapbook Wall)</h4>
+                <div style="display:flex; gap:6px; margin-bottom:10px;">
+                  <input type="text" id="krabbelInput" style="flex:1;" placeholder="Leave a krabbel on this profile..." onkeydown="if(event.key==='Enter') postKrabbel()" />
+                  <button class="btn btn-primary" onclick="postKrabbel()">Post Krabbel</button>
+                </div>
+                <div id="krabbelsList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: CLASSIC ROBLOX GROUPS -->
+        <div id="view-groups" class="view-section">
+          <div class="box">
+            <div class="box-header">
+              <span>🛡️ Classic Roblox Groups — Management &amp; Community</span>
+              <select id="groupSelect" onchange="renderSelectedGroup(this.value)" style="padding:2px 6px; font-size:11px;"></select>
+            </div>
+            <div class="box-body" id="groupMainContainer"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 4: PQCmedia -->
+        <div id="view-media" class="view-section">
+          <div class="box">
+            <div class="box-header orange">
+              <span>📺 PQCmedia — Channels, Videos &amp; Uploads</span>
+              <button class="btn btn-sm btn-green" onclick="toggleUploadForm()">+ Upload Video / Image</button>
+            </div>
+            <div class="box-body">
+              <!-- Upload Drawer with Live Preview -->
+              <div id="mediaUploadDrawer" style="display:none; border:1px solid var(--border-dark); border-radius:6px; padding:12px; margin-bottom:14px; background:rgba(241,245,249,0.6);">
+                <h4 style="margin-bottom:8px;">📤 Publish to PQCmedia</h4>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                  <input type="text" id="mediaTitleInput" placeholder="Video / Image title..." />
+                  <select id="mediaChannelInput">
+                    <option value="Gaming">Channel: Gaming</option>
+                    <option value="Tech &amp; Code">Channel: Tech &amp; Code</option>
+                    <option value="Music">Channel: Music</option>
+                    <option value="Vlogs">Channel: Vlogs</option>
+                    <option value="Roblox Classics">Channel: Roblox Classics</option>
+                  </select>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;">
+                  <input type="file" id="mediaFileInput" accept="image/*,video/*" onchange="previewMediaUpload(event)" />
+                  <span style="font-size:11px; color:var(--text-muted);">or paste URL:</span>
+                  <input type="url" id="mediaUrlInput" style="flex:1;" placeholder="https://... (image or .mp4 URL)" oninput="previewMediaUrl(this.value)" />
+                </div>
+                <div id="uploadPreviewBox" style="margin-bottom:8px; font-size:12px; color:var(--text-muted);">No file selected for preview yet.</div>
+                <div style="display:flex; gap:6px;">
+                  <button class="btn btn-primary" onclick="publishMediaItem()">Publish Now</button>
+                  <button class="btn" onclick="toggleUploadForm()">Cancel</button>
+                </div>
+              </div>
+
+              <!-- Channel Filter & Sorting Controls -->
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--border-main);">
+                <div style="display:flex; flex-wrap:wrap; gap:4px;" id="channelFilterBtns">
+                  <button class="btn btn-sm btn-primary" onclick="setMediaChannelFilter('ALL', this)">All Channels</button>
+                  <button class="btn btn-sm" onclick="setMediaChannelFilter('Gaming', this)">Gaming</button>
+                  <button class="btn btn-sm" onclick="setMediaChannelFilter('Tech &amp; Code', this)">Tech &amp; Code</button>
+                  <button class="btn btn-sm" onclick="setMediaChannelFilter('Music', this)">Music</button>
+                  <button class="btn btn-sm" onclick="setMediaChannelFilter('Vlogs', this)">Vlogs</button>
+                  <button class="btn btn-sm" onclick="setMediaChannelFilter('Roblox Classics', this)">Roblox Classics</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <label style="font-size:11px; font-weight:bold;">Sort:</label>
+                  <select id="mediaSortSelect" onchange="renderMediaGrid()">
+                    <option value="newest">Newest First</option>
+                    <option value="views">Most Viewed</option>
+                    <option value="comments">Most Commented</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Media Grid -->
+              <div id="pqcMediaGrid" class="media-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 5: NOTIFICATIONS (DEDUPLICATED & CLEAN) -->
+        <div id="view-notifications" class="view-section">
+          <div class="box">
+            <div class="box-header">
+              <span>🔔 Notifications (<span id="notifHeaderCount">0</span>)</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm" onclick="markAllNotificationsRead()">Mark All Read</button>
+                <button class="btn btn-sm btn-danger" onclick="clearAllNotifications()">Clear All</button>
+              </div>
+            </div>
+            <div class="box-body" style="padding:0;" id="notificationsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR: LIVE NOTIFICATIONS & GROUP SHOUTS -->
+      <aside class="right-col">
+        <div class="box">
+          <div class="box-header orange">
+            <span>🔔 Recent Activity</span>
+            <button class="btn btn-sm" onclick="markAllNotificationsRead()">Mark Read</button>
+          </div>
+          <div class="box-body" style="padding:0; max-height:280px; overflow-y:auto;" id="sidebarNotifFeed"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-header">
+            <span>📢 Latest Group Shout</span>
+            <a style="color:#fff; font-size:11px;" onclick="switchView('groups')">Open Groups →</a>
+          </div>
+          <div class="box-body" id="sidebarGroupShout"></div>
+        </div>
+
+        <div class="box">
+          <div class="box-header green">
+            <span>🔥 Trending on PQCmedia</span>
+          </div>
+          <div class="box-body" id="sidebarTrendingMedia"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MODAL: DRAWABLE GLITTER STICKY NOTE CREATOR -->
+  <div id="stickyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="box-header purple">
+        <span>✨ Create Glitter Sticky Note (Text + Drawable Canvas)</span>
+        <button class="btn btn-sm btn-danger" onclick="closeStickyCreator()">✕</button>
+      </div>
+      <div class="box-body">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label style="font-size:11px; font-weight:bold;">Where to stick it:</label>
+            <select id="modalStickyTarget" style="width:100%;">
+              <option value="chat">Public PQChat Sticky Board</option>
+              <option value="profile:lahsdev">@lahsdev's Profile Wall</option>
+              <option value="profile:dqwqdfwqwwq">@dqwqdfwqwwq's Profile Wall</option>
+              <option value="profile:GroningenDev">@GroningenDev's Profile Wall</option>
+              <option value="profile:RetroBloxxer">@RetroBloxxer's Profile Wall</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; font-weight:bold;">Glitter Theme:</label>
+            <select id="modalStickyColor" style="width:100%;">
+              <option value="glitter-gold">✨ Gold Starlight</option>
+              <option value="glitter-pink">💖 Pink Sparkle</option>
+              <option value="glitter-cyan">💎 Cyan Diamond</option>
+              <option value="glitter-lime">🍀 Lime Shimmer</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="font-size:11px; font-weight:bold;">Sticky Note Message:</label>
+        <textarea id="modalStickyText" rows="2" style="width:100%; margin-bottom:8px;" placeholder="Write something sparkly..."></textarea>
+
+        <div class="canvas-draw-wrap">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:11px; color:#1e293b;">🎨 Doodle Canvas (Draw with mouse or touch):</strong>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <input type="color" id="brushColor" value="#e11d48" title="Brush color" />
+              <select id="brushSize" style="padding:2px 4px; font-size:11px;">
+                <option value="2">Thin (2px)</option>
+                <option value="4" selected>Medium (4px)</option>
+                <option value="8">Thick (8px)</option>
+              </select>
+              <button class="btn btn-sm" onclick="stampSparklesOnCanvas()">✨ Stamp Stars</button>
+              <button class="btn btn-sm" onclick="clearStickyCanvas()">Clear Pad</button>
+            </div>
+          </div>
+          <canvas id="stickyDrawCanvas" class="sticky-canvas" width="340" height="150"></canvas>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+          <button class="btn" onclick="closeStickyCreator()">Cancel</button>
+          <button class="btn btn-orange" onclick="saveModalStickyNote()">✨ Post Glitter Sticky Note</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PQCmedia VIDEO / IMAGE PLAYER & COMMENTS -->
+  <div id="mediaPlayerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="box-header orange">
+        <span id="playerModalTitle">PQCmedia Player</span>
+        <button class="btn btn-sm btn-danger" onclick="closeMediaPlayer()">✕</button>
+      </div>
+      <div class="box-body" id="playerModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. FIREBASE OPTIONAL HOOK + LOCAL PERSISTENT ENGINE
+       ========================================================================= */
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const STORAGE_KEY = "pqchat_pqcmedia_state_v4";
+
+    const defaultState = {
+      user: {
+        loggedIn: true,
+        username: "lahsdev",
+        email: "lahsdev@pqchat.local",
+        status: "online",
+        bio: "Creator of PQChat & PQCmedia · Groningen"
+      },
+      soundEnabled: true,
+      darkTheme: false,
+      activeRoom: "general",
+      users: [
+        { username: "lahsdev", status: "online", bio: "Creator of PQChat & PQCmedia · Groningen", badge: "Founder" },
+        { username: "dqwqdfwqwwq", status: "online", bio: "Krabbel enthusiast & classic gamer", badge: "VIP" },
+        { username: "GroningenDev", status: "online", bio: "Coding clean HTML without Python slop!", badge: "Mod" },
+        { username: "RetroBloxxer", status: "away", bio: "2009 Roblox Groups collector", badge: "Builder" }
+      ],
+      messages: {
+        general: [
+          { id: "m1", author: "GroningenDev", text: "Welcome back to the clean, fast PQChat! Zero Python slop on screen.", time: "21:40", read: true },
+          { id: "m2", author: "dqwqdfwqwwq", text: "Just left a krabbel and a glitter sticky note on your wall ✨", time: "21:42", read: true }
+        ],
+        roblox: [
+          { id: "m3", author: "RetroBloxxer", text: "Updated the ranks and shout history in Classic Builders Club!", time: "21:15", read: true }
+        ],
+        media: [
+          { id: "m4", author: "lahsdev", text: "Upload your clips to PQCmedia with instant preview!", time: "21:30", read: true }
+        ]
+      },
+      stickyNotes: [
+        {
+          id: "s1",
+          target: "chat",
+          author: "dqwqdfwqwwq",
+          text: "PQChat is back and looking super clean!! ✨🔥",
+          color: "glitter-gold",
+          drawing: null,
+          time: "21:41"
+        },
+        {
+          id: "s2",
+          target: "profile:lahsdev",
+          author: "GroningenDev",
+          text: "Respect voor de nieuwe layout, veel beter zo!",
+          color: "glitter-cyan",
+          drawing: null,
+          time: "21:44"
+        }
+      ],
+      krabbels: {
+        lahsdev: [
+          { id: "k1", from: "dqwqdfwqwwq", text: "Hoi lahsdev! Je nieuwe profiel ziet er strak uit!", time: "21:42" },
+          { id: "k2", from: "RetroBloxxer", text: "Check onze Roblox groep voor de nieuwe ranks!", time: "21:10" }
+        ],
+        dqwqdfwqwwq: [
+          { id: "k3", from: "lahsdev", text: "Thanks voor de krabbels!", time: "21:45" }
+        ],
+        GroningenDev: [],
+        RetroBloxxer: []
+      },
+      groups: [
+        {
+          id: "g1",
+          name: "PQChat Official Builders",
+          emblemText: "PQC
+CLUB",
+          owner: "lahsdev",
+          description: "The official classic group for PQChat & PQCmedia creators, scripters, and community members.",
+          currentShout: { text: "Welcome to the upgraded Classic Groups hub! Manage ranks, allies & shouts here.", author: "lahsdev", time: "21:45" },
+          shoutHistory: [
+            { text: "Welcome to the upgraded Classic Groups hub! Manage ranks, allies & shouts here.", author: "lahsdev", time: "21:45" },
+            { text: "PQCmedia channel filters and comment moderation are now live.", author: "GroningenDev", time: "19:20" }
+          ],
+          ranks: [
+            { id: "r1", name: "Guest / Fan", rankNumber: 1 },
+            { id: "r2", name: "Trusted Member", rankNumber: 50 },
+            { id: "r3", name: "Moderator", rankNumber: 200 },
+            { id: "r4", name: "Group Owner", rankNumber: 255 }
+          ],
+          members: [
+            { username: "lahsdev", rankId: "r4" },
+            { username: "GroningenDev", rankId: "r3" },
+            { username: "dqwqdfwqwwq", rankId: "r2" },
+            { username: "RetroBloxxer", rankId: "r2" }
+          ],
+          allies: ["Groningen Scripters", "2008 Nostalgia Archive"],
+          enemies: ["Python Slop Generators"]
+        },
+        {
+          id: "g2",
+          name: "Classic 2009 Bloxxers",
+          emblemText: "2009
+BLOX",
+          owner: "RetroBloxxer",
+          description: "Preserving classic brickbattle maps, classic forums, and old-school group rivalries.",
+          currentShout: { text: "Brickbattle tournament this weekend! Check allies list.", author: "RetroBloxxer", time: "18:05" },
+          shoutHistory: [
+            { text: "Brickbattle tournament this weekend! Check allies list.", author: "RetroBloxxer", time: "18:05" }
+          ],
+          ranks: [
+            { id: "r10", name: "Bloxxer", rankNumber: 1 },
+            { id: "r11", name: "Veteran", rankNumber: 100 },
+            { id: "r12", name: "Founder", rankNumber: 255 }
+          ],
+          members: [
+            { username: "RetroBloxxer", rankId: "r12" },
+            { username: "lahsdev", rankId: "r11" }
+          ],
+          allies: ["PQChat Official Builders"],
+          enemies: ["Lag Switchers"]
+        }
+      ],
+      mediaItems: [
+        {
+          id: "v1",
+          title: "PQChat v4 UI Showcase & Glitter Sticky Notes",
+          channel: "Tech & Code",
+          author: "lahsdev",
+          views: 412,
+          type: "image",
+          src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+          createdAt: 1734120000000,
+          comments: [
+            { id: "c1", author: "GroningenDev", text: "Super strakke interface zonder rommel!", time: "21:40" },
+            { id: "c2", author: "dqwqdfwqwwq", text: "Die glitter sticky notes werken echt lekker.", time: "21:43" }
+          ]
+        },
+        {
+          id: "v2",
+          title: "Classic 2009 Roblox HQ Map Walkthrough",
+          channel: "Roblox Classics",
+          author: "RetroBloxxer",
+          views: 985,
+          type: "image",
+          src: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+          createdAt: 1734090000000,
+          comments: [
+            { id: "c3", author: "lahsdev", text: "Nostalgie ten top!", time: "20:15" }
+          ]
+        },
+        {
+          id: "v3",
+          title: "Late Night Synthwave Coding Mix",
+          channel: "Music",
+          author: "GroningenDev",
+          views: 640,
+          type: "image",
+          src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+          createdAt: 1734050000000,
+          comments: []
+        }
+      ],
+      notifications: [
+        { id: "n1", text: "dqwqdfwqwwq left a krabbel on your profile.", time: "21:42", read: false, targetView: "profile" },
+        { id: "n2", text: "GroningenDev stuck a Cyan Glitter Note on @lahsdev's wall.", time: "21:44", read: false, targetView: "profile" },
+        { id: "n3", text: "Welcome to PQChat & PQCmedia! All systems restored.", time: "21:45", read: true, targetView: "chat" }
+      ]
+    };
+
+    let state = loadState();
+    let currentMediaChannel = "ALL";
+    let pendingUploadData = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage quota warning:", e);
+      }
+    }
+
+    /* =========================================================================
+       2. SOUND EFFECTS (WEB AUDIO API) & THEME
+       ========================================================================= */
+    function playSfx(type = "pop") {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "send") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(540, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(820, ctx.currentTime + 0.09);
+        } else if (type === "sparkle") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(780, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1240, ctx.currentTime + 0.14);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+        }
+
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById("soundToggleBtn").textContent = state.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      saveState();
+      if (state.soundEnabled) playSfx("pop");
+    }
+
+    function toggleDarkTheme() {
+      state.darkTheme = !state.darkTheme;
+      document.body.classList.toggle("dark-theme", state.darkTheme);
+      saveState();
+    }
+
+    /* =========================================================================
+       3. AUTHENTICATION (WITH VALIDATION — NO MISSING-EMAIL CRASH)
+       ========================================================================= */
+    function showAuthFeedback(msg, isError = false) {
+      const el = document.getElementById("authFeedback");
+      el.textContent = msg;
+      el.className = "status-msg " + (isError ? "status-error" : "status-ok");
+      el.style.display = "inline-block";
+      setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    function handleSignIn() {
+      const username = document.getElementById("authUsername").value.trim() || "lahsdev";
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+
+      if (!email) {
+        showAuthFeedback("Please enter an email address before signing in (or click Quick Demo Login).", true);
+        document.getElementById("authEmail").focus();
+        return;
+      }
+      if (!password || password.length < 4) {
+        showAuthFeedback("Please enter a password (at least 4 characters).", true);
+        return;
+      }
+
+      completeLogin(username, email);
+      showAuthFeedback("Signed in successfully as @" + username + "!", false);
+    }
+
+    function handleCreateAccount() {
+      const username = document.getElementById("authUsername").value.trim();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value.trim();
+
+      if (!username || !email || !password) {
+        showAuthFeedback("Fill in username, email address, and password to create an account.", true);
+        return;
+      }
+      completeLogin(username, email);
+      showAuthFeedback("Account created! Welcome @" + username, false);
+    }
+
+    function quickGuestLogin() {
+      const username = document.getElementById("authUsername").value.trim() || "lahsdev";
+      completeLogin(username, username + "@pqchat.local");
+      showAuthFeedback("Logged in via instant session as @" + username, false);
+    }
+
+    function completeLogin(username, email) {
+      state.user = {
+        loggedIn: true,
+        username,
+        email,
+        status: "online",
+        bio: "Active on PQChat & PQCmedia ✨"
+      };
+      if (!state.users.some(u => u.username === username)) {
+        state.users.unshift({ username, status: "online", bio: state.user.bio, badge: "Member" });
+      }
+      if (!state.krabbels[username]) state.krabbels[username] = [];
+      saveState();
+      syncAuthUI();
+      renderAll();
+      playSfx("sparkle");
+    }
+
+    function handleLogout() {
+      state.user.loggedIn = false;
+      saveState();
+      syncAuthUI();
+    }
+
+    function syncAuthUI() {
+      const loggedIn = state.user && state.user.loggedIn;
+      document.getElementById("loggedOutBar").style.display = loggedIn ? "none" : "flex";
+      document.getElementById("loggedInBar").style.display = loggedIn ? "flex" : "none";
+      if (loggedIn) {
+        document.getElementById("currentUserDisplay").textContent = "@" + state.user.username;
+        document.getElementById("sidebarUsername").textContent = state.user.username;
+        document.getElementById("sidebarAvatar").childNodes[0].nodeValue = state.user.username.charAt(0).toUpperCase();
+        document.getElementById("sidebarBio").textContent = state.user.bio;
+        document.getElementById("presenceSelect").value = state.user.status || "online";
+      }
+    }
+
+    function updatePresence(val) {
+      state.user.status = val;
+      const u = state.users.find(x => x.username === state.user.username);
+      if (u) u.status = val;
+      const dot = document.getElementById("sidebarStatusDot");
+      dot.className = "online-dot " + (val === "online" ? "" : val);
+      saveState();
+      renderOnlineUsers();
+    }
+
+    /* =========================================================================
+       4. NAVIGATION & KEYBOARD SHORTCUTS
+       ========================================================================= */
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.remove("active"));
+
+      const targetSec = document.getElementById("view-" + viewName);
+      const targetBtn = document.querySelector(`.nav-tab[data-view="${viewName}"]`);
+      if (targetSec) targetSec.classList.add("active");
+      if (targetBtn) targetBtn.classList.add("active");
+
+      if (viewName === "profile") loadProfileWall(document.getElementById("profileSelect").value);
+      if (viewName === "groups") renderSelectedGroup(document.getElementById("groupSelect").value || state.groups[0].id);
+      if (viewName === "media") renderMediaGrid();
+      if (viewName === "notifications") renderNotifications();
+      playSfx("pop");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        document.getElementById("globalSearchInput").focus();
+      }
+      if (e.altKey) {
+        if (e.key === "1") switchView("chat");
+        if (e.key === "2") switchView("profile");
+        if (e.key === "3") switchView("groups");
+        if (e.key === "4") switchView("media");
+        if (e.key === "5") switchView("notifications");
+      }
+    });
+
+    /* =========================================================================
+       5. PQCHAT, EMOJI PICKER, GIFS & GLITTER STICKY NOTES
+       ========================================================================= */
+    const EMOJIS = ["😀","😂","🔥","✨","💖","🎉","😎","👍","🙌","💯","🚀","🎮","🛡️","💎","🍀","⚡","🥳","🤩","👾","🎵"];
+
+    function initEmojiPicker() {
+      const box = document.getElementById("emojiPopover");
+      box.innerHTML = EMOJIS.map(em => `<button class="emoji-btn" onclick="insertEmoji('${em}')">${em}</button>`).join("");
+    }
+
+    function toggleEmojiPicker() {
+      document.getElementById("emojiPopover").classList.toggle("open");
+    }
+
+    function insertEmoji(em) {
+      const inp = document.getElementById("chatInput");
+      inp.value += em;
+      inp.focus();
+    }
+
+    function toggleGifInput() {
+      const bar = document.getElementById("gifUrlBar");
+      bar.style.display = bar.style.display === "none" ? "flex" : "none";
+    }
+
+    function getCurrentTimeStr() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
+    }
+
+    function switchChatRoom(room) {
+      state.activeRoom = room;
+      if (!state.messages[room]) state.messages[room] = [];
+      saveState();
+      renderChatMessages();
+    }
+
+    function handleChatKey(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendChatMessage();
+      }
+    }
+
+    let typingTimer = null;
+    function triggerTyping() {
+      const el = document.getElementById("typingIndicator");
+      el.textContent = "@" + state.user.username + " is typing...";
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => { el.textContent = ""; }, 1400);
+    }
+
+    function sendChatMessage() {
+      const inp = document.getElementById("chatInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const room = state.activeRoom || "general";
+      state.messages[room].push({
+        id: "m_" + Date.now(),
+        author: state.user.username,
+        text,
+        time: getCurrentTimeStr(),
+        read: true
+      });
+      inp.value = "";
+      document.getElementById("typingIndicator").textContent = "";
+      saveState();
+      renderChatMessages();
+      playSfx("send");
+    }
+
+    function sendGifMessage() {
+      const urlInp = document.getElementById("gifUrlInput");
+      const url = urlInp.value.trim();
+      if (!url) return;
+      const room = state.activeRoom || "general";
+      state.messages[room].push({
+        id: "m_" + Date.now(),
+        author: state.user.username,
+        gifUrl: url,
+        text: "",
+        time: getCurrentTimeStr(),
+        read: true
+      });
+      urlInp.value = "";
+      document.getElementById("gifUrlBar").style.display = "none";
+      saveState();
+      renderChatMessages();
+      playSfx("send");
+    }
+
+    function clearChatMessages() {
+      const room = state.activeRoom || "general";
+      state.messages[room] = [];
+      saveState();
+      renderChatMessages();
+    }
+
+    function renderChatMessages() {
+      const room = state.activeRoom || "general";
+      const list = state.messages[room] || [];
+      const container = document.getElementById("chatMessages");
+      const query = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+
+      const filtered = query
+        ? list.filter(m => (m.text || "").toLowerCase().includes(query) || m.author.toLowerCase().includes(query))
+        : list;
+
+      container.innerHTML = filtered.map(m => {
+        const isMine = m.author === state.user.username;
+        return `
+          <div class="msg-bubble ${isMine ? "mine" : ""}">
+            <div class="msg-meta">
+              <span class="msg-author" onclick="openUserProfile('${escapeHtml(m.author)}')">@${escapeHtml(m.author)}</span>
+              <span>${m.time} ${m.read ? '<span class="msg-read">✓✓ Read</span>' : ""}</span>
+            </div>
+            ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+            ${m.gifUrl ? `<img src="${escapeAttr(m.gifUrl)}" alt="GIF" style="max-width:220px; border-radius:4px; margin-top:4px;" onerror="this.alt='Invalid GIF URL'"/>` : ""}
+          </div>
+        `;
+      }).join("") || `<div style="color:var(--text-muted); text-align:center; padding:24px;">No messages in #${room} yet. Say hi!</div>`;
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    /* =========================================================================
+       6. GLITTER STICKY NOTES (DRAWABLE CANVAS + CHATS & PROFILES)
+       ========================================================================= */
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function initStickyCanvas() {
+      const canvas = document.getElementById("stickyDrawCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function start(e) {
+        isDrawing = true;
+        const p = getPos(e);
+        lastX = p.x;
+        lastY = p.y;
+      }
+
+      function move(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.strokeStyle = document.getElementById("brushColor").value;
+        ctx.lineWidth = Number(document.getElementById("brushSize").value);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lastX = p.x;
+        lastY = p.y;
+      }
+
+      function stop() { isDrawing = false; }
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", stop);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", stop);
+    }
+
+    function clearStickyCanvas() {
+      const canvas = document.getElementById("stickyDrawCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function stampSparklesOnCanvas() {
+      const canvas = document.getElementById("stickyDrawCanvas");
+      const ctx = canvas.getContext("2d");
+      const stars = ["✦", "✨", "★", "💖", "⚡"];
+      for (let i = 0; i < 8; i++) {
+        ctx.font = (14 + Math.floor(Math.random() * 14)) + "px Arial";
+        ctx.fillStyle = ["#f59e0b", "#ec4899", "#3b82f6", "#10b981"][i % 4];
+        ctx.fillText(stars[i % stars.length], Math.random() * 300 + 10, Math.random() * 120 + 20);
+      }
+      playSfx("sparkle");
+    }
+
+    function openStickyCreator(mode) {
+      clearStickyCanvas();
+      document.getElementById("modalStickyText").value = "";
+      const targetSelect = document.getElementById("modalStickyTarget");
+      if (mode === "profile") {
+        const profUser = document.getElementById("profileSelect").value;
+        targetSelect.value = "profile:" + profUser;
+      } else {
+        targetSelect.value = "chat";
+      }
+      document.getElementById("stickyModal").classList.add("open");
+    }
+
+    function closeStickyCreator() {
+      document.getElementById("stickyModal").classList.remove("open");
+    }
+
+    function saveModalStickyNote() {
+      const target = document.getElementById("modalStickyTarget").value;
+      const color = document.getElementById("modalStickyColor").value;
+      const text = document.getElementById("modalStickyText").value.trim();
+      const canvas = document.getElementById("stickyDrawCanvas");
+      const drawing = canvas.toDataURL("image/png");
+
+      if (!text && !drawing) return;
+
+      state.stickyNotes.unshift({
+        id: "st_" + Date.now(),
+        target,
+        author: state.user.username,
+        text: text || "✨ Sparkle Doodle!",
+        color,
+        drawing,
+        time: getCurrentTimeStr()
+      });
+
+      if (target.startsWith("profile:")) {
+        const owner = target.split(":")[1];
+        pushNotification(`${state.user.username} stuck a Glitter Sticky Note on @${owner}'s profile!`, "profile");
+      } else {
+        pushNotification(`${state.user.username} pinned a Glitter Sticky Note in PQChat!`, "chat");
+      }
+
+      saveState();
+      closeStickyCreator();
+      renderStickyBoards();
+      updateStats();
+      playSfx("sparkle");
+    }
+
+    function postQuickSticky() {
+      const target = document.getElementById("quickStickyTarget").value;
+      const color = document.getElementById("quickStickyColor").value;
+      const text = document.getElementById("quickStickyText").value.trim();
+      if (!text) return;
+
+      state.stickyNotes.unshift({
+        id: "st_" + Date.now(),
+        target,
+        author: state.user.username,
+        text,
+        color,
+        drawing: null,
+        time: getCurrentTimeStr()
+      });
+      document.getElementById("quickStickyText").value = "";
+      saveState();
+      renderStickyBoards();
+      updateStats();
+      playSfx("sparkle");
+    }
+
+    function deleteStickyNote(id) {
+      state.stickyNotes = state.stickyNotes.filter(s => s.id !== id);
+      saveState();
+      renderStickyBoards();
+      updateStats();
+    }
+
+    function renderStickyCardHTML(note) {
+      return `
+        <div class="glitter-card glitter-sparkles ${note.color}">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:bold; margin-bottom:4px;">
+            <span>@${escapeHtml(note.author)} · ${note.time}</span>
+            <button class="btn btn-sm" style="padding:1px 5px; font-size:10px;" onclick="deleteStickyNote('${note.id}')" title="Remove sticky">✕</button>
+          </div>
+          <div style="font-size:12px; font-weight:bold; word-break:break-word;">${escapeHtml(note.text)}</div>
+          ${note.drawing ? `<img src="${note.drawing}" alt="Glitter drawing" style="width:100%; max-height:110px; object-fit:contain; background:rgba(255,255,255,0.75); border-radius:4px; margin-top:6px; border:1px solid rgba(0,0,0,0.12);" />` : ""}
+        </div>
+      `;
+    }
+
+    function renderStickyBoards() {
+      const chatNotes = state.stickyNotes.filter(s => s.target === "chat");
+      document.getElementById("chatStickyBoard").innerHTML = chatNotes.map(renderStickyCardHTML).join("") ||
+        `<div style="font-size:11px; color:var(--text-muted);">No glitter sticky notes in chat yet. Click "+ Draw / Post Glitter Note"!</div>`;
+
+      const profUser = document.getElementById("profileSelect").value;
+      const profNotes = state.stickyNotes.filter(s => s.target === "profile:" + profUser);
+      document.getElementById("profileStickyBoard").innerHTML = profNotes.map(renderStickyCardHTML).join("") ||
+        `<div style="font-size:11px; color:var(--text-muted);">No glitter sticky notes on @${escapeHtml(profUser)}'s wall yet.</div>`;
+    }
+
+    /* =========================================================================
+       7. USER PROFILES & KRABBELS
+       ========================================================================= */
+    function openUserProfile(username) {
+      const sel = document.getElementById("profileSelect");
+      if (![...sel.options].some(o => o.value === username)) {
+        const opt = document.createElement("option");
+        opt.value = username;
+        opt.textContent = "@" + username;
+        sel.appendChild(opt);
+      }
+      sel.value = username;
+      switchView("profile");
+    }
+
+    function loadProfileWall(username) {
+      document.getElementById("profileWallOwnerName").textContent = "@" + username;
+      const userObj = state.users.find(u => u.username === username) || { username, status: "online", bio: "PQChat Member", badge: "Member" };
+
+      document.getElementById("profileHeaderDetails").innerHTML = `
+        <div class="profile-hero">
+          <div class="avatar">${escapeHtml(username.charAt(0).toUpperCase())}<span class="online-dot ${userObj.status === "online" ? "" : userObj.status}"></span></div>
+          <div>
+            <h3 style="margin-bottom:2px;">@${escapeHtml(username)} <span class="brand-badge" style="background:#2563eb;">${escapeHtml(userObj.badge || "Member")}</span></h3>
+            <p style="font-size:12px; color:var(--text-muted);">${escapeHtml(userObj.bio || "")}</p>
+          </div>
+        </div>
+      `;
+
+      renderStickyBoards();
+      const list = state.krabbels[username] || [];
+      document.getElementById("krabbelsList").innerHTML = list.map(k => `
+        <div class="user-row" style="padding:8px; background:rgba(241,245,249,0.5); border-radius:4px; margin-bottom:6px;">
+          <div>
+            <strong style="color:var(--accent-blue); cursor:pointer;" onclick="openUserProfile('${escapeHtml(k.from)}')">@${escapeHtml(k.from)}</strong>
+            <span style="font-size:11px; color:var(--text-muted);">· ${k.time}</span>
+            <div style="margin-top:3px;">${escapeHtml(k.text)}</div>
+          </div>
+          <button class="btn btn-sm" onclick="deleteKrabbel('${escapeHtml(username)}', '${k.id}')">✕</button>
+        </div>
+      `).join("") || `<div style="color:var(--text-muted); font-size:12px;">No krabbels yet. Leave the first krabbel!</div>`;
+    }
+
+    function postKrabbel() {
+      const targetUser = document.getElementById("profileSelect").value;
+      const inp = document.getElementById("krabbelInput");
+      const text = inp.value.trim();
+      if (!text) return;
+
+      if (!state.krabbels[targetUser]) state.krabbels[targetUser] = [];
+      state.krabbels[targetUser].unshift({
+        id: "kr_" + Date.now(),
+        from: state.user.username,
+        text,
+        time: getCurrentTimeStr()
+      });
+      inp.value = "";
+      pushNotification(`${state.user.username} left a krabbel on @${targetUser}'s profile.`, "profile");
+      saveState();
+      loadProfileWall(targetUser);
+      updateStats();
+      playSfx("send");
+    }
+
+    function deleteKrabbel(owner, id) {
+      state.krabbels[owner] = (state.krabbels[owner] || []).filter(k => k.id !== id);
+      saveState();
+      loadProfileWall(owner);
+      updateStats();
+    }
+
+    /* =========================================================================
+       8. CLASSIC ROBLOX GROUPS (RANKS, ALLIES/ENEMIES REMOVAL, MEMBERS, SHOUTS)
+       ========================================================================= */
+    function initGroupSelector() {
+      const sel = document.getElementById("groupSelect");
+      sel.innerHTML = state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
+    }
+
+    function renderSelectedGroup(groupId) {
+      const group = state.groups.find(g => g.id === groupId) || state.groups[0];
+      if (!group) return;
+
+      const container = document.getElementById("groupMainContainer");
+      const getRankName = (rId) => (group.ranks.find(r => r.id === rId) || { name: "Member" }).name;
+
+      container.innerHTML = `
+        <div class="group-header-card">
+          <div class="group-emblem">${escapeHtml(group.emblemText).replace("\n", "<br/>")}</div>
+          <div style="flex:1;">
+            <h3 style="margin-bottom:4px;">${escapeHtml(group.name)}</h3>
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">
+              Owned by <strong>@${escapeHtml(group.owner)}</strong> · ${group.members.length} Members · ${group.ranks.length} Ranks
+            </div>
+            <p style="font-size:12px;">${escapeHtml(group.description)}</p>
+          </div>
+          <div>
+            <button class="btn btn-sm btn-green" onclick="joinCurrentGroup('${group.id}')">+ Join Group</button>
+          </div>
+        </div>
+
+        <!-- GROUP SHOUT & SHOUT HISTORY -->
+        <div class="shout-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong>📢 Current Group Shout</strong>
+            <span style="font-size:11px;">by @${escapeHtml(group.currentShout.author)} at ${group.currentShout.time}</span>
+          </div>
+          <div style="font-size:13px; margin-bottom:8px;">"${escapeHtml(group.currentShout.text)}"</div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="newGroupShoutInput" style="flex:1;" placeholder="Post a new group shout..." />
+            <button class="btn btn-sm btn-orange" onclick="postGroupShout('${group.id}')">Update Shout</button>
+          </div>
+          <details style="margin-top:8px; font-size:11px;">
+            <summary style="cursor:pointer; font-weight:bold;">📜 View Shout History (${group.shoutHistory.length})</summary>
+            <div style="margin-top:6px; max-height:110px; overflow-y:auto;">
+              ${group.shoutHistory.map(sh => `<div style="padding:3px 0; border-bottom:1px dashed #d97706;">[${sh.time}] <strong>@${escapeHtml(sh.author)}:</strong> ${escapeHtml(sh.text)}</div>`).join("")}
+            </div>
+          </details>
+        </div>
+
+        <!-- RANKS / ROLES MANAGEMENT -->
+        <div style="margin-bottom:16px;">
+          <h4 style="margin-bottom:6px;">🎖️ Ranks &amp; Roles Management</h4>
+          <table class="classic-table" style="margin-bottom:8px;">
+            <thead>
+              <tr><th>Rank #</th><th>Role Name</th><th>Members in Role</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              ${group.ranks.sort((a,b) => b.rankNumber - a.rankNumber).map(r => {
+                const count = group.members.filter(m => m.rankId === r.id).length;
+                return `
+                  <tr>
+                    <td>${r.rankNumber}</td>
+                    <td><strong>${escapeHtml(r.name)}</strong></td>
+                    <td>${count}</td>
+                    <td>
+                      <button class="btn btn-sm" onclick="renameGroupRank('${group.id}', '${r.id}')">Rename</button>
+                      ${r.rankNumber < 255 ? `<button class="btn btn-sm btn-danger" onclick="deleteGroupRank('${group.id}', '${r.id}')">Delete</button>` : `<span style="font-size:10px; color:var(--text-muted);">Owner Rank</span>`}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="newRankName" placeholder="New role name (e.g. Scripter)" />
+            <input type="number" id="newRankNum" min="1" max="254" value="75" style="width:90px;" />
+            <button class="btn btn-sm btn-primary" onclick="addGroupRank('${group.id}')">+ Add Rank</button>
+          </div>
+        </div>
+
+        <!-- GROUP MEMBER LIST WITH ROLE ASSIGNMENT -->
+        <div style="margin-bottom:16px;">
+          <h4 style="margin-bottom:6px;">👥 Group Members (${group.members.length})</h4>
+          <div class="member-grid">
+            ${group.members.map(m => `
+              <div class="member-tile">
+                <div class="avatar avatar-sm" style="margin:0 auto 5px;">${escapeHtml(m.username.charAt(0).toUpperCase())}</div>
+                <div style="font-weight:bold; font-size:12px;">@${escapeHtml(m.username)}</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-bottom:5px;">${escapeHtml(getRankName(m.rankId))}</div>
+                <select style="width:100%; font-size:10px; padding:2px;" onchange="changeMemberRank('${group.id}', '${escapeHtml(m.username)}', this.value)">
+                  ${group.ranks.map(r => `<option value="${r.id}" ${r.id === m.rankId ? "selected" : ""}>${escapeHtml(r.name)}</option>`).join("")}
+                </select>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- ALLIES & ENEMIES (WITH ADD & REMOVE) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+          <div style="border:1px solid var(--border-main); border-radius:5px; padding:8px;">
+            <h4 style="color:#15803d; margin-bottom:6px;">🤝 Allies (${group.allies.length})</h4>
+            <div style="margin-bottom:8px;">
+              ${group.allies.map((a, idx) => `
+                <span class="ally-chip">${escapeHtml(a)} <button class="btn btn-sm btn-danger" style="padding:0 4px;" onclick="removeGroupRelation('${group.id}', 'allies', ${idx})">✕</button></span>
+              `).join("") || `<span style="font-size:11px; color:var(--text-muted);">No allies listed.</span>`}
+            </div>
+            <div style="display:flex; gap:4px;">
+              <input type="text" id="newAllyInput" style="flex:1;" placeholder="Add ally group..." />
+              <button class="btn btn-sm btn-green" onclick="addGroupRelation('${group.id}', 'allies')">Add</button>
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--border-main); border-radius:5px; padding:8px;">
+            <h4 style="color:#b91c1c; margin-bottom:6px;">⚔️ Enemies (${group.enemies.length})</h4>
+            <div style="margin-bottom:8px;">
+              ${group.enemies.map((en, idx) => `
+                <span class="ally-chip">${escapeHtml(en)} <button class="btn btn-sm btn-danger" style="padding:0 4px;" onclick="removeGroupRelation('${group.id}', 'enemies', ${idx})">✕</button></span>
+              `).join("") || `<span style="font-size:11px; color:var(--text-muted);">No enemies listed.</span>`}
+            </div>
+            <div style="display:flex; gap:4px;">
+              <input type="text" id="newEnemyInput" style="flex:1;" placeholder="Add enemy group..." />
+              <button class="btn btn-sm btn-danger" onclick="addGroupRelation('${group.id}', 'enemies')">Add</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      renderSidebarGroupShout();
+    }
+
+    function postGroupShout(groupId) {
+      const group = state.groups.find(g => g.id === groupId);
+      const inp = document.getElementById("newGroupShoutInput");
+      const text = inp.value.trim();
+      if (!group || !text) return;
+
+      const entry = { text, author: state.user.username, time: getCurrentTimeStr() };
+      group.currentShout = entry;
+      group.shoutHistory.unshift(entry);
+      saveState();
+      renderSelectedGroup(groupId);
+      playSfx("send");
+    }
+
+    function addGroupRank(groupId) {
+      const group = state.groups.find(g => g.id === groupId);
+      const name = document.getElementById("newRankName").value.trim();
+      const rankNumber = Math.min(254, Math.max(1, Number(document.getElementById("newRankNum").value) || 50));
+      if (!group || !name) return;
+
+      group.ranks.push({ id: "r_" + Date.now(), name, rankNumber });
+      saveState();
+      renderSelectedGroup(groupId);
+    }
+
+    function renameGroupRank(groupId, rankId) {
+      const group = state.groups.find(g => g.id === groupId);
+      const rank = group && group.ranks.find(r => r.id === rankId);
+      if (!rank) return;
+      const next = prompt("Enter new role name:", rank.name);
+      if (next && next.trim()) {
+        rank.name = next.trim();
+        saveState();
+        renderSelectedGroup(groupId);
+      }
+    }
+
+    function deleteGroupRank(groupId, rankId) {
+      const group = state.groups.find(g => g.id === groupId);
+      if (!group || group.ranks.length <= 1) return;
+      group.ranks = group.ranks.filter(r => r.id !== rankId);
+      const fallback = group.ranks[0].id;
+      group.members.forEach(m => { if (m.rankId === rankId) m.rankId = fallback; });
+      saveState();
+      renderSelectedGroup(groupId);
+    }
+
+    function changeMemberRank(groupId, username, newRankId) {
+      const group = state.groups.find(g => g.id === groupId);
+      const member = group && group.members.find(m => m.username === username);
+      if (!member) return;
+      member.rankId = newRankId;
+      saveState();
+      renderSelectedGroup(groupId);
+    }
+
+    function joinCurrentGroup(groupId) {
+      const group = state.groups.find(g => g.id === groupId);
+      if (!group) return;
+      if (!group.members.some(m => m.username === state.user.username)) {
+        group.members.push({ username: state.user.username, rankId: group.ranks[0].id });
+        saveState();
+        renderSelectedGroup(groupId);
+      }
+    }
+
+    function addGroupRelation(groupId, type) {
+      const group = state.groups.find(g => g.id === groupId);
+      const inp = document.getElementById(type === "allies" ? "newAllyInput" : "newEnemyInput");
+      const val = inp.value.trim();
+      if (!group || !val) return;
+      group[type].push(val);
+      saveState();
+      renderSelectedGroup(groupId);
+    }
+
+    function removeGroupRelation(groupId, type, idx) {
+      const group = state.groups.find(g => g.id === groupId);
+      if (!group) return;
+      group[type].splice(idx, 1);
+      saveState();
+      renderSelectedGroup(groupId);
+    }
+
+    /* =========================================================================
+       9. PQCmedia (CHANNEL FILTER, SORTING, UPLOAD PREVIEW, VIEWS, COMMENT DELETE)
+       ========================================================================= */
+    function toggleUploadForm() {
+      const drawer = document.getElementById("mediaUploadDrawer");
+      drawer.style.display = drawer.style.display === "none" ? "block" : "none";
+    }
+
+    function previewMediaUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith("video/");
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingUploadData = { type: isVideo ? "video" : "image", src: reader.result };
+        renderUploadPreviewBox();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewMediaUrl(url) {
+      if (!url.trim()) return;
+      const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+      pendingUploadData = { type: isVideo ? "video" : "image", src: url.trim() };
+      renderUploadPreviewBox();
+    }
+
+    function renderUploadPreviewBox() {
+      const box = document.getElementById("uploadPreviewBox");
+      if (!pendingUploadData) return;
+      if (pendingUploadData.type === "video") {
+        box.innerHTML = `<video src="${pendingUploadData.src}" controls style="max-height:160px; border-radius:4px;"></video>`;
+      } else {
+        box.innerHTML = `<img src="${pendingUploadData.src}" alt="Upload preview" style="max-height:160px; border-radius:4px;" />`;
+      }
+    }
+
+    function publishMediaItem() {
+      const title = document.getElementById("mediaTitleInput").value.trim();
+      const channel = document.getElementById("mediaChannelInput").value;
+      if (!title) {
+        alert("Please enter a title for your PQCmedia upload.");
+        return;
+      }
+
+      const mediaObj = pendingUploadData || {
+        type: "image",
+        src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80"
+      };
+
+      state.mediaItems.unshift({
+        id: "v_" + Date.now(),
+        title,
+        channel,
+        author: state.user.username,
+        views: 1,
+        type: mediaObj.type,
+        src: mediaObj.src,
+        createdAt: Date.now(),
+        comments: []
+      });
+
+      pendingUploadData = null;
+      document.getElementById("mediaTitleInput").value = "";
+      document.getElementById("mediaUrlInput").value = "";
+      document.getElementById("uploadPreviewBox").textContent = "No file selected for preview yet.";
+      toggleUploadForm();
+      pushNotification(`${state.user.username} uploaded "${title}" to PQCmedia (${channel}).`, "media");
+      saveState();
+      renderMediaGrid();
+      updateStats();
+      playSfx("sparkle");
+    }
+
+    function setMediaChannelFilter(channel, btn) {
+      currentMediaChannel = channel;
+      document.querySelectorAll("#channelFilterBtns .btn").forEach(b => b.classList.remove("btn-primary"));
+      if (btn) btn.classList.add("btn-primary");
+      renderMediaGrid();
+    }
+
+    function renderMediaGrid() {
+      const sortBy = document.getElementById("mediaSortSelect").value;
+      const query = document.getElementById("globalSearchInput").value.trim().toLowerCase();
+
+      let items = [...state.mediaItems];
+      if (currentMediaChannel !== "ALL") {
+        items = items.filter(i => i.channel === currentMediaChannel);
+      }
+      if (query) {
+        items = items.filter(i => i.title.toLowerCase().includes(query) || i.author.toLowerCase().includes(query) || i.channel.toLowerCase().includes(query));
+      }
+
+      if (sortBy === "views") items.sort((a, b) => b.views - a.views);
+      else if (sortBy === "comments") items.sort((a, b) => b.comments.length - a.comments.length);
+      else items.sort((a, b) => b.createdAt - a.createdAt);
+
+      const grid = document.getElementById("pqcMediaGrid");
+      grid.innerHTML = items.map(item => `
+        <article class="media-card">
+          <div class="media-thumb" onclick="openMediaPlayer('${item.id}')">
+            ${item.type === "video"
+              ? `<video src="${escapeAttr(item.src)}" muted></video>`
+              : `<img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.title)}" />`}
+            <span class="media-channel-tag">${escapeHtml(item.channel)}</span>
+            <span class="media-views-tag">👁️ ${item.views} views</span>
+          </div>
+          <div class="media-body">
+            <div>
+              <div style="font-weight:bold; font-size:13px; margin-bottom:3px; cursor:pointer;" onclick="openMediaPlayer('${item.id}')">${escapeHtml(item.title)}</div>
+              <div style="font-size:11px; color:var(--text-muted);">by <strong>@${escapeHtml(item.author)}</strong> · 💬 ${item.comments.length} comments</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <button class="btn btn-sm btn-primary" onclick="openMediaPlayer('${item.id}')">▶ Watch &amp; Comment</button>
+              ${item.author === state.user.username ? `<button class="btn btn-sm btn-danger" onclick="deleteMediaItem('${item.id}')">Delete</button>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("") || `<div style="color:var(--text-muted); padding:20px;">No PQCmedia uploads match this channel or filter.</div>`;
+
+      renderSidebarTrendingMedia();
+    }
+
+    function openMediaPlayer(mediaId) {
+      const item = state.mediaItems.find(m => m.id === mediaId);
+      if (!item) return;
+
+      item.views += 1;
+      saveState();
+      renderMediaGrid();
+
+      document.getElementById("playerModalTitle").textContent = item.title + " — " + item.channel;
+      renderMediaPlayerBody(item);
+      document.getElementById("mediaPlayerModal").classList.add("open");
+    }
+
+    function renderMediaPlayerBody(item) {
+      const canModerate = item.author === state.user.username || state.user.username === "lahsdev";
+      document.getElementById("playerModalBody").innerHTML = `
+        <div style="background:#000; border-radius:6px; overflow:hidden; margin-bottom:10px; text-align:center;">
+          ${item.type === "video"
+            ? `<video src="${escapeAttr(item.src)}" controls autoplay style="width:100%; max-height:340px;"></video>`
+            : `<img src="${escapeAttr(item.src)}" alt="${escapeAttr(item.title)}" style="max-width:100%; max-height:340px;" />`}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <strong>@${escapeHtml(item.author)}</strong> · Channel: <span class="brand-badge">${escapeHtml(item.channel)}</span>
+          </div>
+          <strong>👁️ ${item.views} views</strong>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border-main); margin-bottom:10px;" />
+        <h4 style="margin-bottom:6px;">💬 Comments (${item.comments.length})</h4>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+          <input type="text" id="mediaCommentInput" style="flex:1;" placeholder="Write a comment..." onkeydown="if(event.key==='Enter') addMediaComment('${item.id}')" />
+          <button class="btn btn-primary btn-sm" onclick="addMediaComment('${item.id}')">Comment</button>
+        </div>
+        <div style="max-height:200px; overflow-y:auto;">
+          ${item.comments.map(c => {
+            const allowDelete = canModerate || c.author === state.user.username;
+            return `
+              <div class="user-row" style="padding:6px; background:rgba(241,245,249,0.5); border-radius:4px; margin-bottom:5px;">
+                <div>
+                  <strong>@${escapeHtml(c.author)}</strong> <span style="font-size:10px; color:var(--text-muted);">· ${c.time}</span>
+                  <div>${escapeHtml(c.text)}</div>
+                </div>
+                ${allowDelete ? `<button class="btn btn-sm btn-danger" onclick="deleteMediaComment('${item.id}', '${c.id}')" title="Delete comment (Creator/Owner)">Delete</button>` : ""}
+              </div>
+            `;
+          }).join("") || `<div style="font-size:12px; color:var(--text-muted);">No comments yet.</div>`}
+        </div>
+      `;
+    }
+
+    function addMediaComment(mediaId) {
+      const item = state.mediaItems.find(m => m.id === mediaId);
+      const inp = document.getElementById("mediaCommentInput");
+      const text = inp.value.trim();
+      if (!item || !text) return;
+
+      item.comments.unshift({
+        id: "c_" + Date.now(),
+        author: state.user.username,
+        text,
+        time: getCurrentTimeStr()
+      });
+      saveState();
+      renderMediaPlayerBody(item);
+      renderMediaGrid();
+      playSfx("send");
+    }
+
+    function deleteMediaComment(mediaId, commentId) {
+      const item = state.mediaItems.find(m => m.id === mediaId);
+      if (!item) return;
+      item.comments = item.comments.filter(c => c.id !== commentId);
+      saveState();
+      renderMediaPlayerBody(item);
+      renderMediaGrid();
+    }
+
+    function deleteMediaItem(mediaId) {
+      state.mediaItems = state.mediaItems.filter(m => m.id !== mediaId);
+      saveState();
+      renderMediaGrid();
+      updateStats();
+    }
+
+    function closeMediaPlayer() {
+      document.getElementById("mediaPlayerModal").classList.remove("open");
+    }
+
+    /* =========================================================================
+       10. NOTIFICATIONS, SIDEBARS & SEARCH
+       ========================================================================= */
+    function pushNotification(text, targetView = "chat") {
+      // Prevent duplicate spam notifications within the same minute
+      const now = getCurrentTimeStr();
+      const duplicate = state.notifications.find(n => n.text === text && n.time === now);
+      if (duplicate) return;
+
+      state.notifications.unshift({
+        id: "n_" + Date.now(),
+        text,
+        time: now,
+        read: false,
+        targetView
+      });
+      renderNotifications();
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach(n => { n.read = true; });
+      saveState();
+      renderNotifications();
+    }
+
+    function clearAllNotifications() {
+      state.notifications = [];
+      saveState();
+      renderNotifications();
+    }
+
+    function renderNotifications() {
+      const unreadCount = state.notifications.filter(n => !n.read).length;
+      document.getElementById("navNotifCount").textContent = unreadCount;
+      document.getElementById("notifHeaderCount").textContent = state.notifications.length;
+
+      const html = state.notifications.map(n => `
+        <div class="notif-item ${n.read ? "" : "unread"}">
+          <div>
+            <div style="font-weight:${n.read ? "normal" : "bold"};">${escapeHtml(n.text)}</div>
+            <div style="font-size:10px; color:var(--text-muted);">${n.time}</div>
+          </div>
+          <button class="btn btn-sm" onclick="switchView('${n.targetView || "chat"}')">Open</button>
+        </div>
+      `).join("") || `<div style="padding:14px; text-align:center; color:var(--text-muted);">All caught up! No notifications.</div>`;
+
+      document.getElementById("notificationsList").innerHTML = html;
+      document.getElementById("sidebarNotifFeed").innerHTML = html;
+    }
+
+    function renderOnlineUsers() {
+      document.getElementById("onlineUsersCount").textContent = state.users.length;
+      document.getElementById("onlineUsersList").innerHTML = state.users.map(u => `
+        <div class="user-row">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="display:inline-block; width:9px; height:9px; border-radius:50%; background:${u.status === "online" ? "#22c55e" : u.status === "away" ? "#f59e0b" : "#94a3b8"};"></span>
+            <a onclick="openUserProfile('${escapeHtml(u.username)}')" style="font-weight:bold;">@${escapeHtml(u.username)}</a>
+          </div>
+          <span style="font-size:10px; color:var(--text-muted);">${escapeHtml(u.badge || "")}</span>
+        </div>
+      `).join("");
+    }
+
+    function pingRandomUser() {
+      const others = state.users.filter(u => u.username !== state.user.username);
+      if (!others.length) return;
+      const target = others[Math.floor(Math.random() * others.length)];
+      pushNotification(`You poked @${target.username}!`, "profile");
+      saveState();
+      playSfx("sparkle");
+    }
+
+    function renderSidebarGroupShout() {
+      const g = state.groups[0];
+      if (!g) return;
+      document.getElementById("sidebarGroupShout").innerHTML = `
+        <div style="font-weight:bold; margin-bottom:4px;">${escapeHtml(g.name)}</div>
+        <div style="font-size:12px; background:#fffbeb; color:#451a03; padding:6px 8px; border-left:3px solid #f97316; border-radius:3px;">
+          "${escapeHtml(g.currentShout.text)}"
+        </div>
+        <div style="font-size:10px; color:var(--text-muted); margin-top:4px;">— @${escapeHtml(g.currentShout.author)} at ${g.currentShout.time}</div>
+      `;
+    }
+
+    function renderSidebarTrendingMedia() {
+      const top = [...state.mediaItems].sort((a, b) => b.views - a.views).slice(0, 3);
+      document.getElementById("sidebarTrendingMedia").innerHTML = top.map(v => `
+        <div class="user-row" style="cursor:pointer;" onclick="openMediaPlayer('${v.id}')">
+          <div>
+            <div style="font-weight:bold; font-size:12px;">${escapeHtml(v.title)}</div>
+            <div style="font-size:10px; color:var(--text-muted);">@${escapeHtml(v.author)} · ${v.views} views</div>
+          </div>
+          <span>▶</span>
+        </div>
+      `).join("");
+    }
+
+    function updateStats() {
+      const myKrabbels = (state.krabbels[state.user.username] || []).length;
+      document.getElementById("statKrabbels").textContent = myKrabbels;
+      document.getElementById("statStickies").textContent = state.stickyNotes.length;
+      document.getElementById("statMedia").textContent = state.mediaItems.length;
+    }
+
+    function handleGlobalSearch() {
+      renderChatMessages();
+      renderMediaGrid();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      if (state.darkTheme) document.body.classList.add("dark-theme");
+      document.getElementById("soundToggleBtn").textContent = state.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      syncAuthUI();
+      initEmojiPicker();
+      initGroupSelector();
+      renderOnlineUsers();
+      renderStickyBoards();
+      renderChatMessages();
+      loadProfileWall(state.user.username || "lahsdev");
+      renderSelectedGroup(state.groups[0].id);
+      renderMediaGrid();
+      renderNotifications();
+      updateStats();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initStickyCanvas();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
