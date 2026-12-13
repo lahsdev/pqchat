@@ -901,7 +901,7 @@
         <div class="box">
           <div class="box-header">
             <span>My Status Card</span>
-            <span style="font-size:11px;">v4.2 Clean</span>
+            <span style="font-size:11px;">v4.3 Fixed</span>
           </div>
           <div class="box-body">
             <div class="profile-hero">
@@ -1237,19 +1237,7 @@
   </div>
 
   <script>
-    /* =========================================================================
-       1. FIREBASE OPTIONAL HOOK + LOCAL PERSISTENT ENGINE
-       ========================================================================= */
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
-
-    const STORAGE_KEY = "pqchat_pqcmedia_state_v4";
+    const STORAGE_KEY = "pqchat_pqcmedia_state_v43";
 
     const defaultState = {
       user: {
@@ -1270,7 +1258,7 @@
       ],
       messages: {
         general: [
-          { id: "m1", author: "GroningenDev", text: "Welcome back to the clean, fast PQChat! Zero Python slop on screen.", time: "21:40", read: true },
+          { id: "m1", author: "GroningenDev", text: "Welcome back to the clean, fast PQChat! Zero syntax errors.", time: "21:40", read: true },
           { id: "m2", author: "dqwqdfwqwwq", text: "Just left a krabbel and a glitter sticky note on your wall ✨", time: "21:42", read: true }
         ],
         roblox: [
@@ -1285,7 +1273,7 @@
           id: "s1",
           target: "chat",
           author: "dqwqdfwqwwq",
-          text: "PQChat is back and looking super clean!! ✨🔥",
+          text: "PQChat is back and working 100%!! ✨🔥",
           color: "glitter-gold",
           drawing: null,
           time: "21:41"
@@ -1315,8 +1303,7 @@
         {
           id: "g1",
           name: "PQChat Official Builders",
-          emblemText: "PQC
-CLUB",
+          emblemText: "PQC\nCLUB",
           owner: "lahsdev",
           description: "The official classic group for PQChat & PQCmedia creators, scripters, and community members.",
           currentShout: { text: "Welcome to the upgraded Classic Groups hub! Manage ranks, allies & shouts here.", author: "lahsdev", time: "21:45" },
@@ -1342,8 +1329,7 @@ CLUB",
         {
           id: "g2",
           name: "Classic 2009 Bloxxers",
-          emblemText: "2009
-BLOX",
+          emblemText: "2009\nBLOX",
           owner: "RetroBloxxer",
           description: "Preserving classic brickbattle maps, classic forums, and old-school group rivalries.",
           currentShout: { text: "Brickbattle tournament this weekend! Check allies list.", author: "RetroBloxxer", time: "18:05" },
@@ -1427,14 +1413,9 @@ BLOX",
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Storage quota warning:", e);
-      }
+      } catch (e) {}
     }
 
-    /* =========================================================================
-       2. SOUND EFFECTS (WEB AUDIO API) & THEME
-       ========================================================================= */
     function playSfx(type = "pop") {
       if (!state.soundEnabled) return;
       try {
@@ -1477,9 +1458,6 @@ BLOX",
       saveState();
     }
 
-    /* =========================================================================
-       3. AUTHENTICATION (WITH VALIDATION — NO MISSING-EMAIL CRASH)
-       ========================================================================= */
     function showAuthFeedback(msg, isError = false) {
       const el = document.getElementById("authFeedback");
       el.textContent = msg;
@@ -1573,9 +1551,6 @@ BLOX",
       renderOnlineUsers();
     }
 
-    /* =========================================================================
-       4. NAVIGATION & KEYBOARD SHORTCUTS
-       ========================================================================= */
     function switchView(viewName) {
       document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
       document.querySelectorAll(".nav-tab").forEach(btn => btn.classList.remove("active"));
@@ -1606,9 +1581,6 @@ BLOX",
       }
     });
 
-    /* =========================================================================
-       5. PQCHAT, EMOJI PICKER, GIFS & GLITTER STICKY NOTES
-       ========================================================================= */
     const EMOJIS = ["😀","😂","🔥","✨","💖","🎉","😎","👍","🙌","💯","🚀","🎮","🛡️","💎","🍀","⚡","🥳","🤩","👾","🎵"];
 
     function initEmojiPicker() {
@@ -1732,9 +1704,6 @@ BLOX",
       container.scrollTop = container.scrollHeight;
     }
 
-    /* =========================================================================
-       6. GLITTER STICKY NOTES (DRAWABLE CANVAS + CHATS & PROFILES)
-       ========================================================================= */
     let isDrawing = false;
     let lastX = 0;
     let lastY = 0;
@@ -1907,9 +1876,6 @@ BLOX",
         `<div style="font-size:11px; color:var(--text-muted);">No glitter sticky notes on @${escapeHtml(profUser)}'s wall yet.</div>`;
     }
 
-    /* =========================================================================
-       7. USER PROFILES & KRABBELS
-       ========================================================================= */
     function openUserProfile(username) {
       const sel = document.getElementById("profileSelect");
       if (![...sel.options].some(o => o.value === username)) {
@@ -1978,9 +1944,6 @@ BLOX",
       updateStats();
     }
 
-    /* =========================================================================
-       8. CLASSIC ROBLOX GROUPS (RANKS, ALLIES/ENEMIES REMOVAL, MEMBERS, SHOUTS)
-       ========================================================================= */
     function initGroupSelector() {
       const sel = document.getElementById("groupSelect");
       sel.innerHTML = state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
@@ -2008,7 +1971,6 @@ BLOX",
           </div>
         </div>
 
-        <!-- GROUP SHOUT & SHOUT HISTORY -->
         <div class="shout-banner">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <strong>📢 Current Group Shout</strong>
@@ -2027,7 +1989,6 @@ BLOX",
           </details>
         </div>
 
-        <!-- RANKS / ROLES MANAGEMENT -->
         <div style="margin-bottom:16px;">
           <h4 style="margin-bottom:6px;">🎖️ Ranks &amp; Roles Management</h4>
           <table class="classic-table" style="margin-bottom:8px;">
@@ -2058,7 +2019,6 @@ BLOX",
           </div>
         </div>
 
-        <!-- GROUP MEMBER LIST WITH ROLE ASSIGNMENT -->
         <div style="margin-bottom:16px;">
           <h4 style="margin-bottom:6px;">👥 Group Members (${group.members.length})</h4>
           <div class="member-grid">
@@ -2075,7 +2035,6 @@ BLOX",
           </div>
         </div>
 
-        <!-- ALLIES & ENEMIES (WITH ADD & REMOVE) -->
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
           <div style="border:1px solid var(--border-main); border-radius:5px; padding:8px;">
             <h4 style="color:#15803d; margin-bottom:6px;">🤝 Allies (${group.allies.length})</h4>
@@ -2192,9 +2151,6 @@ BLOX",
       renderSelectedGroup(groupId);
     }
 
-    /* =========================================================================
-       9. PQCmedia (CHANNEL FILTER, SORTING, UPLOAD PREVIEW, VIEWS, COMMENT DELETE)
-       ========================================================================= */
     function toggleUploadForm() {
       const drawer = document.getElementById("mediaUploadDrawer");
       drawer.style.display = drawer.style.display === "none" ? "block" : "none";
@@ -2403,11 +2359,7 @@ BLOX",
       document.getElementById("mediaPlayerModal").classList.remove("open");
     }
 
-    /* =========================================================================
-       10. NOTIFICATIONS, SIDEBARS & SEARCH
-       ========================================================================= */
     function pushNotification(text, targetView = "chat") {
-      // Prevent duplicate spam notifications within the same minute
       const now = getCurrentTimeStr();
       const duplicate = state.notifications.find(n => n.text === text && n.time === now);
       if (duplicate) return;
