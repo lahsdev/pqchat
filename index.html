@@ -81,10 +81,15 @@
             justify-content: space-between;
             padding: 0 24px;
             gap: 14px;
+            position: relative;
+        }
+        .search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
         }
         .search-input {
             width: 100%;
-            max-width: 450px;
             padding: 9px 14px;
             border: none;
             border-radius: 6px;
@@ -96,29 +101,45 @@
         }
         .search-input::placeholder { color: #7e90a8; font-style: italic; }
 
+        .search-dropdown {
+            position: absolute;
+            top: 42px;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            padding: 8px;
+            z-index: 90;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+        .search-hit {
+            padding: 7px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-hit:hover { background: #eff6ff; }
+
         .topbar-right-group { display: flex; align-items: center; gap: 10px; }
         .online-pill {
             background: var(--green-btn);
             color: #ffffff;
+            border: none;
             font-size: 12px;
             font-weight: 700;
             padding: 7px 13px;
             border-radius: 6px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.16), var(--inset);
             white-space: nowrap;
-        }
-        .poke-alert-btn {
-            background: var(--amber-btn);
-            color: #ffffff;
-            border: none;
-            font-size: 12px;
-            font-weight: 800;
-            padding: 7px 12px;
-            border-radius: 6px;
             cursor: pointer;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-            white-space: nowrap;
+            transition: transform 0.1s ease;
         }
+        .online-pill:hover { transform: translateY(-1px); }
 
         /* APP SHELL */
         .shell {
@@ -171,7 +192,7 @@
             border-radius: 999px;
         }
 
-        .side-block { padding: 11px 13px 2px; }
+        .side-block { padding: 11px 13px 4px; }
         .side-label {
             font-size: 10.5px;
             font-weight: 800;
@@ -179,6 +200,9 @@
             letter-spacing: 0.6px;
             color: #3b4e6b;
             margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .joined-forum-item {
             display: block;
@@ -198,17 +222,45 @@
         .joined-forum-item:hover { background: #eff6ff; color: var(--accent); }
         .joined-forum-item.active { background: var(--blue-btn); color: #ffffff; }
 
-        .stat-box {
+        /* SIDEBAR NOTIFICATIONS WIDGET (REPLACES WORLD & PQCHAT LIVE) */
+        .notif-box {
             background: var(--card-bg);
             border-radius: var(--r);
-            padding: 10px 12px;
-            text-align: center;
+            padding: 9px 10px;
             box-shadow: var(--shadow);
-            margin-bottom: 7px;
         }
-        .stat-box-title { font-size: 13.5px; font-weight: 800; }
-        .stat-box-red { font-size: 11.5px; font-weight: 700; color: #dc2626; margin-top: 2px; }
-        .stat-box-green { font-size: 11.5px; font-weight: 700; color: #15803d; margin-top: 2px; }
+        .notif-mini-item {
+            font-size: 11.5px;
+            padding: 6px 7px;
+            border-radius: 5px;
+            background: #f1f5f9;
+            margin-bottom: 5px;
+            line-height: 1.35;
+        }
+        .notif-mini-item.unread {
+            background: #dbeafe;
+            border-left: 3px solid var(--accent);
+            font-weight: 600;
+        }
+        .notif-time {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 2px;
+        }
+        .view-more-btn {
+            width: 100%;
+            background: var(--blue-btn);
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2px;
+        }
 
         /* BOTTOM MSN/HYVES USER CARD */
         .me-dock {
@@ -220,17 +272,29 @@
         .me-username { font-size: 14px; font-weight: 800; color: #0f172a; }
         .me-song-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .me-flex { display: flex; gap: 9px; align-items: flex-start; }
+
+        /* DEFAULT SQUARE 500x500 AVATAR DISCIPLINE */
+        .av-square {
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            object-position: center;
+            background: #cbd5e1;
+            flex-shrink: 0;
+        }
         .me-avatar {
-            width: 50px; height: 50px; border-radius: 7px; object-fit: cover;
-            background: #94a3b8; box-shadow: 0 1px 4px rgba(0,0,0,0.16); flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 7px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.16);
         }
         .me-status-col { flex: 1; min-width: 0; }
-        .status-line-lbl { font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; margin-bottom: 4px; }
-        .led-green { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-        .status-compose { display: flex; gap: 4px; }
+        .status-line-lbl { font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+        .led-green { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; display: inline-block; }
+        .status-compose { display: flex; gap: 4px; margin-bottom: 4px; }
         .emoji-pick {
             border: none; border-radius: 5px; background: #ffffff;
             padding: 4px; font-size: 12.5px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            max-width: 46px;
         }
         .status-txt-in {
             flex: 1; min-width: 0; border: none; border-radius: 5px;
@@ -241,9 +305,17 @@
             background: var(--blue-btn); color: #ffffff; border: none;
             border-radius: 5px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
         }
-        .status-err { font-size: 10.5px; color: #dc2626; font-weight: 700; margin-top: 3px; }
+        .status-extra-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 10.5px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .status-err { font-size: 10.5px; color: #dc2626; font-weight: 700; margin-top: 2px; }
         .status-bubble-live {
-            margin-top: 6px;
+            margin-top: 5px;
             background: var(--blue-btn);
             color: #ffffff;
             font-size: 11.5px;
@@ -252,12 +324,50 @@
             border-radius: 6px;
             word-break: break-word;
             box-shadow: var(--inset);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .status-custom-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            object-fit: cover;
+        }
+
+        /* STATUS BUBBLE ABOVE PROFILE PICTURES */
+        .avatar-stack {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .above-status-pill {
+            background: var(--blue-btn);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 3px 7px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+            max-width: 115px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        body.hide-status-bubbles .above-status-pill {
+            display: none !important;
         }
 
         /* MAIN WORKSPACE */
         main {
-            padding: 20px 28px;
+            padding: 20px 28px 90px;
             overflow-y: auto;
+            position: relative;
         }
         .view-head {
             display: flex;
@@ -327,15 +437,89 @@
         .story-tile-name { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .story-tile-cap { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* WORLD CHATBOX */
+        /* FLOATING ACTION BUTTONS & DRAWERS (BOTTOM RIGHT) */
+        .fab-stack {
+            position: fixed;
+            right: 24px;
+            bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            z-index: 60;
+        }
+        .fab-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: none;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28), var(--inset);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.14s ease;
+        }
+        .fab-btn:hover { transform: scale(1.06); }
+        .fab-plus { background: var(--green-btn); }
+        .fab-chat { background: var(--blue-btn); }
+
+        .floating-widget {
+            position: fixed;
+            right: 88px;
+            bottom: 22px;
+            width: 370px;
+            max-width: calc(100vw - 110px);
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.25);
+            padding: 14px;
+            z-index: 65;
+            border: 1px solid #cbd5e1;
+        }
+        .floating-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* MODAL OVERLAY (FOR NOTIFICATIONS MENU) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 120;
+            padding: 16px;
+        }
+        .modal-card {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            padding: 18px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
+        }
+
+        /* CHATBOX */
         .chat-feed {
-            max-height: 175px; overflow-y: auto; background: #f8fafd;
-            border-radius: 6px; padding: 10px 12px; margin-bottom: 9px;
+            height: 220px; overflow-y: auto; background: #f8fafd;
+            border-radius: 6px; padding: 10px; margin-bottom: 9px;
             display: flex; flex-direction: column; gap: 6px;
         }
         .chat-bubble-line {
-            background: #ffffff; border-radius: 5px; padding: 6px 10px;
-            font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            background: #ffffff; border-radius: 6px; padding: 6px 10px;
+            font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
         }
         .chat-ts { font-size: 10.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-left: 6px; }
 
@@ -345,7 +529,7 @@
             border-radius: var(--r);
             box-shadow: var(--shadow);
             display: grid;
-            grid-template-columns: 116px 1fr;
+            grid-template-columns: 124px 1fr;
             overflow: hidden;
             margin-bottom: 13px;
         }
@@ -354,8 +538,15 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
         }
-        .post-av { width: 100%; height: 110px; object-fit: cover; background: #cbd5e1; }
+        .post-av {
+            width: 96px;
+            height: 96px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
         .read-trigger {
             background: var(--green-btn); color: #ffffff; border: none;
             padding: 7px 6px; font-size: 11.5px; font-weight: 700;
@@ -416,19 +607,15 @@
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 13px; }
         .person-card {
             background: var(--card-bg); border-radius: var(--r); box-shadow: var(--shadow);
-            display: flex; overflow: hidden; min-height: 96px;
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 96px;
         }
-        .person-av { width: 90px; height: 100%; object-fit: cover; background: #cbd5e1; flex-shrink: 0; }
-        .person-info { padding: 10px 13px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        .msn-speech {
-            background: var(--blue-btn); color: #ffffff; font-size: 11px; font-weight: 700;
-            padding: 4px 9px; border-radius: 6px; margin-bottom: 5px; align-self: flex-start; position: relative;
+        .person-av {
+            width: 72px;
+            height: 72px;
+            border-radius: 8px;
         }
-        .msn-speech::before {
-            content: ""; position: absolute; left: -5px; top: 7px;
-            border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 5px solid var(--accent);
-        }
-        .offline-stamp { font-size: 10.5px; color: var(--text-muted); font-style: italic; text-align: right; margin-bottom: 2px; }
+        .person-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .offline-stamp { font-size: 10.5px; color: var(--text-muted); font-style: italic; margin-bottom: 2px; }
         .person-name { font-size: 14.5px; font-weight: 800; }
         .person-state { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
         .person-state.online { color: #15803d; }
@@ -447,7 +634,7 @@
             display: flex; flex-direction: column; gap: 6px;
         }
 
-        /* HYVES PROFILE & KRABBEL */
+        /* HYVES PROFILE & NOTES */
         .hyves-hero {
             height: 170px; border-radius: var(--r); background-size: cover; background-position: center;
             background-color: var(--accent); box-shadow: var(--shadow); margin-bottom: 14px;
@@ -458,7 +645,7 @@
             background: rgba(15, 23, 42, 0.74); color: #ffffff;
             padding: 10px 15px; border-radius: 8px;
         }
-        .hyves-card-overlay img { width: 56px; height: 56px; border-radius: 7px; object-fit: cover; }
+        .hyves-card-overlay img { width: 58px; height: 58px; border-radius: 7px; }
 
         /* AUTH OVERLAY */
         #auth-screen {
@@ -494,16 +681,32 @@
     </div>
 </div>
 
+<!-- NOTIFICATIONS MODAL (VIEW MORE) -->
+<div id="notif-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotifModal()">
+    <div class="modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:18px; font-weight:800;">All Notifications</h2>
+            <div style="display:flex; gap:6px;">
+                <button class="chip-btn" onclick="markAllNotifsRead()">Mark all read</button>
+                <button class="btn-r" onclick="closeNotifModal()">Close</button>
+            </div>
+        </div>
+        <div id="all-notifs-list" style="overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:7px;"></div>
+    </div>
+</div>
+
 <!-- TOP BAR -->
 <header id="main-header">
     <div class="brand" onclick="goTab('home', document.querySelector('.nav-btn'))">
         <span class="pqc">PQC</span><span class="hat">hat</span>
     </div>
     <div class="topbar-inner">
-        <input type="text" id="search-box" class="search-input" placeholder="Search Public Quotum Chat . . ." oninput="renderWorldFeed()">
+        <div class="search-wrap">
+            <input type="text" id="search-box" class="search-input" placeholder="Search posts, people & forums..." oninput="handleGlobalSearch()" onfocus="handleGlobalSearch()">
+            <div id="search-results-box" class="search-dropdown hidden"></div>
+        </div>
         <div class="topbar-right-group">
-            <button class="poke-alert-btn hidden" id="poke-banner-btn" onclick="clearPokes()">Pokes: <span id="poke-count">0</span></button>
-            <div class="online-pill" id="top-online">0 users online</div>
+            <button class="online-pill" id="top-online" onclick="goTab('active', null)" title="View Active Users">0 users online</button>
         </div>
     </div>
 </header>
@@ -523,7 +726,6 @@
                 <button class="nav-btn" onclick="goTab('chat', this)"><span class="txt">Private Chat</span></button>
                 <button class="nav-btn" onclick="goTab('events', this)"><span class="txt">Hangouts</span></button>
                 <button class="nav-btn" onclick="goTab('account', this)"><span class="txt">Account</span></button>
-                <button class="nav-btn" onclick="goTab('active', this)"><span class="txt">Active Users</span></button>
             </nav>
 
             <!-- ONLY JOINED FORUMS -->
@@ -534,40 +736,75 @@
                 </div>
             </div>
 
-            <!-- SIDE COUNTERS -->
+            <!-- NOTIFICATIONS MENU (REPLACES WORLD & PQCHAT LIVE BOXES) -->
             <div class="side-block">
-                <div class="stat-box">
-                    <div class="stat-box-title">World</div>
-                    <div class="stat-box-red" id="side-world-count">0 Posts</div>
+                <div class="side-label">
+                    <span>Notifications</span>
+                    <span class="badge-count hidden" id="notif-badge">0</span>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-box-title">PQChat Live</div>
-                    <div class="stat-box-green" id="side-live-count">0 Online</div>
+                <div class="notif-box">
+                    <div id="side-latest-notifs">
+                        <div style="font-size:11.5px; color:var(--text-muted); padding:4px;">No notifications yet.</div>
+                    </div>
+                    <button class="view-more-btn" onclick="openNotifModal()">View more</button>
                 </div>
             </div>
         </div>
 
-        <!-- BOTTOM USER STATUS (MANDATORY EMOJI + SEND BUTTON) -->
+        <!-- BOTTOM USER STATUS (EXPANDED EMOJIS + CUSTOM ICON + ABOVE-AVATAR TOGGLE) -->
         <div class="me-dock">
             <div class="me-top-row">
                 <div class="me-username" id="me-name">Loading...</div>
                 <div class="me-song-tag" id="me-song-display"></div>
             </div>
             <div class="me-flex">
-                <img id="me-pfp" class="me-avatar" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat" alt="pfp">
+                <div class="avatar-stack">
+                    <div class="above-status-pill" id="me-above-pill">🐷 Online</div>
+                    <img id="me-pfp" class="me-avatar av-square" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat" alt="pfp">
+                </div>
                 <div class="me-status-col">
-                    <div class="status-line-lbl">Status; <span class="led-green"></span></div>
+                    <div class="status-line-lbl">
+                        <span>Status <span class="led-green"></span></span>
+                        <label style="font-size:10px; cursor:pointer; display:flex; align-items:center; gap:3px;" title="Show status above avatars">
+                            <input type="checkbox" id="toggle-status-bubbles" checked onchange="toggleStatusBubbles(this.checked)"> Bubbles
+                        </label>
+                    </div>
                     <div class="status-compose">
-                        <select id="st-emoji" class="emoji-pick" title="Emoji required">
+                        <select id="st-emoji" class="emoji-pick" title="Pick an emoji">
                             <option value="🐷">🐷</option>
                             <option value="🎧">🎧</option>
                             <option value="🔥">🔥</option>
                             <option value="😎">😎</option>
                             <option value="🎮">🎮</option>
                             <option value="☕">☕</option>
+                            <option value="✨">✨</option>
+                            <option value="💀">💀</option>
+                            <option value="🚀">🚀</option>
+                            <option value="💜">💜</option>
+                            <option value="🌙">🌙</option>
+                            <option value="⚡">⚡</option>
+                            <option value="🍕">🍕</option>
+                            <option value="🎨">🎨</option>
+                            <option value="💻">💻</option>
+                            <option value="🐾">🐾</option>
+                            <option value="🌈">🌈</option>
+                            <option value="💤">💤</option>
+                            <option value="🎉">🎉</option>
+                            <option value="📸">📸</option>
+                            <option value="👑">👑</option>
+                            <option value="🍓">🍓</option>
+                            <option value="🛸">🛸</option>
+                            <option value="🎸">🎸</option>
                         </select>
                         <input type="text" id="st-text" class="status-txt-in" maxlength="60" placeholder="Status...">
                         <button class="send-btn-xs" onclick="submitStatus()">Send</button>
+                    </div>
+                    <div class="status-extra-row">
+                        <label style="cursor:pointer; font-weight:700; color:var(--accent);">
+                            + Tiny icon
+                            <input type="file" id="st-icon-file" accept="image/*" class="hidden" onchange="onPickStatusIcon(this)">
+                        </label>
+                        <span id="st-icon-label">Default emoji</span>
                     </div>
                     <div class="status-err" id="st-err"></div>
                     <div class="status-bubble-live" id="st-current">🐷 Online</div>
@@ -578,7 +815,7 @@
 
     <!-- MAIN CONTENT -->
     <main>
-        <!-- TAB 1: HOME (WORLD ONLY + PHOTO STRIP + WORLD CHAT + WALL) -->
+        <!-- TAB 1: HOME (NO HASHTAGS AT TOP + CLEAN WALL + FLOATING BUTTONS) -->
         <div id="tab-home">
             <div class="view-head">
                 <h1 id="home-title">Welcome!</h1>
@@ -588,12 +825,9 @@
                 </div>
             </div>
 
-            <!-- SORT & TRENDING TAGS ON WORLD -->
+            <!-- SORT BAR ONLY (NO HASHTAGS AT TOP) -->
             <div class="bar-panel">
-                <div class="btn-row" id="trending-tags-bar">
-                    <span class="tag-pill" style="background:#dbeafe; color:#1e3a8a;">World</span>
-                    <button class="chip-btn active" onclick="filterTag('', this)">All Tags</button>
-                </div>
+                <span style="font-size:12px; font-weight:800; color:var(--text-muted);">World Feed</span>
                 <div class="btn-row">
                     <button class="chip-btn active" onclick="setSort('newest', this)">Newest</button>
                     <button class="chip-btn" onclick="setSort('liked', this)">Most Liked</button>
@@ -605,49 +839,6 @@
             <!-- INSTA-STYLE PHOTO SNAP STRIP -->
             <div class="story-strip" id="photo-snaps-strip"></div>
 
-            <!-- PUBLIC WORLD CHATBOX WITH LIMITS -->
-            <div class="panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-                    <strong style="font-size:13.5px;">Public World Chatbox</strong>
-                    <span style="font-size:11px; color:var(--text-muted);">Max 160 chars • 3s cooldown • Last 30 msgs</span>
-                </div>
-                <div class="chat-feed" id="world-chat-list"></div>
-                <div class="row-gap" style="margin-bottom:3px;">
-                    <input type="text" id="world-chat-input" class="fld" maxlength="160" placeholder="Message everyone in World chat...">
-                    <button class="btn-p" onclick="sendWorldMessage()">Send</button>
-                </div>
-                <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
-            </div>
-
-            <!-- WORLD POST COMPOSER (PHOTO FILTER + YOUTUBE LINK + TAGS) -->
-            <div class="panel">
-                <div class="row-gap">
-                    <input type="text" id="p-title" class="fld" maxlength="100" placeholder="Post title...">
-                    <input type="text" id="p-sub" class="fld" maxlength="120" placeholder="Subtitle (optional)...">
-                </div>
-                <div class="row-gap">
-                    <input type="text" id="p-tags" class="fld" maxlength="80" placeholder="Tags e.g. #music #retro #groningen">
-                    <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube link (optional)...">
-                    <select id="p-filter" class="sel" style="max-width:155px;">
-                        <option value="">Filter: Normal</option>
-                        <option value="filter-warm">Filter: Warm Retro</option>
-                        <option value="filter-mono">Filter: Crisp Mono</option>
-                        <option value="filter-vivid">Filter: Vivid</option>
-                    </select>
-                </div>
-                <textarea id="p-body" class="area" maxlength="2000" placeholder="Write something for World..."></textarea>
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                    <div style="display:flex; align-items:center; gap:9px;">
-                        <label class="upload-chip">
-                            Attach Photo
-                            <input type="file" id="p-file" accept="image/*" class="hidden" onchange="onPickPostPhoto(this)">
-                        </label>
-                        <span id="p-file-status" style="font-size:12px; color:var(--text-muted); font-weight:600;"></span>
-                    </div>
-                    <button class="btn-p" onclick="publishWorldPost()">Publish Post</button>
-                </div>
-            </div>
-
             <!-- WORLD POSTS -->
             <div id="world-posts-list"></div>
 
@@ -656,7 +847,7 @@
             <div class="grid-cards" id="home-friends-grid"></div>
         </div>
 
-        <!-- TAB 2: FORUMS (JOIN OR CREATE MAX 1 PER PROFILE) -->
+        <!-- TAB 2: FORUMS -->
         <div id="tab-forums" class="hidden">
             <div class="view-head">
                 <h1 id="forums-heading">Forums</h1>
@@ -686,7 +877,7 @@
             </div>
         </div>
 
-        <!-- TAB 3: FRIENDS (REQUESTS, ACCEPT/DECLINE, ONLY YOUR FRIENDS + POKE) -->
+        <!-- TAB 3: FRIENDS -->
         <div id="tab-friends" class="hidden">
             <div class="view-head"><h1>Friends</h1></div>
 
@@ -700,7 +891,7 @@
             <div class="grid-cards" id="members-grid"></div>
         </div>
 
-        <!-- TAB 4: PRIVATE CHAT (FRIENDS ONLY + MSN NUDGE + TYPING) -->
+        <!-- TAB 4: PRIVATE CHAT -->
         <div id="tab-chat" class="hidden">
             <div class="view-head"><h1>Private Chat (Friends Only)</h1></div>
             <div class="dm-grid" id="dm-panel-wrap">
@@ -741,16 +932,16 @@
             <div class="grid-cards" id="events-grid"></div>
         </div>
 
-        <!-- TAB 6: ACCOUNT (HYVES CUSTOMIZER + SONG + KRABBEL GUESTBOOK) -->
+        <!-- TAB 6: ACCOUNT -->
         <div id="tab-account" class="hidden">
             <div class="view-head">
-                <h1>Hyves Profile Customizer</h1>
+                <h1>Your Profile & Settings</h1>
                 <button class="chip-btn" onclick="doLogout()">Sign Out</button>
             </div>
 
             <div class="hyves-hero" id="hyves-hero-box">
                 <div class="hyves-card-overlay">
-                    <img id="hyves-av-box" src="" alt="av">
+                    <img id="hyves-av-box" class="av-square" src="" alt="av">
                     <div>
                         <div style="font-size:18px; font-weight:800;" id="hyves-name-box">User</div>
                         <div style="font-size:12px;" id="hyves-status-box">🐷 Online</div>
@@ -761,21 +952,11 @@
             </div>
 
             <div class="panel" style="max-width:600px;">
-                <div class="row-gap">
-                    <div style="flex:1;">
-                        <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Accent Color</label>
-                        <input type="color" id="h-accent" value="#2563eb" style="width:100%; height:34px; border:none; border-radius:6px; cursor:pointer;">
-                    </div>
-                    <div style="flex:1;">
-                        <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Card Tint</label>
-                        <input type="color" id="h-tint" value="#ffffff" style="width:100%; height:34px; border:none; border-radius:6px; cursor:pointer;">
-                    </div>
-                </div>
                 <input type="text" id="h-song" class="fld" maxlength="80" style="margin-bottom:8px;" placeholder="Now Playing / Song (e.g. Daft Punk - Around the World)">
-                <textarea id="h-bio" class="area" maxlength="260" placeholder="Hyves bio / about me..."></textarea>
+                <textarea id="h-bio" class="area" maxlength="260" placeholder="Bio / about me..."></textarea>
                 <div class="row-gap">
                     <label class="upload-chip">
-                        Upload Avatar
+                        Upload Avatar (auto 500x500)
                         <input type="file" accept="image/*" class="hidden" onchange="uploadHyvesImg(this, 'pfp')">
                     </label>
                     <label class="upload-chip">
@@ -787,27 +968,75 @@
                 <span id="h-saved-msg" style="margin-left:10px; font-size:12px; font-weight:700; color:#15803d;"></span>
             </div>
 
-            <h3 class="sec-title">Krabbel / Profile Guestbook</h3>
+            <h3 class="sec-title">Notes (Max 3 per person per day)</h3>
             <div class="panel" style="max-width:600px;">
                 <div class="row-gap">
-                    <input type="text" id="krabbel-input" class="fld" maxlength="200" placeholder="Leave a krabbel on your wall...">
-                    <button class="btn-p" onclick="postKrabbel()">Post</button>
+                    <input type="text" id="krabbel-input" class="fld" maxlength="200" placeholder="Leave a Note on your wall...">
+                    <button class="btn-p" onclick="postKrabbel()">Post Note</button>
                 </div>
                 <div id="krabbel-list" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
         </div>
 
-        <!-- TAB 7: ACTIVE USERS (ONLINE FIRST, OFFLINE SECOND WITH LAST ONLINE DATE) -->
+        <!-- TAB 7: ACTIVE USERS (OPENED VIA TOP-RIGHT GREEN BUTTON) -->
         <div id="tab-active" class="hidden">
             <div class="view-head"><h1>Active Users</h1></div>
 
-            <h3 style="font-size:17px; font-weight:800; color:#15803d; margin-bottom:9px;">Category 1 — Online Users</h3>
+            <h3 style="font-size:17px; font-weight:800; color:#15803d; margin-bottom:9px;">Online Users</h3>
             <div class="grid-cards" id="cat-online-grid" style="margin-bottom:22px;"></div>
 
-            <h3 style="font-size:17px; font-weight:800; color:var(--text-muted); margin-bottom:9px;">Category 2 — Offline Users</h3>
+            <h3 style="font-size:17px; font-weight:800; color:var(--text-muted); margin-bottom:9px;">Offline Users</h3>
             <div class="grid-cards" id="cat-offline-grid"></div>
         </div>
     </main>
+</div>
+
+<!-- FLOATING BUTTONS BOTTOM RIGHT (+ CREATE POST ABOVE WORLD CHAT BUBBLE) -->
+<div class="fab-stack" id="fab-controls">
+    <button class="fab-btn fab-plus" onclick="toggleFloatingBox('post')" title="Create World Post">+</button>
+    <button class="fab-btn fab-chat" onclick="toggleFloatingBox('chat')" title="Public World Chat">💬</button>
+</div>
+
+<!-- FLOATING CREATE POST POPUP -->
+<div id="floating-post-box" class="floating-widget hidden">
+    <div class="floating-head">
+        <strong style="font-size:14px;">Create World Post</strong>
+        <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
+    </div>
+    <input type="text" id="p-title" class="fld" maxlength="100" style="margin-bottom:7px;" placeholder="Post title...">
+    <input type="text" id="p-sub" class="fld" maxlength="120" style="margin-bottom:7px;" placeholder="Subtitle (optional)...">
+    <div class="row-gap" style="margin-bottom:7px;">
+        <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube link (optional)...">
+        <select id="p-filter" class="sel" style="max-width:135px;">
+            <option value="">Normal</option>
+            <option value="filter-warm">Warm Retro</option>
+            <option value="filter-mono">Crisp Mono</option>
+            <option value="filter-vivid">Vivid</option>
+        </select>
+    </div>
+    <textarea id="p-body" class="area" maxlength="2000" style="min-height:70px;" placeholder="Write something for World..."></textarea>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <label class="upload-chip">
+            Photo
+            <input type="file" id="p-file" accept="image/*" class="hidden" onchange="onPickPostPhoto(this)">
+        </label>
+        <span id="p-file-status" style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+        <button class="btn-p" onclick="publishWorldPost()">Publish</button>
+    </div>
+</div>
+
+<!-- FLOATING WORLD CHAT POPUP -->
+<div id="floating-chat-box" class="floating-widget hidden">
+    <div class="floating-head">
+        <strong style="font-size:14px;">Public World Chatbox</strong>
+        <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
+    </div>
+    <div class="chat-feed" id="world-chat-list"></div>
+    <div class="row-gap" style="margin-bottom:3px;">
+        <input type="text" id="world-chat-input" class="fld" maxlength="160" placeholder="Message World chat...">
+        <button class="btn-p" onclick="sendWorldMessage()">Send</button>
+    </div>
+    <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
 </div>
 
 <script type="module">
@@ -841,23 +1070,30 @@
     let activeForum = null;
     let activeDmPeer = null;
     let sortMode = 'newest';
-    let activeTag = '';
     let pendingPhoto = "";
+    let pendingStatusIcon = "";
     let lastChatSent = 0;
 
-    function playNudgeTone() {
-        try {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(320, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.08, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
-            osc.connect(gain); gain.connect(ctx.destination);
-            osc.start(); osc.stop(ctx.currentTime + 0.26);
-        } catch (_) {}
+    // 500x500 SQUARE CENTER CROP SO AVATARS NEVER MORPH
+    function cropAvatar500(file) {
+        return new Promise((res) => {
+            const r = new FileReader();
+            r.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    c.width = 500;
+                    c.height = 500;
+                    const side = Math.min(img.width, img.height);
+                    const sx = (img.width - side) / 2;
+                    const sy = (img.height - side) / 2;
+                    c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 500, 500);
+                    res(c.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = ev.target.result;
+            };
+            r.readAsDataURL(file);
+        });
     }
 
     function compressPhoto(file, maxW, quality = 0.72) {
@@ -885,6 +1121,36 @@
         return m ? m[1] : null;
     }
 
+    function playNudgeTone() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(320, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.26);
+        } catch (_) {}
+    }
+
+    // HELPER: PUSH NOTIFICATION TO ANY USER
+    async function pushNotification(targetUid, text) {
+        if (!targetUid) return;
+        const notifObj = {
+            id: "n_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            text,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + " • " + new Date().toLocaleDateString('en-GB'),
+            read: false,
+            timestamp: Date.now()
+        };
+        await updateDoc(doc(db, "users", targetUid), {
+            notifications: arrayUnion(notifObj)
+        }).catch(() => {});
+    }
+
     // AUTH
     window.doRegister = async () => {
         const username = document.getElementById('auth-user').value.trim();
@@ -897,14 +1163,13 @@
             await setDoc(doc(db, "users", cred.user.uid), {
                 username,
                 memberSince: today,
-                pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(username)}`,
+                pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(username)}&size=500`,
                 banner: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
                 statusEmoji: "🐷",
+                statusIcon: "",
                 statusText: "Online",
                 nowPlaying: "",
                 bio: "",
-                accentColor: "#2563eb",
-                cardTint: "#ffffff",
                 lastSeen: Date.now(),
                 lastOnlineDate: today,
                 friends: [],
@@ -912,7 +1177,13 @@
                 outgoingRequests: [],
                 joinedForums: [],
                 ownedForum: "",
-                pokesFrom: [],
+                notifications: [{
+                    id: "welcome_" + Date.now(),
+                    text: `Welcome to PQChat, ${username}!`,
+                    time: today,
+                    read: false,
+                    timestamp: Date.now()
+                }],
                 krabbels: [],
                 typingTo: ""
             });
@@ -962,6 +1233,13 @@
         }
     });
 
+    function renderStatusBadgeHtml(u) {
+        const iconPart = u.statusIcon
+            ? `<img class="status-custom-icon" src="${u.statusIcon}" alt="icon">`
+            : `<span>${u.statusEmoji || "🐷"}</span>`;
+        return `${iconPart} <span>${u.statusText || "Online"}</span>`;
+    }
+
     function connectStreams() {
         onSnapshot(collection(db, "users"), (snap) => {
             allUsers = [];
@@ -976,22 +1254,18 @@
 
                 if (d.id === me.uid) {
                     meData = u;
-                    applyTheme(u);
+                    applyProfilePreview(u);
                     document.getElementById('home-title').innerText = `Welcome, ${u.username}!`;
                     document.getElementById('me-name').innerText = u.username;
                     document.getElementById('me-pfp').src = u.pfp;
                     document.getElementById('me-song-display').innerText = u.nowPlaying ? `♫ ${u.nowPlaying}` : "";
-                    document.getElementById('st-current').innerText = `${u.statusEmoji || "🐷"} ${u.statusText || "Online"}`;
+                    document.getElementById('st-current').innerHTML = renderStatusBadgeHtml(u);
+                    document.getElementById('me-above-pill').innerHTML = renderStatusBadgeHtml(u);
 
                     const reqs = u.incomingRequests || [];
                     const rb = document.getElementById('req-badge');
                     rb.innerText = reqs.length;
                     rb.classList.toggle('hidden', reqs.length === 0);
-
-                    const pokes = u.pokesFrom || [];
-                    const pb = document.getElementById('poke-banner-btn');
-                    document.getElementById('poke-count').innerText = pokes.length;
-                    pb.classList.toggle('hidden', pokes.length === 0);
 
                     if (u.ownedForum) {
                         document.getElementById('create-forum-box').innerHTML = `
@@ -999,18 +1273,19 @@
                             <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">1 forum per profile limit reached.</p>
                         `;
                     }
+                    renderNotificationsWidget(u.notifications || []);
                     renderKrabbels();
                 }
             });
 
             document.getElementById('top-online').innerText = `${onlineTotal} users online`;
-            document.getElementById('side-live-count').innerText = `${onlineTotal} Online`;
 
             renderJoinedSidebar();
             renderFriendsTab();
             renderActiveTab();
             renderDmPeers();
             updateTypingIndicator();
+            renderWorldFeed();
         });
 
         onSnapshot(collection(db, "forums"), (snap) => {
@@ -1060,19 +1335,138 @@
         });
     }
 
-    // STATUS (MANDATORY EMOJI + SEND CLICK)
+    // NOTIFICATIONS MENU (2 LATEST IN SIDEBAR + FULL MODAL ON VIEW MORE)
+    function renderNotificationsWidget(notifs) {
+        const sorted = [...notifs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        const unreadCount = sorted.filter(n => !n.read).length;
+
+        const badge = document.getElementById('notif-badge');
+        badge.innerText = unreadCount;
+        badge.classList.toggle('hidden', unreadCount === 0);
+
+        const latestTwo = sorted.slice(0, 2);
+        const sideBox = document.getElementById('side-latest-notifs');
+        sideBox.innerHTML = latestTwo.length
+            ? latestTwo.map(n => `
+                <div class="notif-mini-item ${n.read ? '' : 'unread'}">
+                    ${n.text}
+                    <span class="notif-time">${n.time || ''}</span>
+                </div>
+            `).join('')
+            : `<div style="font-size:11.5px; color:var(--text-muted); padding:4px;">No notifications yet.</div>`;
+
+        const allBox = document.getElementById('all-notifs-list');
+        allBox.innerHTML = sorted.length
+            ? sorted.map(n => `
+                <div class="notif-mini-item ${n.read ? '' : 'unread'}" style="font-size:12.5px; padding:9px 11px;">
+                    ${n.text}
+                    <span class="notif-time">${n.time || ''}</span>
+                </div>
+            `).join('')
+            : `<div style="font-size:12.5px; color:var(--text-muted);">No notifications yet.</div>`;
+    }
+
+    window.openNotifModal = () => document.getElementById('notif-modal').classList.remove('hidden');
+    window.closeNotifModal = () => document.getElementById('notif-modal').classList.add('hidden');
+    window.markAllNotifsRead = async () => {
+        if (!meData) return;
+        const updated = (meData.notifications || []).map(n => ({ ...n, read: true }));
+        await updateDoc(doc(db, "users", me.uid), { notifications: updated });
+    };
+
+    // FLOATING BUTTONS (+ CREATE POST & WORLD CHAT BUBBLE)
+    window.toggleFloatingBox = (which) => {
+        const pBox = document.getElementById('floating-post-box');
+        const cBox = document.getElementById('floating-chat-box');
+        if (which === 'post') {
+            const wasHidden = pBox.classList.contains('hidden');
+            cBox.classList.add('hidden');
+            pBox.classList.toggle('hidden', !wasHidden);
+        } else if (which === 'chat') {
+            const wasHidden = cBox.classList.contains('hidden');
+            pBox.classList.add('hidden');
+            cBox.classList.toggle('hidden', !wasHidden);
+            if (wasHidden) renderWorldChat();
+        } else {
+            pBox.classList.add('hidden');
+            cBox.classList.add('hidden');
+        }
+    };
+
+    // WORKING GLOBAL SEARCH (POSTS, USERS, FORUMS)
+    window.handleGlobalSearch = () => {
+        const q = document.getElementById('search-box').value.trim().toLowerCase();
+        const box = document.getElementById('search-results-box');
+        if (!q) {
+            box.classList.add('hidden');
+            renderWorldFeed();
+            return;
+        }
+        renderWorldFeed();
+
+        const userHits = allUsers.filter(u => (u.username || '').toLowerCase().includes(q)).slice(0, 4);
+        const forumHits = forums.filter(f => (f.name || '').toLowerCase().includes(q) || (f.description || '').toLowerCase().includes(q)).slice(0, 3);
+        const postHits = allPosts.filter(p => (p.title || '').toLowerCase().includes(q) || (p.body || '').toLowerCase().includes(q)).slice(0, 4);
+
+        let html = '';
+        if (userHits.length) {
+            html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">USERS</div>`;
+            html += userHits.map(u => `<div class="search-hit" onclick="jumpToTab('friends', 2)"><span>👤 <strong>${u.username}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
+        }
+        if (forumHits.length) {
+            html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">FORUMS</div>`;
+            html += forumHits.map(f => `<div class="search-hit" onclick="jumpForum('${f.name}'); document.getElementById('search-results-box').classList.add('hidden');"><span>💬 <strong>f/${f.name}</strong></span><span style="font-size:11px; color:var(--text-muted);">${f.description}</span></div>`).join('');
+        }
+        if (postHits.length) {
+            html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">POSTS</div>`;
+            html += postHits.map(p => `<div class="search-hit" onclick="jumpToTab('home', 0); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${p.title}</strong></span><span style="font-size:11px; color:var(--text-muted);">${p.scope}</span></div>`).join('');
+        }
+        if (!html) html = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">No results for "${q}".</div>`;
+
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+    };
+
+    window.jumpToTab = (tabName, navIndex) => {
+        document.getElementById('search-results-box').classList.add('hidden');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        goTab(tabName, navBtns[navIndex] || null);
+    };
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrap')) {
+            document.getElementById('search-results-box')?.classList.add('hidden');
+        }
+    });
+
+    // STATUS + CUSTOM SMALL ICON + TOGGLE SWITCH
+    window.toggleStatusBubbles = (enabled) => {
+        document.body.classList.toggle('hide-status-bubbles', !enabled);
+    };
+
+    window.onPickStatusIcon = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingStatusIcon = await compressPhoto(inp.files[0], 64, 0.8);
+        document.getElementById('st-icon-label').innerText = "Custom icon ready";
+    };
+
     window.submitStatus = async () => {
         const emoji = document.getElementById('st-emoji').value;
         const txt = document.getElementById('st-text').value.trim();
         const err = document.getElementById('st-err');
-        if (!emoji) { err.innerText = "Pick an emoji!"; return; }
         if (!txt) { err.innerText = "Write status text!"; return; }
         err.innerText = "";
-        await updateDoc(doc(db, "users", me.uid), { statusEmoji: emoji, statusText: txt });
+        await updateDoc(doc(db, "users", me.uid), {
+            statusEmoji: emoji,
+            statusIcon: pendingStatusIcon || "",
+            statusText: txt
+        });
         document.getElementById('st-text').value = "";
+        pendingStatusIcon = "";
+        document.getElementById('st-icon-label').innerText = "Default emoji";
     };
 
-    // WORLD CHAT WITH LIMITS
+    // WORLD CHAT
     window.sendWorldMessage = async () => {
         const inp = document.getElementById('world-chat-input');
         const msg = inp.value.trim();
@@ -1100,7 +1494,7 @@
         box.scrollTop = box.scrollHeight;
     }
 
-    // POSTS, UPVOTE/DOWNVOTE, 1-LIKE-PER-USER, REPOST, REACTIONS, SUB-REPLIES
+    // POSTS
     window.onPickPostPhoto = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
         document.getElementById('p-file-status').innerText = "Processing...";
@@ -1111,13 +1505,11 @@
     window.publishWorldPost = async () => {
         const title = document.getElementById('p-title').value.trim();
         const subtitle = document.getElementById('p-sub').value.trim();
-        const tagsRaw = document.getElementById('p-tags').value.trim();
         const ytUrl = document.getElementById('p-yt').value.trim();
         const filterClass = document.getElementById('p-filter').value;
         const body = document.getElementById('p-body').value.trim();
         if (!title) return;
 
-        const tags = tagsRaw.split(/[\s,]+/).map(t => t.replace(/^#/, '').toLowerCase()).filter(Boolean).slice(0, 5);
         const now = new Date();
         await addDoc(collection(db, "posts"), {
             scope: 'World',
@@ -1126,7 +1518,6 @@
             title,
             subtitle,
             body,
-            tags,
             ytId: extractYouTubeId(ytUrl) || "",
             image: pendingPhoto || "",
             filterClass,
@@ -1143,12 +1534,12 @@
 
         document.getElementById('p-title').value = "";
         document.getElementById('p-sub').value = "";
-        document.getElementById('p-tags').value = "";
         document.getElementById('p-yt').value = "";
         document.getElementById('p-body').value = "";
         document.getElementById('p-file').value = "";
         document.getElementById('p-file-status').innerText = "";
         pendingPhoto = "";
+        toggleFloatingBox(null);
     };
 
     window.repostPost = async (postId) => {
@@ -1163,7 +1554,6 @@
             title: orig.title,
             subtitle: orig.subtitle || "",
             body: orig.body || "",
-            tags: orig.tags || [],
             ytId: orig.ytId || "",
             image: orig.image || "",
             filterClass: orig.filterClass || "",
@@ -1178,15 +1568,17 @@
         });
     };
 
-    // 1 LIKE PER USER
     window.toggleLike = async (id) => {
         const p = allPosts.find(x => x.id === id);
         if (!p) return;
         const arr = p.likedBy || [];
-        await updateDoc(doc(db, "posts", id), { likedBy: arr.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid) });
+        const adding = !arr.includes(me.uid);
+        await updateDoc(doc(db, "posts", id), { likedBy: adding ? arrayUnion(me.uid) : arrayRemove(me.uid) });
+        if (adding && p.authorId !== me.uid) {
+            await pushNotification(p.authorId, `❤️ ${meData.username} liked your post "${p.title}"`);
+        }
     };
 
-    // REDDIT SCORE (+1 / -1 PER USER)
     window.votePost = async (id, dir) => {
         const p = allPosts.find(x => x.id === id);
         if (!p) return;
@@ -1221,6 +1613,9 @@
             subs: []
         });
         await updateDoc(doc(db, "posts", postId), { comments });
+        if (p && p.authorId !== me.uid) {
+            await pushNotification(p.authorId, `💬 ${meData.username} replied to "${p.title}"`);
+        }
         document.getElementById(`rsubj-${postId}`).value = "";
         document.getElementById(`rbody-${postId}`).value = "";
     };
@@ -1245,22 +1640,6 @@
         renderWorldFeed();
     };
 
-    window.filterTag = (tag, btn) => {
-        activeTag = tag;
-        renderTrendingTags();
-        renderWorldFeed();
-    };
-
-    function renderTrendingTags() {
-        const counts = {};
-        allPosts.filter(p => p.scope === 'World').forEach(p => (p.tags || []).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
-        const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
-        const bar = document.getElementById('trending-tags-bar');
-        bar.innerHTML = `<span class="tag-pill" style="background:#dbeafe; color:#1e3a8a;">World</span>` +
-            `<button class="chip-btn ${activeTag === '' ? 'active' : ''}" onclick="filterTag('', this)">All</button>` +
-            top.map(t => `<button class="chip-btn ${activeTag === t ? 'active' : ''}" onclick="filterTag('${t}', this)">#${t}</button>`).join('');
-    }
-
     function renderPhotoSnaps() {
         const snaps = allPosts.filter(p => p.scope === 'World' && p.image).slice(0, 8);
         const strip = document.getElementById('photo-snaps-strip');
@@ -1277,7 +1656,7 @@
     }
 
     function renderPostCard(p) {
-        const au = usersMap[p.authorId] || { username: "Member", memberSince: "--/--/----", pfp: "https://api.dicebear.com/9.x/identicon/svg?seed=x", cardTint: "#ffffff" };
+        const au = usersMap[p.authorId] || { username: "Member", memberSince: "--/--/----", pfp: "https://api.dicebear.com/9.x/identicon/svg?seed=x&size=500", statusEmoji: "🐷", statusText: "Online" };
         const likedBy = p.likedBy || [];
         const isLiked = likedBy.includes(me.uid);
         const ups = p.upvoters || [];
@@ -1288,9 +1667,12 @@
         const emojis = ["👍", "😂", "🔥", "❤️"];
 
         return `
-            <div class="post-box" style="background:${au.cardTint || '#ffffff'};">
+            <div class="post-box">
                 <div class="post-aside">
-                    <img class="post-av" src="${au.pfp}" alt="av">
+                    <div class="avatar-stack">
+                        <div class="above-status-pill">${renderStatusBadgeHtml(au)}</div>
+                        <img class="post-av av-square" src="${au.pfp}" alt="av">
+                    </div>
                     <button class="read-trigger" onclick="document.getElementById('drawer-${p.id}').classList.toggle('open')">
                         Read more (${comments.length})
                     </button>
@@ -1323,7 +1705,6 @@
                                 return `<button class="rxn-btn ${arr.includes(me.uid) ? 'on' : ''}" onclick="toggleRxn('${p.id}', '${em}')">${em} ${arr.length}</button>`;
                             }).join('')}
                             <button class="act-btn" onclick="repostPost('${p.id}')">Repost</button>
-                            ${(p.tags || []).map(t => `<span class="tag-pill">#${t}</span>`).join('')}
                         </div>
 
                         <div class="thread-drawer" id="drawer-${p.id}">
@@ -1362,12 +1743,10 @@
     }
 
     window.renderWorldFeed = () => {
-        renderTrendingTags();
         renderPhotoSnaps();
         const q = document.getElementById('search-box').value.toLowerCase();
         let list = allPosts.filter(p => {
             if (p.scope !== 'World') return false;
-            if (activeTag && !(p.tags || []).includes(activeTag)) return false;
             const au = usersMap[p.authorId] || {};
             return p.title.toLowerCase().includes(q) ||
                    (p.subtitle || "").toLowerCase().includes(q) ||
@@ -1380,19 +1759,24 @@
         if (sortMode === 'discussed') list.sort((a, b) => (b.comments?.length || 0) - (a.comments?.length || 0));
         if (sortMode === 'random') list.sort(() => Math.random() - 0.5);
 
-        document.getElementById('side-world-count').innerText = `${list.length} Posts`;
         document.getElementById('world-posts-list').innerHTML = list.length
             ? list.map(renderPostCard).join('')
-            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No World posts yet.</div>`;
+            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No World posts yet. Click + in the bottom right to post!</div>`;
     };
 
-    // FORUMS (SIDEBAR ONLY SHOWS JOINED FORUMS, MAX 1 CREATED PER PROFILE)
+    // FORUMS
     window.makeForum = async () => {
         if (meData?.ownedForum) return;
         const name = document.getElementById('f-name').value.trim().replace(/^f\//i, '');
         const desc = document.getElementById('f-desc').value.trim();
         if (!name) return;
-        await addDoc(collection(db, "forums"), { name, description: desc || "Forum", creatorName: meData.username });
+        await addDoc(collection(db, "forums"), {
+            name,
+            description: desc || "Forum",
+            creatorId: me.uid,
+            creatorName: meData.username,
+            members: [me.uid]
+        });
         await updateDoc(doc(db, "users", me.uid), { ownedForum: name, joinedForums: arrayUnion(name) });
         document.getElementById('f-name').value = "";
         document.getElementById('f-desc').value = "";
@@ -1466,7 +1850,7 @@
             const now = new Date();
             await addDoc(collection(db, "posts"), {
                 scope: 'Forum', forumName: name, authorId: me.uid, title, subtitle, body,
-                tags: [], ytId: "", image: "", filterClass: "",
+                ytId: "", image: "", filterClass: "",
                 likedBy: [], upvoters: [], downvoters: [],
                 reactions: { "👍": [], "😂": [], "🔥": [], "❤️": [] },
                 comments: [], repostedBy: "",
@@ -1492,11 +1876,13 @@
     window.reqFriend = async (id) => {
         await updateDoc(doc(db, "users", id), { incomingRequests: arrayUnion(me.uid) });
         await updateDoc(doc(db, "users", me.uid), { outgoingRequests: arrayUnion(id) });
+        await pushNotification(id, `🤝 ${meData.username} sent you a friend request!`);
     };
 
     window.acceptFriend = async (id) => {
         await updateDoc(doc(db, "users", me.uid), { incomingRequests: arrayRemove(id), friends: arrayUnion(id) });
         await updateDoc(doc(db, "users", id), { outgoingRequests: arrayRemove(me.uid), friends: arrayUnion(me.uid) });
+        await pushNotification(id, `🎉 ${meData.username} accepted your friend request!`);
     };
 
     window.declineFriend = async (id) => {
@@ -1505,11 +1891,7 @@
     };
 
     window.pokeUser = async (id) => {
-        await updateDoc(doc(db, "users", id), { pokesFrom: arrayUnion(meData.username) });
-    };
-
-    window.clearPokes = async () => {
-        await updateDoc(doc(db, "users", me.uid), { pokesFrom: [] });
+        await pushNotification(id, `👉 ${meData.username} poked you!`);
     };
 
     function renderFriendsTab() {
@@ -1522,7 +1904,7 @@
         reqGrid.innerHTML = inc.length ? inc.map(id => {
             const u = usersMap[id];
             if (!u) return "";
-            return `<div class="person-card"><img class="person-av" src="${u.pfp}" alt="av"><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
+            return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No pending requests.</div>`;
 
         const myFriends = allUsers.filter(u => fIds.includes(u.id));
@@ -1534,8 +1916,7 @@
         } else {
             const html = myFriends.map(u => {
                 const on = onlineNow(u);
-                const st = `${u.statusEmoji || "🐷"} ${u.statusText || "Online"}`;
-                return `<div class="person-card"><img class="person-av" src="${u.pfp}" alt="av"><div class="person-info">${on ? `<div class="msn-speech">${st}</div>` : `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>`}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><button class="btn-a" style="margin-top:6px; width:fit-content;" onclick="pokeUser('${u.id}')">Poke</button></div></div>`;
+                return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><button class="btn-a" style="margin-top:6px; width:fit-content;" onclick="pokeUser('${u.id}')">Poke</button></div></div>`;
             }).join('');
             fGrid.innerHTML = html; hGrid.innerHTML = html;
         }
@@ -1543,25 +1924,25 @@
         const others = allUsers.filter(u => u.id !== me.uid && !fIds.includes(u.id) && !inc.includes(u.id));
         document.getElementById('members-grid').innerHTML = others.length ? others.map(u => {
             const sent = out.includes(u.id);
-            return `<div class="person-card"><img class="person-av" src="${u.pfp}" alt="av"><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Pending' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
+            return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Pending' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members to add.</div>`;
     }
 
-    // ACTIVE USERS (CATEGORY 1 ONLINE, CATEGORY 2 OFFLINE + LAST ONLINE DATE)
+    // ACTIVE USERS (OPENED VIA TOP-RIGHT GREEN BUTTON)
     function renderActiveTab() {
         const onList = allUsers.filter(u => onlineNow(u));
         const offList = allUsers.filter(u => !onlineNow(u));
 
         document.getElementById('cat-online-grid').innerHTML = onList.length ? onList.map(u => `
-            <div class="person-card"><img class="person-av" src="${u.pfp}" alt="av"><div class="person-info"><div class="msn-speech">${u.statusEmoji || "🐷"} ${u.statusText || "Online"}</div><div class="person-name">${u.username}</div><div class="person-state online">Online</div></div></div>
+            <div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state online">Online</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No users online.</div>`;
 
         document.getElementById('cat-offline-grid').innerHTML = offList.length ? offList.map(u => `
-            <div class="person-card"><img class="person-av" src="${u.pfp}" alt="av"><div class="person-info"><div class="offline-stamp">Last online; ${u.lastOnlineDate || "unknown"}</div><div class="person-name">${u.username}</div><div class="person-state">Offline</div></div></div>
+            <div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="offline-stamp">Last online; ${u.lastOnlineDate || "unknown"}</div><div class="person-name">${u.username}</div><div class="person-state">Offline</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No offline users.</div>`;
     }
 
-    // PRIVATE CHAT (FRIENDS ONLY + MSN NUDGE + TYPING)
+    // PRIVATE CHAT
     function renderDmPeers() {
         const fIds = meData?.friends || [];
         const el = document.getElementById('dm-peers');
@@ -1666,23 +2047,16 @@
         }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangouts yet.</div>`;
     }
 
-    // HYVES PROFILE & KRABBEL
-    function applyTheme(u) {
-        const ac = u.accentColor || "#2563eb";
-        const tn = u.cardTint || "#ffffff";
-        document.documentElement.style.setProperty('--accent', ac);
-        document.documentElement.style.setProperty('--card-bg', tn);
-
+    // PROFILE PREVIEW & NOTES
+    function applyProfilePreview(u) {
         document.getElementById('hyves-hero-box').style.backgroundImage = `url('${u.banner || ""}')`;
         document.getElementById('hyves-av-box').src = u.pfp;
         document.getElementById('hyves-name-box').innerText = u.username;
-        document.getElementById('hyves-status-box').innerText = `${u.statusEmoji || "🐷"} ${u.statusText || "Online"}`;
+        document.getElementById('hyves-status-box').innerHTML = renderStatusBadgeHtml(u);
         document.getElementById('hyves-song-box').innerText = u.nowPlaying ? `Now Playing: ${u.nowPlaying}` : "";
         document.getElementById('hyves-bio-box').innerText = u.bio || "";
 
         if (document.activeElement !== document.getElementById('h-bio')) {
-            document.getElementById('h-accent').value = ac;
-            document.getElementById('h-tint').value = tn;
             document.getElementById('h-song').value = u.nowPlaying || "";
             document.getElementById('h-bio').value = u.bio || "";
         }
@@ -1691,16 +2065,16 @@
     window.uploadHyvesImg = async (inp, field) => {
         if (!inp.files || !inp.files[0]) return;
         const m = document.getElementById('h-saved-msg');
-        m.innerText = "Uploading...";
-        const data = await compressPhoto(inp.files[0], field === 'banner' ? 1000 : 260, 0.78);
+        m.innerText = "Processing...";
+        const data = field === 'pfp'
+            ? await cropAvatar500(inp.files[0])
+            : await compressPhoto(inp.files[0], 1000, 0.78);
         await updateDoc(doc(db, "users", me.uid), { [field]: data });
         m.innerText = "Updated!";
     };
 
     window.saveHyves = async () => {
         await updateDoc(doc(db, "users", me.uid), {
-            accentColor: document.getElementById('h-accent').value,
-            cardTint: document.getElementById('h-tint').value,
             nowPlaying: document.getElementById('h-song').value.trim(),
             bio: document.getElementById('h-bio').value.trim()
         });
@@ -1711,8 +2085,20 @@
         const inp = document.getElementById('krabbel-input');
         const txt = inp.value.trim();
         if (!txt) return;
+        const todayStr = new Date().toLocaleDateString('en-GB');
+        const myTodayNotes = (meData?.krabbels || []).filter(k => k.fromUid === me.uid && k.dateStr === todayStr);
+        if (myTodayNotes.length >= 3) {
+            alert("Daily limit reached: max 3 Notes per person per day!");
+            return;
+        }
         await updateDoc(doc(db, "users", me.uid), {
-            krabbels: arrayUnion({ from: meData.username, text: txt, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })
+            krabbels: arrayUnion({
+                fromUid: me.uid,
+                from: meData.username,
+                text: txt,
+                dateStr: todayStr,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            })
         });
         inp.value = "";
     };
@@ -1720,8 +2106,8 @@
     function renderKrabbels() {
         const ks = meData?.krabbels || [];
         document.getElementById('krabbel-list').innerHTML = ks.length
-            ? ks.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.time}</span></div>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted);">No krabbels yet.</div>`;
+            ? ks.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.dateStr || ''} ${k.time}</span></div>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">No Notes yet.</div>`;
     }
 
     // NAVIGATION
