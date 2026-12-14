@@ -222,7 +222,7 @@
         .joined-forum-item:hover { background: #eff6ff; color: var(--accent); }
         .joined-forum-item.active { background: var(--blue-btn); color: #ffffff; }
 
-        /* SIDEBAR NOTIFICATIONS WIDGET (REPLACES WORLD & PQCHAT LIVE) */
+        /* SIDEBAR NOTIFICATIONS WIDGET */
         .notif-box {
             background: var(--card-bg);
             border-radius: var(--r);
@@ -269,7 +269,8 @@
             background: rgba(255, 255, 255, 0.56);
         }
         .me-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-        .me-username { font-size: 14px; font-weight: 800; color: #0f172a; }
+        .me-username { font-size: 14px; font-weight: 800; color: #0f172a; cursor: pointer; }
+        .me-username:hover { text-decoration: underline; color: var(--accent); }
         .me-song-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .me-flex { display: flex; gap: 9px; align-items: flex-start; }
 
@@ -286,6 +287,7 @@
             height: 52px;
             border-radius: 7px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.16);
+            cursor: pointer;
         }
         .me-status-col { flex: 1; min-width: 0; }
         .status-line-lbl { font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
@@ -488,7 +490,7 @@
             border-bottom: 1px solid #e2e8f0;
         }
 
-        /* MODAL OVERLAY (FOR NOTIFICATIONS MENU) */
+        /* MODAL OVERLAY */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -546,6 +548,7 @@
             height: 96px;
             border-radius: 8px;
             margin-bottom: 8px;
+            cursor: pointer;
         }
         .read-trigger {
             background: var(--green-btn); color: #ffffff; border: none;
@@ -554,7 +557,8 @@
         }
         .post-main { padding: 13px 17px; display: flex; flex-direction: column; justify-content: space-between; }
         .post-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .post-author { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+        .post-author { font-size: 15.5px; font-weight: 800; color: #0f172a; cursor: pointer; }
+        .post-author:hover { text-decoration: underline; color: var(--accent); }
         .post-meta { font-size: 11px; color: var(--text-muted); font-style: italic; }
         .post-date { text-align: right; font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
         .post-h2 { font-size: 18px; font-weight: 800; margin: 8px 0 3px; color: #0f172a; }
@@ -608,7 +612,9 @@
         .person-card {
             background: var(--card-bg); border-radius: var(--r); box-shadow: var(--shadow);
             display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 96px;
+            cursor: pointer; transition: transform 0.1s ease;
         }
+        .person-card:hover { transform: translateY(-2px); }
         .person-av {
             width: 72px;
             height: 72px;
@@ -634,18 +640,102 @@
             display: flex; flex-direction: column; gap: 6px;
         }
 
-        /* HYVES PROFILE & NOTES */
-        .hyves-hero {
-            height: 170px; border-radius: var(--r); background-size: cover; background-position: center;
-            background-color: var(--accent); box-shadow: var(--shadow); margin-bottom: 14px;
-            padding: 15px; display: flex; align-items: flex-end;
+        /* FULL PROFILE STAGE (OWN + OTHERS + EDIT + THEMES + POST-ITS + MEDIA WALL) */
+        .profile-stage {
+            border-radius: 12px;
+            padding: 18px;
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 255, 255, 0.55);
+            box-shadow: var(--shadow);
         }
-        .hyves-card-overlay {
-            display: flex; align-items: center; gap: 13px;
-            background: rgba(15, 23, 42, 0.74); color: #ffffff;
-            padding: 10px 15px; border-radius: 8px;
+        .profile-banner-card {
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
         }
-        .hyves-card-overlay img { width: 58px; height: 58px; border-radius: 7px; }
+        .profile-hero-left { display: flex; align-items: center; gap: 14px; }
+        .profile-hero-av { width: 88px; height: 88px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.4); }
+        .profile-links-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+        .profile-link-chip {
+            background: rgba(255,255,255,0.16);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .profile-link-chip:hover { background: rgba(255,255,255,0.28); }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .theme-choice {
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .theme-choice.active { border-color: #0f172a; transform: scale(1.02); }
+
+        .media-wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .media-wall-tile {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .media-wall-tile img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .postit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .postit-card {
+            background: #fef08a;
+            color: #1e293b;
+            border-radius: 6px;
+            padding: 11px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+            transform: rotate(-1deg);
+            font-size: 12px;
+        }
+        .postit-card:nth-child(even) {
+            background: #fed7aa;
+            transform: rotate(1deg);
+        }
+        .postit-card:nth-child(3n) {
+            background: #bbf7d0;
+            transform: rotate(-0.6deg);
+        }
 
         /* AUTH OVERLAY */
         #auth-screen {
@@ -681,7 +771,7 @@
     </div>
 </div>
 
-<!-- NOTIFICATIONS MODAL (VIEW MORE) -->
+<!-- NOTIFICATIONS MODAL -->
 <div id="notif-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotifModal()">
     <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -725,7 +815,7 @@
                 </button>
                 <button class="nav-btn" onclick="goTab('chat', this)"><span class="txt">Private Chat</span></button>
                 <button class="nav-btn" onclick="goTab('events', this)"><span class="txt">Hangouts</span></button>
-                <button class="nav-btn" onclick="goTab('account', this)"><span class="txt">Account</span></button>
+                <button class="nav-btn" onclick="openProfile(me?.uid)"><span class="txt">Account</span></button>
             </nav>
 
             <!-- ONLY JOINED FORUMS -->
@@ -736,7 +826,7 @@
                 </div>
             </div>
 
-            <!-- NOTIFICATIONS MENU (REPLACES WORLD & PQCHAT LIVE BOXES) -->
+            <!-- NOTIFICATIONS MENU -->
             <div class="side-block">
                 <div class="side-label">
                     <span>Notifications</span>
@@ -751,16 +841,16 @@
             </div>
         </div>
 
-        <!-- BOTTOM USER STATUS (EXPANDED EMOJIS + CUSTOM ICON + ABOVE-AVATAR TOGGLE) -->
+        <!-- BOTTOM USER STATUS -->
         <div class="me-dock">
             <div class="me-top-row">
-                <div class="me-username" id="me-name">Loading...</div>
+                <div class="me-username" id="me-name" onclick="openProfile(me?.uid)">Loading...</div>
                 <div class="me-song-tag" id="me-song-display"></div>
             </div>
             <div class="me-flex">
                 <div class="avatar-stack">
                     <div class="above-status-pill" id="me-above-pill">🐷 Online</div>
-                    <img id="me-pfp" class="me-avatar av-square" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat" alt="pfp">
+                    <img id="me-pfp" class="me-avatar av-square" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat&size=500" alt="pfp" onclick="openProfile(me?.uid)">
                 </div>
                 <div class="me-status-col">
                     <div class="status-line-lbl">
@@ -815,7 +905,7 @@
 
     <!-- MAIN CONTENT -->
     <main>
-        <!-- TAB 1: HOME (NO HASHTAGS AT TOP + CLEAN WALL + FLOATING BUTTONS) -->
+        <!-- TAB 1: HOME -->
         <div id="tab-home">
             <div class="view-head">
                 <h1 id="home-title">Welcome!</h1>
@@ -825,7 +915,6 @@
                 </div>
             </div>
 
-            <!-- SORT BAR ONLY (NO HASHTAGS AT TOP) -->
             <div class="bar-panel">
                 <span style="font-size:12px; font-weight:800; color:var(--text-muted);">World Feed</span>
                 <div class="btn-row">
@@ -836,13 +925,9 @@
                 </div>
             </div>
 
-            <!-- INSTA-STYLE PHOTO SNAP STRIP -->
             <div class="story-strip" id="photo-snaps-strip"></div>
-
-            <!-- WORLD POSTS -->
             <div id="world-posts-list"></div>
 
-            <!-- FRIENDS ACTIVITY (ONLY ACCEPTED FRIENDS) -->
             <h2 class="sec-title">What your friends are doing:</h2>
             <div class="grid-cards" id="home-friends-grid"></div>
         </div>
@@ -932,53 +1017,125 @@
             <div class="grid-cards" id="events-grid"></div>
         </div>
 
-        <!-- TAB 6: ACCOUNT -->
-        <div id="tab-account" class="hidden">
+        <!-- TAB 6: FULL PROFILE PAGE (FOR YOU AND ANY OTHER USER) -->
+        <div id="tab-profile" class="hidden">
             <div class="view-head">
-                <h1>Your Profile & Settings</h1>
-                <button class="chip-btn" onclick="doLogout()">Sign Out</button>
+                <h1 id="prof-page-title">Profile</h1>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-p hidden" id="prof-edit-toggle-btn" onclick="toggleProfileEdit()">Edit Profile</button>
+                    <button class="chip-btn hidden" id="prof-logout-btn" onclick="doLogout()">Sign Out</button>
+                </div>
             </div>
 
-            <div class="hyves-hero" id="hyves-hero-box">
-                <div class="hyves-card-overlay">
-                    <img id="hyves-av-box" class="av-square" src="" alt="av">
-                    <div>
-                        <div style="font-size:18px; font-weight:800;" id="hyves-name-box">User</div>
-                        <div style="font-size:12px;" id="hyves-status-box">🐷 Online</div>
-                        <div style="font-size:11.5px; color:#93c5fd;" id="hyves-song-box"></div>
-                        <div style="font-size:11px; opacity:0.85;" id="hyves-bio-box"></div>
+            <div id="prof-stage" class="profile-stage">
+                <div class="profile-banner-card" id="prof-banner-card">
+                    <div class="profile-hero-left">
+                        <div class="avatar-stack">
+                            <div class="above-status-pill" id="prof-above-pill">🐷 Online</div>
+                            <img id="prof-av" class="profile-hero-av av-square" src="" alt="av">
+                        </div>
+                        <div>
+                            <div style="font-size:21px; font-weight:800;" id="prof-name">Username</div>
+                            <div style="font-size:12.5px;" id="prof-status">🐷 Online</div>
+                            <div style="font-size:12px; color:#93c5fd; margin-top:2px;" id="prof-song"></div>
+                            <p style="font-size:12.5px; opacity:0.92; margin-top:5px; max-width:520px;" id="prof-bio"></p>
+                            <div class="profile-links-row" id="prof-links-list"></div>
+                        </div>
                     </div>
+                    <div id="prof-actions-area" style="display:flex; gap:7px; flex-wrap:wrap;"></div>
                 </div>
-            </div>
 
-            <div class="panel" style="max-width:600px;">
-                <input type="text" id="h-song" class="fld" maxlength="80" style="margin-bottom:8px;" placeholder="Now Playing / Song (e.g. Daft Punk - Around the World)">
-                <textarea id="h-bio" class="area" maxlength="260" placeholder="Bio / about me..."></textarea>
-                <div class="row-gap">
-                    <label class="upload-chip">
-                        Upload Avatar (auto 500x500)
-                        <input type="file" accept="image/*" class="hidden" onchange="uploadHyvesImg(this, 'pfp')">
-                    </label>
-                    <label class="upload-chip">
-                        Upload Banner
-                        <input type="file" accept="image/*" class="hidden" onchange="uploadHyvesImg(this, 'banner')">
-                    </label>
-                </div>
-                <button class="btn-p" onclick="saveHyves()">Save Profile</button>
-                <span id="h-saved-msg" style="margin-left:10px; font-size:12px; font-weight:700; color:#15803d;"></span>
-            </div>
+                <!-- EDIT MODE (ONLY FOR OWN PROFILE) -->
+                <div id="prof-editor-panel" class="panel hidden">
+                    <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Customize Your Profile & App Theme</h3>
 
-            <h3 class="sec-title">Notes (Max 3 per person per day)</h3>
-            <div class="panel" style="max-width:600px;">
-                <div class="row-gap">
-                    <input type="text" id="krabbel-input" class="fld" maxlength="200" placeholder="Leave a Note on your wall...">
-                    <button class="btn-p" onclick="postKrabbel()">Post Note</button>
+                    <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">Choose 1 of 10 App Themes</div>
+                    <div class="theme-grid" id="theme-selector-grid"></div>
+
+                    <div class="row-gap">
+                        <div style="flex:1;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Profile Font</label>
+                            <select id="pe-font" class="sel">
+                                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
+                                <option value="'JetBrains Mono', monospace">JetBrains Mono (Retro Code)</option>
+                                <option value="Georgia, serif">Georgia (Classic Serif)</option>
+                                <option value="'Courier New', monospace">Courier New (Typewriter)</option>
+                                <option value="'Trebuchet MS', sans-serif">Trebuchet MS (2000s Web)</option>
+                            </select>
+                        </div>
+                        <div style="flex:1;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Now Playing Song</label>
+                            <input type="text" id="pe-song" class="fld" maxlength="80" placeholder="Artist - Song...">
+                        </div>
+                    </div>
+
+                    <div class="row-gap">
+                        <div style="flex:1;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link Label (optional)</label>
+                            <input type="text" id="pe-link-label" class="fld" maxlength="30" placeholder="e.g. My Blog / SoundCloud">
+                        </div>
+                        <div style="flex:2;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link URL (optional)</label>
+                            <input type="text" id="pe-link-url" class="fld" maxlength="160" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <textarea id="pe-bio" class="area" maxlength="300" placeholder="Tell people about yourself..."></textarea>
+
+                    <div class="row-gap">
+                        <label class="upload-chip">
+                            Avatar (500x500)
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadProfileAsset(this, 'pfp')">
+                        </label>
+                        <label class="upload-chip">
+                            Profile Background (Image / GIF)
+                            <input type="file" accept="image/*,.gif" class="hidden" onchange="uploadProfileAsset(this, 'profileBg')">
+                        </label>
+                        <label class="upload-chip">
+                            + Add to Media Wall
+                            <input type="file" accept="image/*,.gif" class="hidden" onchange="addMediaWallItem(this)">
+                        </label>
+                    </div>
+
+                    <button class="btn-p" onclick="saveFullProfile()">Save Profile</button>
+                    <span id="pe-saved-msg" style="margin-left:10px; font-size:12px; font-weight:700; color:#15803d;"></span>
                 </div>
-                <div id="krabbel-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+                <!-- MEDIA WALL -->
+                <div class="panel">
+                    <h3 style="font-size:15.5px; font-weight:800;">Media Wall</h3>
+                    <div class="media-wall-grid" id="prof-media-wall"></div>
+                </div>
+
+                <!-- FRIENDS-ONLY POST-IT CARDS -->
+                <div class="panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size:15.5px; font-weight:800;">📌 Friends Post-it Wall</h3>
+                        <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Only visible to friends</span>
+                    </div>
+                    <div id="postit-composer-wrap" class="row-gap" style="margin-top:9px;">
+                        <input type="text" id="postit-input" class="fld" maxlength="140" placeholder="Stick a Post-it on this friend's profile...">
+                        <button class="btn-a" onclick="addPostIt()">Stick Post-it</button>
+                    </div>
+                    <div class="postit-grid" id="prof-postits-grid"></div>
+                </div>
+
+                <!-- NOTES (MAX 3 PER PERSON PER DAY) -->
+                <div class="panel">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <h3 style="font-size:15.5px; font-weight:800;">Notes</h3>
+                        <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Max 3 Notes per person per day</span>
+                    </div>
+                    <div class="row-gap" style="margin-top:9px;">
+                        <input type="text" id="prof-note-input" class="fld" maxlength="200" placeholder="Write a Note on this profile...">
+                        <button class="btn-p" onclick="postProfileNote()">Post Note</button>
+                    </div>
+                    <div id="prof-notes-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+                </div>
             </div>
         </div>
 
-        <!-- TAB 7: ACTIVE USERS (OPENED VIA TOP-RIGHT GREEN BUTTON) -->
+        <!-- TAB 7: ACTIVE USERS -->
         <div id="tab-active" class="hidden">
             <div class="view-head"><h1>Active Users</h1></div>
 
@@ -991,7 +1148,7 @@
     </main>
 </div>
 
-<!-- FLOATING BUTTONS BOTTOM RIGHT (+ CREATE POST ABOVE WORLD CHAT BUBBLE) -->
+<!-- FLOATING BUTTONS BOTTOM RIGHT -->
 <div class="fab-stack" id="fab-controls">
     <button class="fab-btn fab-plus" onclick="toggleFloatingBox('post')" title="Create World Post">+</button>
     <button class="fab-btn fab-chat" onclick="toggleFloatingBox('chat')" title="Public World Chat">💬</button>
@@ -1054,6 +1211,19 @@
         measurementId: "G-GT3XK04SS8"
     };
 
+    const APP_THEMES = [
+        { id: "msn_classic", name: "MSN Classic", bg: "#dce5f0", sidebar: "#c9d7ea", accent: "#2563eb", header: "linear-gradient(180deg, #6ba4f5 0%, #3d78d0 100%)", nav: "linear-gradient(180deg, #1d4ed8 0%, #172e73 100%)", preview: "#3b82f6" },
+        { id: "hyves_gold", name: "Hyves Gold", bg: "#fef3c7", sidebar: "#fde68a", accent: "#d97706", header: "linear-gradient(180deg, #fbbf24 0%, #d97706 100%)", nav: "linear-gradient(180deg, #b45309 0%, #78350f 100%)", preview: "#f59e0b" },
+        { id: "midnight_dark", name: "Midnight Dark", bg: "#cbd5e1", sidebar: "#94a3b8", accent: "#334155", header: "linear-gradient(180deg, #475569 0%, #1e293b 100%)", nav: "linear-gradient(180deg, #1e293b 0%, #0f172a 100%)", preview: "#1e293b" },
+        { id: "sakura_pink", name: "Sakura Pink", bg: "#fce7f3", sidebar: "#fbcfe8", accent: "#db2777", header: "linear-gradient(180deg, #f472b6 0%, #db2777 100%)", nav: "linear-gradient(180deg, #be185d 0%, #831843 100%)", preview: "#ec4899" },
+        { id: "cyber_lime", name: "Cyber Lime", bg: "#dcfce7", sidebar: "#bbf7d0", accent: "#16a34a", header: "linear-gradient(180deg, #4ade80 0%, #16a34a 100%)", nav: "linear-gradient(180deg, #15803d 0%, #14532d 100%)", preview: "#22c55e" },
+        { id: "sunset_coral", name: "Sunset Coral", bg: "#ffedd5", sidebar: "#fed7aa", accent: "#ea580c", header: "linear-gradient(180deg, #fb923c 0%, #ea580c 100%)", nav: "linear-gradient(180deg, #c2410c 0%, #7c2d12 100%)", preview: "#f97316" },
+        { id: "nordic_ice", name: "Nordic Ice", bg: "#e0f2fe", sidebar: "#bae6fd", accent: "#0284c7", header: "linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)", nav: "linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%)", preview: "#0ea5e9" },
+        { id: "royal_grape", name: "Royal Grape", bg: "#f3e8ff", sidebar: "#e9d5ff", accent: "#7c3aed", header: "linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%)", nav: "linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%)", preview: "#8b5cf6" },
+        { id: "mint_crisp", name: "Mint Crisp", bg: "#ccfbf1", sidebar: "#99f6e4", accent: "#0d9488", header: "linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%)", nav: "linear-gradient(180deg, #0f766e 0%, #134e4a 100%)", preview: "#14b8a6" },
+        { id: "berry_wine", name: "Berry Wine", bg: "#ffe4e6", sidebar: "#fecdd3", accent: "#e11d48", header: "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)", nav: "linear-gradient(180deg, #be123c 0%, #881337 100%)", preview: "#f43f5e" }
+    ];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -1069,12 +1239,13 @@
     let eventsList = [];
     let activeForum = null;
     let activeDmPeer = null;
+    let activeProfileUid = null;
+    let selectedThemeId = "msn_classic";
     let sortMode = 'newest';
     let pendingPhoto = "";
     let pendingStatusIcon = "";
     let lastChatSent = 0;
 
-    // 500x500 SQUARE CENTER CROP SO AVATARS NEVER MORPH
     function cropAvatar500(file) {
         return new Promise((res) => {
             const r = new FileReader();
@@ -1136,7 +1307,6 @@
         } catch (_) {}
     }
 
-    // HELPER: PUSH NOTIFICATION TO ANY USER
     async function pushNotification(targetUid, text) {
         if (!targetUid) return;
         const notifObj = {
@@ -1151,6 +1321,33 @@
         }).catch(() => {});
     }
 
+    function applyAppTheme(themeId) {
+        const th = APP_THEMES.find(t => t.id === themeId) || APP_THEMES[0];
+        document.documentElement.style.setProperty('--bg-canvas', th.bg);
+        document.documentElement.style.setProperty('--sidebar-bg', th.sidebar);
+        document.documentElement.style.setProperty('--accent', th.accent);
+        document.documentElement.style.setProperty('--header-grad', th.header);
+        document.documentElement.style.setProperty('--nav-grad', th.nav);
+    }
+
+    function renderThemeChoices() {
+        const grid = document.getElementById('theme-selector-grid');
+        grid.innerHTML = APP_THEMES.map(t => `
+            <button type="button" class="theme-choice ${selectedThemeId === t.id ? 'active' : ''}"
+                    style="background:${t.sidebar}; color:#0f172a; border-color:${selectedThemeId === t.id ? '#0f172a' : 'transparent'};"
+                    onclick="pickTheme('${t.id}')">
+                <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${t.preview}; margin-right:5px;"></span>
+                ${t.name}
+            </button>
+        `).join('');
+    }
+
+    window.pickTheme = (id) => {
+        selectedThemeId = id;
+        applyAppTheme(id);
+        renderThemeChoices();
+    };
+
     // AUTH
     window.doRegister = async () => {
         const username = document.getElementById('auth-user').value.trim();
@@ -1164,7 +1361,12 @@
                 username,
                 memberSince: today,
                 pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(username)}&size=500`,
-                banner: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
+                profileBg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
+                themeId: "msn_classic",
+                profileFont: "'Plus Jakarta Sans', sans-serif",
+                profileLinks: [],
+                mediaWall: [],
+                postIts: [],
                 statusEmoji: "🐷",
                 statusIcon: "",
                 statusText: "Online",
@@ -1224,6 +1426,7 @@
     onAuthStateChanged(auth, (u) => {
         if (u) {
             me = u;
+            activeProfileUid = u.uid;
             document.getElementById('auth-screen').classList.add('hidden');
             startPresence();
             connectStreams();
@@ -1254,7 +1457,8 @@
 
                 if (d.id === me.uid) {
                     meData = u;
-                    applyProfilePreview(u);
+                    selectedThemeId = u.themeId || "msn_classic";
+                    applyAppTheme(selectedThemeId);
                     document.getElementById('home-title').innerText = `Welcome, ${u.username}!`;
                     document.getElementById('me-name').innerText = u.username;
                     document.getElementById('me-pfp').src = u.pfp;
@@ -1274,7 +1478,6 @@
                         `;
                     }
                     renderNotificationsWidget(u.notifications || []);
-                    renderKrabbels();
                 }
             });
 
@@ -1286,6 +1489,7 @@
             renderDmPeers();
             updateTypingIndicator();
             renderWorldFeed();
+            if (activeProfileUid) renderProfilePage(activeProfileUid);
         });
 
         onSnapshot(collection(db, "forums"), (snap) => {
@@ -1335,7 +1539,196 @@
         });
     }
 
-    // NOTIFICATIONS MENU (2 LATEST IN SIDEBAR + FULL MODAL ON VIEW MORE)
+    // FULL PROFILE VIEW (OWN PROFILE + OTHER USERS' PROFILES)
+    window.openProfile = (uid) => {
+        if (!uid) return;
+        activeProfileUid = uid;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        ['tab-home', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
+            document.getElementById(id).classList.add('hidden');
+        });
+        document.getElementById('tab-profile').classList.remove('hidden');
+        document.getElementById('prof-editor-panel').classList.add('hidden');
+        renderProfilePage(uid);
+    };
+
+    window.toggleProfileEdit = () => {
+        if (activeProfileUid !== me?.uid) return;
+        const ed = document.getElementById('prof-editor-panel');
+        ed.classList.toggle('hidden');
+        if (!ed.classList.contains('hidden') && meData) {
+            selectedThemeId = meData.themeId || "msn_classic";
+            renderThemeChoices();
+            document.getElementById('pe-font').value = meData.profileFont || "'Plus Jakarta Sans', sans-serif";
+            document.getElementById('pe-song').value = meData.nowPlaying || "";
+            document.getElementById('pe-bio').value = meData.bio || "";
+        }
+    };
+
+    function renderProfilePage(uid) {
+        const u = usersMap[uid];
+        if (!u) return;
+        const isMe = uid === me?.uid;
+        const myFriends = meData?.friends || [];
+        const theirFriends = u.friends || [];
+        const areFriends = isMe || (myFriends.includes(uid) && theirFriends.includes(me?.uid));
+        const pFont = u.profileFont || "'Plus Jakarta Sans', sans-serif";
+
+        document.getElementById('prof-page-title').innerText = isMe ? "Your Profile" : `${u.username}'s Profile`;
+        document.getElementById('prof-edit-toggle-btn').classList.toggle('hidden', !isMe);
+        document.getElementById('prof-logout-btn').classList.toggle('hidden', !isMe);
+
+        const stage = document.getElementById('prof-stage');
+        stage.style.backgroundImage = u.profileBg ? `url('${u.profileBg}')` : "none";
+        stage.style.fontFamily = pFont;
+
+        document.getElementById('prof-av').src = u.pfp;
+        document.getElementById('prof-above-pill').innerHTML = renderStatusBadgeHtml(u);
+        document.getElementById('prof-name').innerText = u.username;
+        document.getElementById('prof-status').innerHTML = renderStatusBadgeHtml(u);
+        document.getElementById('prof-song').innerText = u.nowPlaying ? `♫ Now Playing: ${u.nowPlaying}` : "";
+        document.getElementById('prof-bio').innerText = u.bio || "No bio yet.";
+
+        const links = u.profileLinks || [];
+        document.getElementById('prof-links-list').innerHTML = links.map(l => {
+            const safeUrl = l.url.startsWith('http') ? l.url : `https://${l.url}`;
+            return `<a class="profile-link-chip" href="${safeUrl}" target="_blank" rel="noopener">🔗 ${l.label}</a>`;
+        }).join('');
+
+        const actArea = document.getElementById('prof-actions-area');
+        if (isMe) {
+            actArea.innerHTML = `<span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${u.memberSince}</span>`;
+        } else {
+            const sent = (meData?.outgoingRequests || []).includes(uid);
+            actArea.innerHTML = `
+                ${areFriends
+                    ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>`
+                    : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${uid}')">${sent ? 'Pending' : 'Add Friend'}</button>`}
+                <button class="btn-a" onclick="pokeUser('${uid}')">Poke</button>
+            `;
+        }
+
+        // Media wall
+        const mw = u.mediaWall || [];
+        document.getElementById('prof-media-wall').innerHTML = mw.length
+            ? mw.map(m => `<div class="media-wall-tile"><img src="${m.src}" alt="media"><div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">${m.date || ''}</div></div>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No media on wall yet.</div>`;
+
+        // Friends-only post-its
+        document.getElementById('postit-composer-wrap').classList.toggle('hidden', !areFriends || isMe);
+        const postItGrid = document.getElementById('prof-postits-grid');
+        if (!areFriends) {
+            postItGrid.innerHTML = `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">🔒 Post-its are only visible to ${u.username}'s friends.</div>`;
+        } else {
+            const pList = u.postIts || [];
+            postItGrid.innerHTML = pList.length
+                ? pList.slice().reverse().map(pt => `<div class="postit-card"><div style="font-weight:800; margin-bottom:4px;">From ${pt.from}</div><div>${pt.text}</div><div style="font-size:10px; opacity:0.7; margin-top:5px;">${pt.time || ''}</div></div>`).join('')
+                : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No Post-its stuck here yet.</div>`;
+        }
+
+        // Notes (max 3 per person per day)
+        const notes = u.krabbels || [];
+        document.getElementById('prof-notes-list').innerHTML = notes.length
+            ? notes.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.dateStr || ''} ${k.time}</span></div>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">No Notes yet.</div>`;
+    }
+
+    window.uploadProfileAsset = async (inp, field) => {
+        if (!inp.files || !inp.files[0] || !me) return;
+        const msg = document.getElementById('pe-saved-msg');
+        msg.innerText = "Processing...";
+        const data = field === 'pfp'
+            ? await cropAvatar500(inp.files[0])
+            : await compressPhoto(inp.files[0], 1100, 0.78);
+        await updateDoc(doc(db, "users", me.uid), { [field]: data });
+        msg.innerText = "Uploaded!";
+    };
+
+    window.addMediaWallItem = async (inp) => {
+        if (!inp.files || !inp.files[0] || !me) return;
+        const msg = document.getElementById('pe-saved-msg');
+        msg.innerText = "Adding to Media Wall...";
+        const src = await compressPhoto(inp.files[0], 700, 0.74);
+        await updateDoc(doc(db, "users", me.uid), {
+            mediaWall: arrayUnion({ src, date: new Date().toLocaleDateString('en-GB') })
+        });
+        msg.innerText = "Added to Media Wall!";
+    };
+
+    window.saveFullProfile = async () => {
+        if (!me) return;
+        const updates = {
+            themeId: selectedThemeId,
+            profileFont: document.getElementById('pe-font').value,
+            nowPlaying: document.getElementById('pe-song').value.trim(),
+            bio: document.getElementById('pe-bio').value.trim()
+        };
+        const lLabel = document.getElementById('pe-link-label').value.trim();
+        const lUrl = document.getElementById('pe-link-url').value.trim();
+        if (lLabel && lUrl) {
+            updates.profileLinks = arrayUnion({ label: lLabel, url: lUrl });
+            document.getElementById('pe-link-label').value = "";
+            document.getElementById('pe-link-url').value = "";
+        }
+        await updateDoc(doc(db, "users", me.uid), updates);
+        document.getElementById('pe-saved-msg').innerText = "Profile saved!";
+    };
+
+    window.addPostIt = async () => {
+        const targetUid = activeProfileUid;
+        const targetUser = usersMap[targetUid];
+        if (!targetUid || !targetUser || targetUid === me.uid) return;
+        const myFriends = meData?.friends || [];
+        const theirFriends = targetUser.friends || [];
+        if (!myFriends.includes(targetUid) || !theirFriends.includes(me.uid)) {
+            alert("Only accepted friends can place Post-its!");
+            return;
+        }
+        const inp = document.getElementById('postit-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        await updateDoc(doc(db, "users", targetUid), {
+            postIts: arrayUnion({
+                from: meData.username,
+                text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            })
+        });
+        await pushNotification(targetUid, `📌 ${meData.username} stuck a Post-it on your profile!`);
+        inp.value = "";
+    };
+
+    window.postProfileNote = async () => {
+        const targetUid = activeProfileUid || me.uid;
+        const targetUser = usersMap[targetUid];
+        if (!targetUser) return;
+        const inp = document.getElementById('prof-note-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+
+        const todayStr = new Date().toLocaleDateString('en-GB');
+        const myTodayNotes = (targetUser.krabbels || []).filter(k => k.fromUid === me.uid && k.dateStr === todayStr);
+        if (myTodayNotes.length >= 3) {
+            alert("Max 3 Notes per person per day!");
+            return;
+        }
+
+        await updateDoc(doc(db, "users", targetUid), {
+            krabbels: arrayUnion({
+                fromUid: me.uid,
+                from: meData.username,
+                text: txt,
+                dateStr: todayStr,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            })
+        });
+        if (targetUid !== me.uid) {
+            await pushNotification(targetUid, `📝 ${meData.username} left a Note on your profile!`);
+        }
+        inp.value = "";
+    };
+
+    // NOTIFICATIONS MENU
     function renderNotificationsWidget(notifs) {
         const sorted = [...notifs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         const unreadCount = sorted.filter(n => !n.read).length;
@@ -1345,24 +1738,12 @@
         badge.classList.toggle('hidden', unreadCount === 0);
 
         const latestTwo = sorted.slice(0, 2);
-        const sideBox = document.getElementById('side-latest-notifs');
-        sideBox.innerHTML = latestTwo.length
-            ? latestTwo.map(n => `
-                <div class="notif-mini-item ${n.read ? '' : 'unread'}">
-                    ${n.text}
-                    <span class="notif-time">${n.time || ''}</span>
-                </div>
-            `).join('')
+        document.getElementById('side-latest-notifs').innerHTML = latestTwo.length
+            ? latestTwo.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}">${n.text}<span class="notif-time">${n.time || ''}</span></div>`).join('')
             : `<div style="font-size:11.5px; color:var(--text-muted); padding:4px;">No notifications yet.</div>`;
 
-        const allBox = document.getElementById('all-notifs-list');
-        allBox.innerHTML = sorted.length
-            ? sorted.map(n => `
-                <div class="notif-mini-item ${n.read ? '' : 'unread'}" style="font-size:12.5px; padding:9px 11px;">
-                    ${n.text}
-                    <span class="notif-time">${n.time || ''}</span>
-                </div>
-            `).join('')
+        document.getElementById('all-notifs-list').innerHTML = sorted.length
+            ? sorted.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}" style="font-size:12.5px; padding:9px 11px;">${n.text}<span class="notif-time">${n.time || ''}</span></div>`).join('')
             : `<div style="font-size:12.5px; color:var(--text-muted);">No notifications yet.</div>`;
     }
 
@@ -1374,7 +1755,7 @@
         await updateDoc(doc(db, "users", me.uid), { notifications: updated });
     };
 
-    // FLOATING BUTTONS (+ CREATE POST & WORLD CHAT BUBBLE)
+    // FLOATING BUTTONS
     window.toggleFloatingBox = (which) => {
         const pBox = document.getElementById('floating-post-box');
         const cBox = document.getElementById('floating-chat-box');
@@ -1393,7 +1774,7 @@
         }
     };
 
-    // WORKING GLOBAL SEARCH (POSTS, USERS, FORUMS)
+    // GLOBAL SEARCH
     window.handleGlobalSearch = () => {
         const q = document.getElementById('search-box').value.trim().toLowerCase();
         const box = document.getElementById('search-results-box');
@@ -1411,7 +1792,7 @@
         let html = '';
         if (userHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">USERS</div>`;
-            html += userHits.map(u => `<div class="search-hit" onclick="jumpToTab('friends', 2)"><span>👤 <strong>${u.username}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
+            html += userHits.map(u => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); openProfile('${u.id}')"><span>👤 <strong>${u.username}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
         }
         if (forumHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">FORUMS</div>`;
@@ -1671,7 +2052,7 @@
                 <div class="post-aside">
                     <div class="avatar-stack">
                         <div class="above-status-pill">${renderStatusBadgeHtml(au)}</div>
-                        <img class="post-av av-square" src="${au.pfp}" alt="av">
+                        <img class="post-av av-square" src="${au.pfp}" alt="av" onclick="openProfile('${p.authorId}')">
                     </div>
                     <button class="read-trigger" onclick="document.getElementById('drawer-${p.id}').classList.toggle('open')">
                         Read more (${comments.length})
@@ -1682,7 +2063,7 @@
                         ${p.repostedBy ? `<div class="repost-banner">Reposted by ${p.repostedBy}</div>` : ""}
                         <div class="post-top">
                             <div>
-                                <div class="post-author">${au.username}</div>
+                                <div class="post-author" onclick="openProfile('${p.authorId}')">${au.username}</div>
                                 <div class="post-meta">Member since: ${au.memberSince}</div>
                             </div>
                             <div class="post-date">
@@ -1904,7 +2285,7 @@
         reqGrid.innerHTML = inc.length ? inc.map(id => {
             const u = usersMap[id];
             if (!u) return "";
-            return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
+            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No pending requests.</div>`;
 
         const myFriends = allUsers.filter(u => fIds.includes(u.id));
@@ -1916,7 +2297,7 @@
         } else {
             const html = myFriends.map(u => {
                 const on = onlineNow(u);
-                return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><button class="btn-a" style="margin-top:6px; width:fit-content;" onclick="pokeUser('${u.id}')">Poke</button></div></div>`;
+                return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><button class="btn-a" style="margin-top:6px; width:fit-content;" onclick="event.stopPropagation(); pokeUser('${u.id}')">Poke</button></div></div>`;
             }).join('');
             fGrid.innerHTML = html; hGrid.innerHTML = html;
         }
@@ -1924,21 +2305,21 @@
         const others = allUsers.filter(u => u.id !== me.uid && !fIds.includes(u.id) && !inc.includes(u.id));
         document.getElementById('members-grid').innerHTML = others.length ? others.map(u => {
             const sent = out.includes(u.id);
-            return `<div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Pending' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
+            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Pending' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members to add.</div>`;
     }
 
-    // ACTIVE USERS (OPENED VIA TOP-RIGHT GREEN BUTTON)
+    // ACTIVE USERS
     function renderActiveTab() {
         const onList = allUsers.filter(u => onlineNow(u));
         const offList = allUsers.filter(u => !onlineNow(u));
 
         document.getElementById('cat-online-grid').innerHTML = onList.length ? onList.map(u => `
-            <div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state online">Online</div></div></div>
+            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state online">Online</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No users online.</div>`;
 
         document.getElementById('cat-offline-grid').innerHTML = offList.length ? offList.map(u => `
-            <div class="person-card"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="offline-stamp">Last online; ${u.lastOnlineDate || "unknown"}</div><div class="person-name">${u.username}</div><div class="person-state">Offline</div></div></div>
+            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="offline-stamp">Last online; ${u.lastOnlineDate || "unknown"}</div><div class="person-name">${u.username}</div><div class="person-state">Offline</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No offline users.</div>`;
     }
 
@@ -2047,74 +2428,11 @@
         }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangouts yet.</div>`;
     }
 
-    // PROFILE PREVIEW & NOTES
-    function applyProfilePreview(u) {
-        document.getElementById('hyves-hero-box').style.backgroundImage = `url('${u.banner || ""}')`;
-        document.getElementById('hyves-av-box').src = u.pfp;
-        document.getElementById('hyves-name-box').innerText = u.username;
-        document.getElementById('hyves-status-box').innerHTML = renderStatusBadgeHtml(u);
-        document.getElementById('hyves-song-box').innerText = u.nowPlaying ? `Now Playing: ${u.nowPlaying}` : "";
-        document.getElementById('hyves-bio-box').innerText = u.bio || "";
-
-        if (document.activeElement !== document.getElementById('h-bio')) {
-            document.getElementById('h-song').value = u.nowPlaying || "";
-            document.getElementById('h-bio').value = u.bio || "";
-        }
-    }
-
-    window.uploadHyvesImg = async (inp, field) => {
-        if (!inp.files || !inp.files[0]) return;
-        const m = document.getElementById('h-saved-msg');
-        m.innerText = "Processing...";
-        const data = field === 'pfp'
-            ? await cropAvatar500(inp.files[0])
-            : await compressPhoto(inp.files[0], 1000, 0.78);
-        await updateDoc(doc(db, "users", me.uid), { [field]: data });
-        m.innerText = "Updated!";
-    };
-
-    window.saveHyves = async () => {
-        await updateDoc(doc(db, "users", me.uid), {
-            nowPlaying: document.getElementById('h-song').value.trim(),
-            bio: document.getElementById('h-bio').value.trim()
-        });
-        document.getElementById('h-saved-msg').innerText = "Saved!";
-    };
-
-    window.postKrabbel = async () => {
-        const inp = document.getElementById('krabbel-input');
-        const txt = inp.value.trim();
-        if (!txt) return;
-        const todayStr = new Date().toLocaleDateString('en-GB');
-        const myTodayNotes = (meData?.krabbels || []).filter(k => k.fromUid === me.uid && k.dateStr === todayStr);
-        if (myTodayNotes.length >= 3) {
-            alert("Daily limit reached: max 3 Notes per person per day!");
-            return;
-        }
-        await updateDoc(doc(db, "users", me.uid), {
-            krabbels: arrayUnion({
-                fromUid: me.uid,
-                from: meData.username,
-                text: txt,
-                dateStr: todayStr,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            })
-        });
-        inp.value = "";
-    };
-
-    function renderKrabbels() {
-        const ks = meData?.krabbels || [];
-        document.getElementById('krabbel-list').innerHTML = ks.length
-            ? ks.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.dateStr || ''} ${k.time}</span></div>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted);">No Notes yet.</div>`;
-    }
-
     // NAVIGATION
     window.goTab = (name, btn) => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        ['tab-home', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-account', 'tab-active'].forEach(id => {
+        ['tab-home', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
         document.getElementById(`tab-${name}`).classList.remove('hidden');
