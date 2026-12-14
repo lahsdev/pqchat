@@ -3,92 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PQChat — Public Quotum Chat</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <title>PQChat & PQCmedia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-canvas: #dce5f0;
-            --bg-pattern: radial-gradient(#bccbe0 1px, transparent 1px);
-            --header-grad: linear-gradient(180deg, #6ba4f5 0%, #3d78d0 100%);
-            --brand-grad: linear-gradient(180deg, #4b86de 0%, #2456a6 100%);
-            --nav-grad: linear-gradient(180deg, #1d4ed8 0%, #172e73 100%);
+            --bg-pattern: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px);
             --sidebar-bg: #c9d7ea;
             --card-bg: #ffffff;
-            --card-soft: #f7faff;
-            --text-dark: #131c2e;
+            --card-soft: #eef4fb;
+            --text-dark: #162032;
             --text-muted: #586982;
             --accent: #2563eb;
-            --accent-dark: #1d4ed8;
-            --green-btn: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
-            --blue-btn: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
-            --red-btn: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            --header-grad: linear-gradient(180deg, #6ba4f5 0%, #3d78d0 100%);
+            --nav-grad: linear-gradient(180deg, #1d4ed8 0%, #172e73 100%);
+            --blue-btn: linear-gradient(180deg, #4b8cf5 0%, #2563eb 100%);
+            --green-btn: linear-gradient(180deg, #42c96b 0%, #22a34a 100%);
+            --red-btn: linear-gradient(180deg, #f05252 0%, #dc2626 100%);
             --amber-btn: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            --shadow: 0 2px 7px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-            --inset: inset 0 1px 2px rgba(255, 255, 255, 0.45);
-            --r: 8px;
+            --shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            --inset: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            --r: 9px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-canvas);
             background-image: var(--bg-pattern);
             background-size: 16px 16px;
             color: var(--text-dark);
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        @keyframes msnNudgeShake {
+        @keyframes nudgeShake {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            15% { transform: translate(-7px, 4px) rotate(-1deg); }
-            30% { transform: translate(7px, -4px) rotate(1deg); }
-            45% { transform: translate(-6px, -3px) rotate(-0.8deg); }
-            60% { transform: translate(6px, 3px) rotate(0.8deg); }
-            75% { transform: translate(-4px, 2px) rotate(-0.4deg); }
-            90% { transform: translate(4px, -2px) rotate(0.4deg); }
+            15% { transform: translate(-7px, 4px) rotate(-0.8deg); }
+            30% { transform: translate(7px, -4px) rotate(0.8deg); }
+            45% { transform: translate(-6px, -3px) rotate(-0.5deg); }
+            60% { transform: translate(6px, 3px) rotate(0.5deg); }
+            75% { transform: translate(-3px, 2px) rotate(-0.25deg); }
         }
-        .nudge-shake { animation: msnNudgeShake 0.48s ease-in-out; }
+        .nudge-shake { animation: nudgeShake 0.48s ease-in-out; }
 
-        /* POKE TOAST BANNER */
         .poke-banner {
             position: fixed;
-            top: 74px;
+            top: 72px;
             right: 24px;
-            background: var(--amber-btn);
-            color: #ffffff;
-            padding: 11px 16px;
+            background: #fef08a;
+            color: #0f172a;
+            border: 2px solid #eab308;
             border-radius: 10px;
+            padding: 10px 15px;
             font-size: 13px;
             font-weight: 800;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
-            z-index: 140;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            z-index: 95;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        /* TOP BAR */
         header {
             height: 62px;
+            background: var(--header-grad);
             display: grid;
             grid-template-columns: 260px 1fr;
-            background: var(--header-grad);
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16), var(--inset);
-            z-index: 30;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+            position: sticky;
+            top: 0;
+            z-index: 40;
         }
         .brand {
-            background: var(--brand-grad);
-            display: flex;
-            align-items: center;
-            padding: 0 20px;
+            padding-left: 20px;
             font-size: 27px;
             font-weight: 800;
             letter-spacing: -0.6px;
             cursor: pointer;
             user-select: none;
+            display: flex;
+            align-items: baseline;
         }
         .brand .pqc { color: #ff3b30; text-shadow: 0 1px 1px rgba(0,0,0,0.25); }
         .brand .hat { color: #e6f0ff; font-size: 22px; font-weight: 700; }
@@ -104,7 +103,7 @@
         .search-wrap {
             position: relative;
             width: 100%;
-            max-width: 460px;
+            max-width: 440px;
         }
         .search-input {
             width: 100%;
@@ -155,18 +154,27 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.16), var(--inset);
             white-space: nowrap;
             cursor: pointer;
-            transition: transform 0.1s ease;
         }
-        .online-pill:hover { transform: translateY(-1px); }
+        .settings-top-btn {
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-dark);
+            border: none;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.14);
+            white-space: nowrap;
+        }
+        .settings-top-btn:hover { background: #ffffff; }
 
-        /* APP SHELL */
         .shell {
             display: grid;
             grid-template-columns: 260px 1fr;
             height: calc(100vh - 62px);
         }
 
-        /* LEFT SIDEBAR */
         aside {
             background: var(--sidebar-bg);
             display: flex;
@@ -188,9 +196,9 @@
             background: none;
             border: none;
             color: #eff6ff;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            padding: 9px 20px;
+            padding: 8.5px 18px;
             cursor: pointer;
             transition: all 0.12s ease;
         }
@@ -199,7 +207,7 @@
             color: #93c5fd;
             font-family: 'JetBrains Mono', monospace;
         }
-        .nav-btn:hover { background: rgba(255,255,255,0.12); padding-left: 24px; }
+        .nav-btn:hover { background: rgba(255,255,255,0.12); padding-left: 22px; }
         .nav-btn.active { background: rgba(255,255,255,0.22); color: #ffffff; }
         .badge-count {
             background: #ff3b30;
@@ -210,7 +218,7 @@
             border-radius: 999px;
         }
 
-        .side-block { padding: 11px 13px 4px; }
+        .side-block { padding: 10px 13px 4px; }
         .side-label {
             font-size: 10.5px;
             font-weight: 800;
@@ -229,9 +237,9 @@
             background: #ffffff;
             border: none;
             border-radius: 6px;
-            padding: 7px 11px;
+            padding: 6px 10px;
             margin-bottom: 5px;
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 700;
             color: var(--text-dark);
             cursor: pointer;
@@ -240,7 +248,6 @@
         .joined-forum-item:hover { background: #eff6ff; color: var(--accent); }
         .joined-forum-item.active { background: var(--blue-btn); color: #ffffff; }
 
-        /* SIDEBAR NOTIFICATIONS WIDGET */
         .notif-box {
             background: var(--card-bg);
             border-radius: var(--r);
@@ -280,16 +287,15 @@
             margin-top: 2px;
         }
 
-        /* BOTTOM MSN/HYVES USER CARD */
         .me-dock {
-            padding: 12px 13px;
+            padding: 11px 13px;
             margin-top: auto;
             background: rgba(255, 255, 255, 0.56);
         }
-        .me-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
-        .me-username { font-size: 14px; font-weight: 800; color: #0f172a; cursor: pointer; }
+        .me-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .me-username { font-size: 13.5px; font-weight: 800; color: #0f172a; cursor: pointer; }
         .me-username:hover { text-decoration: underline; color: var(--accent); }
-        .me-song-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .me-song-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .me-flex { display: flex; gap: 9px; align-items: flex-start; }
 
         .av-square {
@@ -300,8 +306,8 @@
             flex-shrink: 0;
         }
         .me-avatar {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 7px;
             box-shadow: 0 1px 4px rgba(0,0,0,0.16);
             cursor: pointer;
@@ -312,8 +318,8 @@
         .status-compose { display: flex; gap: 4px; margin-bottom: 4px; }
         .emoji-pick {
             border: none; border-radius: 5px; background: #ffffff;
-            padding: 4px; font-size: 12.5px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-            max-width: 46px;
+            padding: 4px; font-size: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+            max-width: 44px;
         }
         .status-txt-in {
             flex: 1; min-width: 0; border: none; border-radius: 5px;
@@ -330,14 +336,14 @@
             justify-content: space-between;
             font-size: 10.5px;
             color: var(--text-muted);
-            margin-top: 3px;
+            margin-top: 2px;
         }
         .status-err { font-size: 10.5px; color: #dc2626; font-weight: 700; margin-top: 2px; }
         .status-bubble-live {
             margin-top: 5px;
             background: var(--blue-btn);
             color: #ffffff;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             padding: 5px 8px;
             border-radius: 6px;
@@ -347,26 +353,15 @@
             align-items: center;
             gap: 5px;
         }
-        .status-custom-icon {
-            width: 16px;
-            height: 16px;
-            border-radius: 3px;
-            object-fit: cover;
-        }
+        .status-custom-icon { width: 15px; height: 15px; border-radius: 3px; object-fit: cover; }
 
-        /* STATUS BUBBLE ABOVE PROFILE PICTURES */
-        .avatar-stack {
-            position: relative;
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .avatar-stack { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
         .above-status-pill {
             background: var(--blue-btn);
             color: #ffffff;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 3px 7px;
+            padding: 2px 7px;
             border-radius: 999px;
             margin-bottom: 4px;
             max-width: 115px;
@@ -378,13 +373,10 @@
             align-items: center;
             gap: 4px;
         }
-        body.hide-status-bubbles .above-status-pill {
-            display: none !important;
-        }
+        body.hide-status-bubbles .above-status-pill { display: none !important; }
 
-        /* MAIN WORKSPACE */
         main {
-            padding: 20px 28px 90px;
+            padding: 20px 28px 95px;
             overflow-y: auto;
             position: relative;
         }
@@ -407,7 +399,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 14px;
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.78);
             padding: 8px 12px;
             border-radius: var(--r);
             box-shadow: var(--shadow);
@@ -442,21 +434,15 @@
         .btn-a { background: var(--amber-btn); color: #fff; border: none; border-radius: 6px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
         .upload-chip { background: #e2e8f0; color: #334155; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-        /* PHOTO STORY STRIP */
-        .story-strip {
-            display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 6px;
-        }
+        .story-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 6px; }
         .story-tile {
             background: #ffffff; border-radius: 8px; padding: 8px; min-width: 132px;
             box-shadow: var(--shadow); cursor: pointer; text-align: center; flex-shrink: 0;
         }
-        .story-tile img {
-            width: 100%; height: 76px; object-fit: cover; border-radius: 6px; margin-bottom: 5px;
-        }
+        .story-tile img { width: 100%; height: 76px; object-fit: cover; border-radius: 6px; margin-bottom: 5px; }
         .story-tile-name { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .story-tile-cap { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* FLOATING ACTION BUTTONS & DRAWERS (BOTTOM RIGHT) */
         .fab-stack {
             position: fixed;
             right: 24px;
@@ -475,7 +461,7 @@
             font-size: 22px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28), var(--inset);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28), var(--inset);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -489,25 +475,25 @@
             position: fixed;
             right: 88px;
             bottom: 22px;
-            width: 375px;
+            width: 400px;
             max-width: calc(100vw - 110px);
             background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.25);
-            padding: 14px;
+            border-radius: 14px;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.28);
+            overflow: hidden;
             z-index: 65;
-            border: 1px solid #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.35);
         }
         .floating-head {
+            background: var(--header-grad);
+            color: #ffffff;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 9px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid #e2e8f0;
+            padding: 11px 15px;
         }
+        .floating-body { padding: 14px; }
 
-        /* MODAL OVERLAY */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -522,34 +508,32 @@
             background: #ffffff;
             border-radius: 12px;
             width: 100%;
-            max-width: 480px;
-            max-height: 80vh;
+            max-width: 500px;
+            max-height: 82vh;
             display: flex;
             flex-direction: column;
             padding: 18px;
             box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
         }
 
-        /* CHATBOX + MEDIA */
         .chat-feed {
-            height: 220px; overflow-y: auto; background: #f8fafd;
-            border-radius: 6px; padding: 10px; margin-bottom: 9px;
-            display: flex; flex-direction: column; gap: 6px;
+            height: 230px; overflow-y: auto; background: #f1f5f9;
+            border-radius: 10px; padding: 10px; margin-bottom: 9px;
+            display: flex; flex-direction: column; gap: 7px;
+            border: 1px solid #e2e8f0;
         }
         .chat-bubble-line {
-            background: #ffffff; border-radius: 6px; padding: 7px 10px;
-            font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            background: #ffffff; border-radius: 10px; padding: 8px 11px;
+            font-size: 12.5px; box-shadow: 0 2px 5px rgba(15,23,42,0.06);
+            border: 1px solid #e2e8f0;
         }
-        .chat-media-img {
-            max-width: 100%;
-            max-height: 170px;
-            border-radius: 6px;
-            margin-top: 6px;
-            display: block;
+        .chat-bubble-line.mine {
+            background: #eff6ff;
+            border-color: #bfdbfe;
         }
+        .chat-media-img { max-width: 100%; max-height: 170px; border-radius: 7px; margin-top: 6px; display: block; }
         .chat-ts { font-size: 10.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-left: 6px; }
 
-        /* POST CARD */
         .post-box {
             background: var(--card-bg);
             border-radius: var(--r);
@@ -567,13 +551,7 @@
             align-items: center;
             padding-top: 8px;
         }
-        .post-av {
-            width: 96px;
-            height: 96px;
-            border-radius: 8px;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
+        .post-av { width: 96px; height: 96px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
         .read-trigger {
             background: var(--green-btn); color: #ffffff; border: none;
             padding: 7px 6px; font-size: 11.5px; font-weight: 700;
@@ -606,7 +584,6 @@
             padding: 4px 8px; font-size: 11px; font-weight: 700;
         }
 
-        /* EXPANDED THREAD + YOUTUBE + SUB-REPLIES */
         .thread-drawer {
             display: none; margin-top: 11px; background: #f8fafd;
             border-radius: 7px; padding: 12px;
@@ -630,7 +607,23 @@
         }
         .sub-line { background: #f1f5f9; border-radius: 5px; padding: 5px 8px; font-size: 11.5px; }
 
-        /* GRIDS & CARDS */
+        .media-id-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+        .media-player-box {
+            width: 100%;
+            max-height: 320px;
+            border-radius: 8px;
+            background: #0f172a;
+            margin: 8px 0;
+        }
+
         .sec-title { font-size: 20px; font-weight: 800; margin: 22px 0 11px; color: #0f172a; }
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 13px; }
         .person-card {
@@ -639,19 +632,14 @@
             cursor: pointer; transition: transform 0.1s ease;
         }
         .person-card:hover { transform: translateY(-2px); }
-        .person-av {
-            width: 72px;
-            height: 72px;
-            border-radius: 8px;
-        }
+        .person-av { width: 72px; height: 72px; border-radius: 8px; }
         .person-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
         .offline-stamp { font-size: 10.5px; color: var(--text-muted); font-style: italic; margin-bottom: 2px; }
         .person-name { font-size: 14.5px; font-weight: 800; }
         .person-state { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
         .person-state.online { color: #15803d; }
 
-        /* PRIVATE CHAT */
-        .dm-grid { display: grid; grid-template-columns: 230px 1fr; gap: 14px; min-height: 410px; }
+        .dm-grid { display: grid; grid-template-columns: 245px 1fr; gap: 14px; min-height: 430px; }
         .peer-btn {
             display: block; width: 100%; text-align: left; border: none;
             background: #f1f5f9; border-radius: 6px; padding: 8px 11px;
@@ -659,12 +647,11 @@
         }
         .peer-btn.active { background: var(--blue-btn); color: #ffffff; }
         .dm-box {
-            height: 270px; overflow-y: auto; background: #f8fafd;
+            height: 275px; overflow-y: auto; background: #f8fafd;
             border-radius: 6px; padding: 11px; margin-bottom: 8px;
             display: flex; flex-direction: column; gap: 6px;
         }
 
-        /* FULL PROFILE STAGE */
         .profile-stage {
             border-radius: 12px;
             padding: 18px;
@@ -697,71 +684,26 @@
             padding: 4px 10px;
             border-radius: 999px;
         }
-        .profile-link-chip:hover { background: rgba(255,255,255,0.28); }
 
-        .theme-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
-            gap: 8px;
-            margin-bottom: 12px;
-        }
+        .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; margin-bottom: 12px; }
         .theme-choice {
-            border: 2px solid transparent;
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 11.5px;
-            font-weight: 800;
-            cursor: pointer;
-            text-align: center;
-            box-shadow: var(--shadow);
+            border: 2px solid transparent; border-radius: 8px; padding: 8px 10px;
+            font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; box-shadow: var(--shadow);
         }
         .theme-choice.active { border-color: #0f172a; transform: scale(1.02); }
 
-        .media-wall-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 10px;
-            margin-top: 8px;
-        }
-        .media-wall-tile {
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 6px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-        }
-        .media-wall-tile img {
-            width: 100%;
-            height: 110px;
-            object-fit: cover;
-            border-radius: 6px;
-            display: block;
-        }
+        .media-wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+        .media-wall-tile { background: #f8fafc; border-radius: 8px; padding: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .media-wall-tile img { width: 100%; height: 110px; object-fit: cover; border-radius: 6px; display: block; }
 
-        .postit-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 10px;
-            margin-top: 8px;
-        }
+        .postit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 8px; }
         .postit-card {
-            background: #fef08a;
-            color: #1e293b;
-            border-radius: 6px;
-            padding: 11px;
-            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
-            transform: rotate(-1deg);
-            font-size: 12px;
+            background: #fef08a; color: #1e293b; border-radius: 6px; padding: 11px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14); transform: rotate(-1deg); font-size: 12px;
         }
-        .postit-card:nth-child(even) {
-            background: #fed7aa;
-            transform: rotate(1deg);
-        }
-        .postit-card:nth-child(3n) {
-            background: #bbf7d0;
-            transform: rotate(-0.6deg);
-        }
+        .postit-card:nth-child(even) { background: #fed7aa; transform: rotate(1deg); }
+        .postit-card:nth-child(3n) { background: #bbf7d0; transform: rotate(-0.6deg); }
 
-        /* AUTH OVERLAY */
         #auth-screen {
             position: fixed; inset: 0;
             background-color: var(--bg-canvas);
@@ -775,17 +717,162 @@
             width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px;
         }
         .hidden { display: none !important; }
+
+        /* V2 Feature Styling inside V1 Aesthetic */
+        .call-banner-v1 {
+            background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 8px 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+            position: sticky;
+            top: 62px;
+            z-index: 39;
+        }
+        .call-banner-v1.active { display: flex; }
+
+        .media-subnav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 12px;
+            border-radius: var(--r);
+            box-shadow: var(--shadow);
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .media-grid-v1 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+            gap: 13px;
+        }
+        .media-card-v1 {
+            background: var(--card-bg);
+            border-radius: var(--r);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.12s ease;
+        }
+        .media-card-v1:hover { transform: translateY(-2px); }
+        .media-thumb-wrap {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #0f172a;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .media-thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .media-dur-badge {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .media-card-body {
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .forum-author-banner {
+            height: 68px;
+            border-radius: 7px 7px 0 0;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin: -15px -17px 10px -17px;
+        }
+        .mod-badge-v1 {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #f59e0b;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+        .pinned-badge-v1 {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+        .locked-badge-v1 {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 5px;
+        }
+
+        .hangout-card-v1 {
+            background: var(--card-bg);
+            border-radius: var(--r);
+            padding: 14px 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 9px;
+        }
+        .call-link-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 5px 8px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .compact-chat .chat-bubble-line {
+            padding: 4px 8px;
+            font-size: 11.8px;
+        }
+
     </style>
 </head>
 <body>
 
-<!-- AUTH SCREEN -->
 <div id="auth-screen">
     <div class="auth-card">
         <div style="font-size:28px; font-weight:800; letter-spacing:-0.6px;">
             <span style="color:#ff3b30;">PQC</span><span style="color:#1e3a8a;">hat</span>
         </div>
-        <p style="font-size:12.5px; color:var(--text-muted);">Public Quotum Chat — Sign in or create your profile.</p>
+        <p style="font-size:12.5px; color:var(--text-muted);">Public Quotum Chat &amp; PQCmedia — Sign in or create an account.</p>
         <input type="text" id="auth-user" class="fld" placeholder="Username">
         <input type="email" id="auth-email" class="fld" placeholder="Email address">
         <input type="password" id="auth-pass" class="fld" placeholder="Password">
@@ -795,13 +882,81 @@
     </div>
 </div>
 
-<!-- POKE BANNER -->
 <div id="poke-banner" class="poke-banner hidden">
     <span id="poke-banner-msg"></span>
     <button class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="dismissPokeBanner()">✕</button>
 </div>
 
-<!-- NOTIFICATIONS MODAL -->
+<div id="settings-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card" style="max-width:560px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="font-size:18px; font-weight:800;">PQChat Settings</h2>
+            <button class="btn-r" onclick="closeSettingsModal()">Close</button>
+        </div>
+        <div style="overflow-y:auto; flex:1; padding-right:4px;">
+            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">App Theme</div>
+            <div class="theme-grid" id="settings-theme-grid"></div>
+
+            <div class="panel" style="background:#f8fafc; margin-top:10px; margin-bottom:10px; display:flex; flex-direction:column; gap:9px;">
+                <div style="font-size:12px; font-weight:800; color:var(--accent);">Appearance &amp; Chat</div>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Show status bubbles above avatars</span>
+                    <input type="checkbox" id="settings-bubbles-toggle" checked onchange="toggleStatusBubbles(this.checked); document.getElementById('toggle-status-bubbles').checked = this.checked; saveUserPrefs();">
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Compact chat density</span>
+                    <input type="checkbox" id="set-compact-chat" onchange="applyUserPrefs(); saveUserPrefs();">
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Show active hangout call banner</span>
+                    <input type="checkbox" id="set-call-banner" checked onchange="applyUserPrefs(); saveUserPrefs();">
+                </label>
+            </div>
+
+            <div class="panel" style="background:#f8fafc; margin-bottom:10px; display:flex; flex-direction:column; gap:9px;">
+                <div style="font-size:12px; font-weight:800; color:var(--accent);">Notifications &amp; Privacy</div>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Message &amp; poke sound alerts</span>
+                    <input type="checkbox" id="set-sound-alerts" checked onchange="saveUserPrefs();">
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Show online presence status</span>
+                    <input type="checkbox" id="set-show-presence" checked onchange="saveUserPrefs();">
+                </label>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Allow direct hangout call invites</span>
+                    <input type="checkbox" id="set-allow-invites" checked onchange="saveUserPrefs();">
+                </label>
+            </div>
+
+            <div class="panel" style="background:#f8fafc; margin-bottom:12px; display:flex; flex-direction:column; gap:9px;">
+                <div style="font-size:12px; font-weight:800; color:var(--accent);">PQCmedia, Calls &amp; Moderation</div>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Auto-play selected PQCmedia clip</span>
+                    <input type="checkbox" id="set-autoplay-media" checked onchange="saveUserPrefs();">
+                </label>
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                    <span>Default Call Audio Quality</span>
+                    <select id="set-audio-quality" class="sel" style="width:140px; padding:5px 8px;" onchange="saveUserPrefs();">
+                        <option value="HD Stereo">HD Stereo</option>
+                        <option value="Balanced">Balanced</option>
+                        <option value="Low Data">Low Data</option>
+                    </select>
+                </div>
+                <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
+                    <span>Forum Moderator Controls Active</span>
+                    <input type="checkbox" id="set-mod-mode" checked onchange="saveUserPrefs(); renderForumsGrid(); if(activeForum) renderForumPosts(activeForum);">
+                </label>
+            </div>
+
+            <div style="display:flex; gap:8px; justify-content:space-between; flex-wrap:wrap;">
+                <button class="btn-p" onclick="closeSettingsModal(); openMyProfile();">Open Account Profile</button>
+                <button class="btn-r" onclick="doLogout()">Sign Out</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div id="notif-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotifModal()">
     <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -815,40 +970,50 @@
     </div>
 </div>
 
-<!-- TOP BAR -->
 <header id="main-header">
     <div class="brand" onclick="goTab('home', document.querySelector('.nav-btn'))">
         <span class="pqc">PQC</span><span class="hat">hat</span>
     </div>
     <div class="topbar-inner">
         <div class="search-wrap">
-            <input type="text" id="search-box" class="search-input" placeholder="Search posts, people & forums..." oninput="handleGlobalSearch()" onfocus="handleGlobalSearch()">
+            <input type="text" id="search-box" class="search-input" placeholder="Search posts, media, people &amp; forums..." oninput="handleGlobalSearch()" onfocus="handleGlobalSearch()">
             <div id="search-results-box" class="search-dropdown hidden"></div>
         </div>
         <div class="topbar-right-group">
             <button class="online-pill" id="top-online" onclick="goTab('active', null)">0 users online</button>
+            <button class="settings-top-btn" onclick="openSettingsModal()">⚙️ Settings</button>
         </div>
     </div>
 </header>
 
-<!-- SHELL -->
+<div id="active-call-banner" class="call-banner-v1">
+    <div>
+        <span>📞 Active Hangout Call:</span> <strong id="active-call-title">Lounge Room</strong>
+        <span id="active-call-link" style="font-family:'JetBrains Mono', monospace; margin-left:10px; background:rgba(0,0,0,0.2); padding:2px 7px; border-radius:4px;"></span>
+    </div>
+    <div style="display:flex; gap:7px;">
+        <button class="chip-btn" style="padding:4px 9px; font-size:11px;" onclick="copyCurrentCallLink()">Copy Link</button>
+        <button class="btn-r" style="padding:4px 9px; font-size:11px;" onclick="leaveActiveCall()">Leave Call</button>
+    </div>
+</div>
+
 <div class="shell" id="main-shell">
-    <!-- SIDEBAR -->
     <aside>
         <div>
             <nav class="side-nav">
                 <button class="nav-btn active" onclick="goTab('home', this)"><span class="txt">Home</span></button>
+                <button class="nav-btn" onclick="goTab('media', this)"><span class="txt" style="display:inline-flex; align-items:center; gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;"><rect x="2" y="3" width="20" height="18" rx="5" fill="#93c5fd" fill-opacity="0.25" stroke="#93c5fd" stroke-width="2"/><path d="M10 8.5L16.5 12L10 15.5V8.5Z" fill="#ffffff"/></svg>PQCmedia</span></button>
                 <button class="nav-btn" onclick="goTab('forums', this)"><span class="txt">Forums</span></button>
                 <button class="nav-btn" onclick="goTab('friends', this)">
                     <span class="txt">Friends</span>
                     <span class="badge-count hidden" id="req-badge">0</span>
                 </button>
                 <button class="nav-btn" onclick="goTab('chat', this)"><span class="txt">Private Chat</span></button>
+                <button class="nav-btn" onclick="goTab('groups', this)"><span class="txt">Group Chats</span></button>
                 <button class="nav-btn" onclick="goTab('events', this)"><span class="txt">Hangouts</span></button>
-                <button class="nav-btn" onclick="openProfile(me?.uid)"><span class="txt">Account</span></button>
+                <button class="nav-btn" id="nav-account-btn" onclick="openMyProfile(this)"><span class="txt">Account</span></button>
             </nav>
 
-            <!-- ONLY JOINED FORUMS -->
             <div class="side-block">
                 <div class="side-label">Joined Forums</div>
                 <div id="sidebar-forums-list">
@@ -856,7 +1021,6 @@
                 </div>
             </div>
 
-            <!-- NOTIFICATIONS MENU -->
             <div class="side-block">
                 <div class="side-label">
                     <span>Notifications</span>
@@ -871,22 +1035,21 @@
             </div>
         </div>
 
-        <!-- BOTTOM USER STATUS -->
         <div class="me-dock">
             <div class="me-top-row">
-                <div class="me-username" id="me-name" onclick="openProfile(me?.uid)">Loading...</div>
+                <div class="me-username" id="me-name" onclick="openMyProfile()">Loading...</div>
                 <div class="me-song-tag" id="me-song-display"></div>
             </div>
             <div class="me-flex">
                 <div class="avatar-stack">
                     <div class="above-status-pill" id="me-above-pill">🐷 Online</div>
-                    <img id="me-pfp" class="me-avatar av-square" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat&size=500" alt="pfp" onclick="openProfile(me?.uid)">
+                    <img id="me-pfp" class="me-avatar av-square" src="https://api.dicebear.com/9.x/identicon/svg?seed=pqchat&size=500" alt="pfp" onclick="openMyProfile()">
                 </div>
                 <div class="me-status-col">
                     <div class="status-line-lbl">
                         <span>Status <span class="led-green"></span></span>
                         <label style="font-size:10px; cursor:pointer; display:flex; align-items:center; gap:3px;">
-                            <input type="checkbox" id="toggle-status-bubbles" checked onchange="toggleStatusBubbles(this.checked)"> Bubbles
+                            <input type="checkbox" id="toggle-status-bubbles" checked onchange="toggleStatusBubbles(this.checked); document.getElementById('settings-bubbles-toggle').checked = this.checked;"> Bubbles
                         </label>
                     </div>
                     <div class="status-compose">
@@ -916,7 +1079,7 @@
                             <option value="🛸">🛸</option>
                             <option value="🎸">🎸</option>
                         </select>
-                        <input type="text" id="st-text" class="status-txt-in" maxlength="60" placeholder="Status...">
+                        <input type="text" id="st-text" class="status-txt-in" maxlength="25" placeholder="Status..." onkeydown="if(event.key==='Enter') submitStatus()">
                         <button class="send-btn-xs" onclick="submitStatus()">Send</button>
                     </div>
                     <div class="status-extra-row">
@@ -933,9 +1096,7 @@
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main id="main-scroll-area">
-        <!-- TAB 1: HOME -->
         <div id="tab-home">
             <div class="view-head">
                 <h1 id="home-title">Welcome!</h1>
@@ -962,7 +1123,133 @@
             <div class="grid-cards" id="home-friends-grid"></div>
         </div>
 
-        <!-- TAB 2: FORUMS -->
+        <div id="tab-media" class="hidden">
+            <div class="view-head">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="pqcmV1Grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#2563eb"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="36" height="36" rx="9" fill="url(#pqcmV1Grad)"/>
+                        <rect x="7" y="9" width="22" height="18" rx="4" fill="#0f172a" fill-opacity="0.28" stroke="#fff" stroke-width="1.8"/>
+                        <path d="M15.5 14L22 18L15.5 22V14Z" fill="#fff"/>
+                    </svg>
+                    <div>
+                        <h1 id="media-view-heading" style="line-height:1.1;">PQCmedia</h1>
+                        <div style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Self-hosted PQChat Media Platform — 100% own media uploads</div>
+                    </div>
+                </div>
+                <button class="chip-btn hidden" id="channel-back-btn" onclick="closeChannelView()">← All PQCmedia</button>
+            </div>
+
+            <div class="media-subnav-bar" id="pqcmedia-subnav">
+                <div class="btn-row">
+                    <button class="chip-btn active" data-mtab="home" onclick="setMediaSubTab('home', this)">Home</button>
+                    <button class="chip-btn" data-mtab="explore" onclick="setMediaSubTab('explore', this)">Explore</button>
+                    <button class="chip-btn" data-mtab="subscriptions" onclick="setMediaSubTab('subscriptions', this)">Subscriptions</button>
+                    <button class="chip-btn" data-mtab="library" onclick="setMediaSubTab('library', this)">Library</button>
+                </div>
+                <button class="btn-g" data-mtab="upload" onclick="setMediaSubTab('upload', this)">+ Upload Studio</button>
+            </div>
+
+            <!-- Active Media Player Panel -->
+            <div class="panel hidden" id="media-player-panel">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px;">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <h2 id="mp-title" style="font-size:18px; font-weight:800;"></h2>
+                            <span id="mp-seq-badge" class="media-id-badge"></span>
+                            <span id="mp-cat-badge" class="tag-pill"></span>
+                        </div>
+                        <div id="mp-meta" style="font-size:11.5px; color:var(--text-muted); margin-top:2px;"></div>
+                    </div>
+                    <button class="chip-btn" onclick="closeMediaPlayer()">✕ Close Player</button>
+                </div>
+
+                <div id="mp-stage"></div>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #e2e8f0;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <img id="mp-creator-av" class="av-square" style="width:42px; height:42px; border-radius:8px; cursor:pointer;" src="" alt="creator">
+                        <div>
+                            <div id="mp-creator-name" style="font-weight:800; font-size:13.5px; cursor:pointer;"></div>
+                            <div id="mp-creator-subs" style="font-size:11px; color:var(--text-muted);"></div>
+                        </div>
+                        <button id="mp-sub-btn" class="btn-p" onclick="toggleSubscribeCurrentChannel()">Subscribe</button>
+                    </div>
+                    <div class="btn-row">
+                        <button id="mp-like-btn" class="act-btn" onclick="voteCurrentMedia('like')">👍 Like (<span id="mp-like-count">0</span>)</button>
+                        <button id="mp-dislike-btn" class="act-btn" onclick="voteCurrentMedia('dislike')">👎 Dislike (<span id="mp-dislike-count">0</span>)</button>
+                        <span id="mp-forum-link"></span>
+                    </div>
+                </div>
+
+                <p id="mp-desc" style="font-size:12.5px; color:#334155; margin-top:9px; white-space:pre-wrap;"></p>
+
+                <div style="margin-top:12px; background:#f8fafd; padding:11px; border-radius:8px;">
+                    <div style="font-size:12.5px; font-weight:800; margin-bottom:7px;">Comments (<span id="mp-comm-count">0</span>)</div>
+                    <div style="display:flex; gap:6px; margin-bottom:9px;">
+                        <input type="text" id="mp-comm-input" class="fld" style="padding:7px 10px; font-size:12px;" placeholder="Add a public comment...">
+                        <button class="btn-p" onclick="submitPlayerMediaComment()">Comment</button>
+                    </div>
+                    <div id="mp-comm-list"></div>
+                </div>
+            </div>
+
+            <!-- Dedicated Upload Studio View -->
+            <div class="panel hidden" id="media-upload-panel">
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:4px;">PQCmedia Upload Studio</h3>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Upload your own video, audio, or image file from your device with a custom thumbnail. External links are disabled — 100% native PQChat media.</p>
+                <div class="row-gap">
+                    <input type="text" id="m-title" class="fld" style="flex:2;" maxlength="100" placeholder="Media title...">
+                    <select id="m-category" class="sel" style="flex:1; min-width:150px;">
+                        <option value="Music & Audio">Music &amp; Audio</option>
+                        <option value="Gaming & Clips">Gaming &amp; Clips</option>
+                        <option value="Tutorials & Tech">Tutorials &amp; Tech</option>
+                        <option value="Creative & Art">Creative &amp; Art</option>
+                    </select>
+                    <select id="m-forum" class="sel" style="flex:1; min-width:150px;">
+                        <option value="">No linked forum</option>
+                    </select>
+                </div>
+                <textarea id="m-desc" class="area" maxlength="1200" placeholder="Description..."></textarea>
+                <div class="row-gap" style="margin-bottom:6px; align-items:center;">
+                    <label class="upload-chip">
+                        🎬 Choose Own Media File
+                        <input type="file" id="m-file" accept="video/*,image/*,audio/*,.mp4,.webm,.mov,.mp3,.wav" class="hidden" onchange="onPickMediaFile(this)">
+                    </label>
+                    <span id="m-file-label" style="font-size:11.5px; color:var(--text-muted); font-weight:700;">No file chosen</span>
+
+                    <label class="upload-chip">
+                        🖼️ Custom Thumbnail
+                        <input type="file" id="m-thumb" accept="image/*" class="hidden" onchange="onPickMediaThumb(this)">
+                    </label>
+                    <span id="m-thumb-label" style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Auto-generated if empty</span>
+
+                    <button class="btn-p" style="margin-left:auto;" onclick="publishMediaItem()">Publish to PQCmedia</button>
+                </div>
+                <div id="m-err" style="font-size:12px; color:#dc2626; font-weight:700; margin-top:4px;"></div>
+            </div>
+
+            <div class="panel hidden" id="channel-banner-panel">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img id="ch-av" class="av-square" style="width:68px; height:68px; border-radius:10px;" src="" alt="ch">
+                        <div>
+                            <div style="font-size:19px; font-weight:800;" id="ch-name">Channel</div>
+                            <div style="font-size:12px; color:var(--text-muted);" id="ch-bio"></div>
+                        </div>
+                    </div>
+                    <div id="ch-actions" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+                </div>
+            </div>
+
+            <div id="media-items-feed"></div>
+        </div>
+
         <div id="tab-forums" class="hidden">
             <div class="view-head">
                 <h1 id="forums-heading">Forums</h1>
@@ -992,7 +1279,6 @@
             </div>
         </div>
 
-        <!-- TAB 3: FRIENDS -->
         <div id="tab-friends" class="hidden">
             <div class="view-head"><h1>Friends</h1></div>
 
@@ -1006,7 +1292,6 @@
             <div class="grid-cards" id="members-grid"></div>
         </div>
 
-        <!-- TAB 4: PRIVATE CHAT (FRIENDS + MEDIA) -->
         <div id="tab-chat" class="hidden">
             <div class="view-head"><h1>Private Chat</h1></div>
             <div class="dm-grid" id="dm-panel-wrap">
@@ -1028,7 +1313,7 @@
                     <div>
                         <div id="dm-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:5px;"></div>
                         <div class="row-gap" style="margin-bottom:0; align-items:center;">
-                            <label class="upload-chip" title="Attach photo">
+                            <label class="upload-chip">
                                 📷 Media
                                 <input type="file" id="dm-file" accept="image/*,.gif" class="hidden" onchange="onPickDmMedia(this)">
                             </label>
@@ -1040,21 +1325,86 @@
             </div>
         </div>
 
-        <!-- TAB 5: HANGOUTS / EVENTS -->
-        <div id="tab-events" class="hidden">
-            <div class="view-head"><h1>Hangouts & Events</h1></div>
-            <div class="panel" style="max-width:560px;">
+        <div id="tab-groups" class="hidden">
+            <div class="view-head"><h1>Group Chats</h1></div>
+            <div class="panel" style="margin-bottom:14px;">
+                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Create Group Chat</h3>
                 <div class="row-gap">
-                    <input type="text" id="ev-title" class="fld" maxlength="80" placeholder="Event name">
-                    <input type="text" id="ev-when" class="fld" maxlength="50" placeholder="When">
+                    <input type="text" id="gc-name" class="fld" maxlength="50" placeholder="Group chat name...">
                 </div>
-                <input type="text" id="ev-info" class="fld" maxlength="160" style="margin-bottom:9px;" placeholder="Details or room link...">
-                <button class="btn-p" onclick="createEvent()">Create Hangout</button>
+                <div id="gc-friend-checks" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; font-size:12.5px;"></div>
+                <button class="btn-g" onclick="createGroupChat()">Create Group</button>
+            </div>
+
+            <div class="dm-grid">
+                <div class="panel" style="margin-bottom:0;">
+                    <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Your Groups</div>
+                    <div id="gc-list"></div>
+                </div>
+                <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div style="font-weight:800; font-size:14.5px; margin-bottom:8px;" id="gc-active-title">Select a group chat</div>
+                        <div class="dm-box" id="gc-log"></div>
+                    </div>
+                    <div class="row-gap" style="margin-bottom:0;">
+                        <input type="text" id="gc-input" class="fld" maxlength="400" placeholder="Message group...">
+                        <button class="btn-p" onclick="sendGroupMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-events" class="hidden">
+            <div class="view-head">
+                <div>
+                    <h1>PQChat Hangouts</h1>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Public &amp; private spaces, instant call links, places, and party games</div>
+                </div>
+            </div>
+
+            <div class="bar-panel">
+                <span style="font-size:12px; font-weight:800; color:var(--text-muted);">Filter Spaces</span>
+                <div class="btn-row">
+                    <button class="chip-btn active" onclick="setHangoutFilter('all', this)">All Spaces</button>
+                    <button class="chip-btn" onclick="setHangoutFilter('public', this)">Public</button>
+                    <button class="chip-btn" onclick="setHangoutFilter('private', this)">Private</button>
+                    <button class="chip-btn" onclick="setHangoutFilter('games', this)">Games</button>
+                    <button class="chip-btn" onclick="setHangoutFilter('places', this)">Places</button>
+                </div>
+            </div>
+
+            <div class="panel" style="max-width:660px;">
+                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Launch New Hangout &amp; Call Room</h3>
+                <div class="row-gap">
+                    <input type="text" id="ev-title" class="fld" style="flex:2;" maxlength="80" placeholder="Hangout room name...">
+                    <select id="ev-privacy" class="sel" style="flex:1; min-width:130px;">
+                        <option value="public">Public Space</option>
+                        <option value="private">Private Space</option>
+                    </select>
+                </div>
+                <div class="row-gap">
+                    <select id="ev-place" class="sel" style="flex:1;">
+                        <option value="Rooftop Lounge">Place: Rooftop Lounge</option>
+                        <option value="Late Night Café">Place: Late Night Café</option>
+                        <option value="Arcade Hub">Place: Arcade Hub</option>
+                        <option value="Sound Studio">Place: Sound Studio</option>
+                        <option value="Creator Loft">Place: Creator Loft</option>
+                    </select>
+                    <select id="ev-game" class="sel" style="flex:1;">
+                        <option value="Speed Chess">Game: Speed Chess</option>
+                        <option value="Trivia Night">Game: Trivia Night</option>
+                        <option value="Co-op Sketch">Game: Co-op Sketch</option>
+                        <option value="Chill Radio & Chat">Activity: Chill Radio &amp; Chat</option>
+                        <option value="Word Duel">Game: Word Duel</option>
+                    </select>
+                    <input type="text" id="ev-when" class="fld" style="flex:1;" maxlength="50" placeholder="When (e.g. Now / 20:00)">
+                </div>
+                <input type="text" id="ev-info" class="fld" maxlength="160" style="margin-bottom:9px;" placeholder="Room description or topic...">
+                <button class="btn-p" onclick="createEvent()">Create Hangout &amp; Generate Call Link</button>
             </div>
             <div class="grid-cards" id="events-grid"></div>
         </div>
 
-        <!-- TAB 6: FULL PROFILE PAGE -->
         <div id="tab-profile" class="hidden">
             <div class="view-head">
                 <h1 id="prof-page-title">Profile</h1>
@@ -1074,6 +1424,7 @@
                         <div>
                             <div style="font-size:21px; font-weight:800;" id="prof-name">Username</div>
                             <div style="font-size:12.5px;" id="prof-status">🐷 Online</div>
+                            <div style="font-size:11.5px; color:#fde68a; font-weight:700; margin-top:2px;" id="prof-tag-role"></div>
                             <div style="font-size:12px; color:#93c5fd; margin-top:2px;" id="prof-song"></div>
                             <p style="font-size:12.5px; opacity:0.92; margin-top:5px; max-width:520px;" id="prof-bio"></p>
                             <div class="profile-links-row" id="prof-links-list"></div>
@@ -1082,9 +1433,8 @@
                     <div id="prof-actions-area" style="display:flex; gap:7px; flex-wrap:wrap;"></div>
                 </div>
 
-                <!-- EDIT MODE (OWN PROFILE) -->
                 <div id="prof-editor-panel" class="panel hidden">
-                    <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Customize Profile & Theme</h3>
+                    <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Customize Profile &amp; Theme</h3>
 
                     <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">App Themes</div>
                     <div class="theme-grid" id="theme-selector-grid"></div>
@@ -1103,6 +1453,25 @@
                         <div style="flex:1;">
                             <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Now Playing</label>
                             <input type="text" id="pe-song" class="fld" maxlength="80" placeholder="Artist - Song...">
+                        </div>
+                    </div>
+
+                    <div class="row-gap">
+                        <div style="flex:1;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Pronouns / Tag</label>
+                            <input type="text" id="pe-tag" class="fld" maxlength="40" placeholder="e.g. they/them • Creator">
+                        </div>
+                        <div style="flex:1;">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Profile Accent Color</label>
+                            <select id="pe-accent" class="sel">
+                                <option value="">Theme Default</option>
+                                <option value="#2563eb">Royal Blue</option>
+                                <option value="#0891b2">Cyan Wave</option>
+                                <option value="#db2777">Sakura Rose</option>
+                                <option value="#16a34a">Emerald Green</option>
+                                <option value="#d97706">Amber Gold</option>
+                                <option value="#7c3aed">Violet Pulse</option>
+                            </select>
                         </div>
                     </div>
 
@@ -1138,13 +1507,11 @@
                     <span id="pe-saved-msg" style="margin-left:10px; font-size:12px; font-weight:700; color:#15803d;"></span>
                 </div>
 
-                <!-- MEDIA WALL -->
                 <div class="panel">
                     <h3 style="font-size:15.5px; font-weight:800;">Media Wall</h3>
                     <div class="media-wall-grid" id="prof-media-wall"></div>
                 </div>
 
-                <!-- FRIENDS-ONLY POST-IT CARDS -->
                 <div class="panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <h3 style="font-size:15.5px; font-weight:800;">📌 Friends Post-it Wall</h3>
@@ -1157,11 +1524,8 @@
                     <div class="postit-grid" id="prof-postits-grid"></div>
                 </div>
 
-                <!-- NOTES -->
                 <div class="panel">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                        <h3 style="font-size:15.5px; font-weight:800;">Notes</h3>
-                    </div>
+                    <h3 style="font-size:15.5px; font-weight:800;">Notes</h3>
                     <div class="row-gap" style="margin-top:9px;">
                         <input type="text" id="prof-note-input" class="fld" maxlength="200" placeholder="Write a Note...">
                         <button class="btn-p" onclick="postProfileNote()">Post Note</button>
@@ -1171,7 +1535,6 @@
             </div>
         </div>
 
-        <!-- TAB 7: ACTIVE USERS -->
         <div id="tab-active" class="hidden">
             <div class="view-head"><h1>Active Users</h1></div>
 
@@ -1184,63 +1547,64 @@
     </main>
 </div>
 
-<!-- FLOATING BUTTONS BOTTOM RIGHT -->
 <div class="fab-stack" id="fab-controls">
     <button class="fab-btn fab-plus" onclick="toggleFloatingBox('post')" title="Create Post">+</button>
     <button class="fab-btn fab-chat" onclick="toggleFloatingBox('chat')" title="World Chat">💬</button>
 </div>
 
-<!-- FLOATING CREATE POST POPUP -->
 <div id="floating-post-box" class="floating-widget hidden">
     <div class="floating-head">
-        <strong style="font-size:14px;">Create Post</strong>
-        <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
+        <strong style="font-size:14px;">✨ Create World Post</strong>
+        <button class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="toggleFloatingBox(null)">✕</button>
     </div>
-    <input type="text" id="p-title" class="fld" maxlength="100" style="margin-bottom:7px;" placeholder="Title...">
-    <input type="text" id="p-sub" class="fld" maxlength="120" style="margin-bottom:7px;" placeholder="Subtitle...">
-    <div class="row-gap" style="margin-bottom:7px;">
-        <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube link...">
-        <select id="p-filter" class="sel" style="max-width:135px;">
-            <option value="">Normal</option>
-            <option value="filter-warm">Warm Retro</option>
-            <option value="filter-mono">Crisp Mono</option>
-            <option value="filter-vivid">Vivid</option>
-        </select>
-    </div>
-    <textarea id="p-body" class="area" maxlength="2000" style="min-height:70px;" placeholder="Write something..."></textarea>
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <label class="upload-chip">
-            Photo
-            <input type="file" id="p-file" accept="image/*" class="hidden" onchange="onPickPostPhoto(this)">
-        </label>
-        <span id="p-file-status" style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-        <button class="btn-p" onclick="publishWorldPost()">Publish</button>
+    <div class="floating-body">
+        <input type="text" id="p-title" class="fld" maxlength="100" style="margin-bottom:7px;" placeholder="Post headline...">
+        <input type="text" id="p-sub" class="fld" maxlength="120" style="margin-bottom:7px;" placeholder="Subtitle or topic...">
+        <div class="row-gap" style="margin-bottom:7px;">
+            <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube URL...">
+            <select id="p-filter" class="sel" style="max-width:130px;">
+                <option value="">Normal</option>
+                <option value="filter-warm">Warm Retro</option>
+                <option value="filter-mono">Crisp Mono</option>
+                <option value="filter-vivid">Vivid</option>
+            </select>
+        </div>
+        <textarea id="p-body" class="area" maxlength="2000" style="min-height:68px;" placeholder="Share something with World..."></textarea>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <label class="upload-chip">
+                🖼️ Photo
+                <input type="file" id="p-file" accept="image/*" class="hidden" onchange="onPickPostPhoto(this)">
+            </label>
+            <span id="p-file-status" style="font-size:11px; color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+            <button class="btn-p" onclick="publishWorldPost()">Publish</button>
+        </div>
     </div>
 </div>
 
-<!-- FLOATING WORLD CHAT POPUP (+ MEDIA) -->
 <div id="floating-chat-box" class="floating-widget hidden">
     <div class="floating-head">
-        <strong style="font-size:14px;">World Chat</strong>
-        <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
+        <strong style="font-size:14px;">🌐 World Chat</strong>
+        <button class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="toggleFloatingBox(null)">✕</button>
     </div>
-    <div class="chat-feed" id="world-chat-list"></div>
-    <div id="wchat-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:4px;"></div>
-    <div class="row-gap" style="margin-bottom:3px; align-items:center;">
-        <label class="upload-chip" title="Attach image">
-            📷
-            <input type="file" id="wchat-file" accept="image/*,.gif" class="hidden" onchange="onPickWorldChatMedia(this)">
-        </label>
-        <input type="text" id="world-chat-input" class="fld" style="flex:1; min-width:120px;" maxlength="160" placeholder="Message...">
-        <button class="btn-p" onclick="sendWorldMessage()">Send</button>
+    <div class="floating-body">
+        <div class="chat-feed" id="world-chat-list"></div>
+        <div id="wchat-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:5px;"></div>
+        <div class="row-gap" style="margin-bottom:2px; align-items:center;">
+            <label class="upload-chip">
+                📷
+                <input type="file" id="wchat-file" accept="image/*,.gif" class="hidden" onchange="onPickWorldChatMedia(this)">
+            </label>
+            <input type="text" id="world-chat-input" class="fld" style="flex:1; min-width:120px;" maxlength="160" placeholder="Say something in World chat...">
+            <button class="btn-p" onclick="sendWorldMessage()">Send</button>
+        </div>
+        <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
     </div>
-    <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
 </div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, setDoc, doc, updateDoc, onSnapshot, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, setDoc, doc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyDXJFI9fSJ4VUDogQR92b24JYLE1PaNzvY",
@@ -1265,6 +1629,54 @@
         { id: "berry_wine", name: "Berry Wine", bg: "#ffe4e6", sidebar: "#fecdd3", accent: "#e11d48", header: "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)", nav: "linear-gradient(180deg, #be123c 0%, #881337 100%)", preview: "#f43f5e" }
     ];
 
+    const NAME_COLORS = ["#1d4ed8", "#b91c1c", "#15803d", "#7e22ce", "#c2410c", "#0f766e", "#be185d", "#4338ca"];
+
+    function getUserColor(uid) {
+        if (!uid) return "#1d4ed8";
+        let sum = 0;
+        for (let i = 0; i < uid.length; i++) sum += uid.charCodeAt(i);
+        return NAME_COLORS[sum % NAME_COLORS.length];
+    }
+
+    function formatMediaSeqId(seqNumber) {
+        const safeNum = Math.max(1, Number(seqNumber) || 1);
+        const blockIndex = Math.floor((safeNum - 1) / 9999);
+        const numPart = ((safeNum - 1) % 9999) + 1;
+        const c1 = String.fromCharCode(65 + Math.floor(blockIndex / (26 * 26)) % 26);
+        const c2 = String.fromCharCode(65 + Math.floor(blockIndex / 26) % 26);
+        const c3 = String.fromCharCode(65 + (blockIndex % 26));
+        return `ID:${c1}${c2}${c3}${String(numPart).padStart(4, '0')}`;
+    }
+
+    function generateDefaultThumbDataUrl(title, category) {
+        const c = document.createElement('canvas');
+        c.width = 640; c.height = 360;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 640, 360);
+        grad.addColorStop(0, '#1e3a8a');
+        grad.addColorStop(1, '#0891b2');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 360);
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        ctx.beginPath();
+        ctx.arc(320, 165, 44, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(308, 145);
+        ctx.lineTo(342, 165);
+        ctx.lineTo(308, 185);
+        ctx.closePath();
+        ctx.fill();
+        ctx.font = 'bold 22px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText((title || 'PQCmedia Upload').slice(0, 34), 320, 250);
+        ctx.font = '600 14px sans-serif';
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillText(category || 'PQChat Native Media', 320, 278);
+        return c.toDataURL('image/jpeg', 0.8);
+    }
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -1274,21 +1686,91 @@
     let usersMap = {};
     let allUsers = [];
     let allPosts = [];
+    let mediaItems = [];
     let forums = [];
     let worldChats = [];
     let dmList = [];
+    let groupChats = [];
     let eventsList = [];
     let activeForum = null;
     let activeDmPeer = null;
+    let activeGroupId = null;
     let activeProfileUid = null;
+    let activeChannelUid = null;
+    let activeMediaSubTab = 'home';
+    let activePlayerMediaId = null;
+    let activeHangoutFilter = 'all';
+    let activeCallRoom = null;
     let selectedThemeId = "msn_classic";
     let sortMode = 'newest';
     let pendingPhoto = "";
     let pendingStatusIcon = "";
     let pendingDmMedia = "";
     let pendingWorldChatMedia = "";
+    let pendingMediaPayload = "";
+    let pendingMediaKind = "";
+    let pendingMediaName = "";
+    let pendingMediaThumb = "";
     let lastChatSent = 0;
     let lastPokeTimestampShown = 0;
+
+    let userPrefs = {
+        compactChat: false,
+        showCallBanner: true,
+        soundAlerts: true,
+        showPresence: true,
+        allowInvites: true,
+        autoplayMedia: true,
+        audioQuality: "HD Stereo",
+        modMode: true
+    };
+
+    function loadUserPrefs() {
+        try {
+            const raw = localStorage.getItem('pqchat_v2_prefs');
+            if (raw) userPrefs = { ...userPrefs, ...JSON.parse(raw) };
+        } catch (_) {}
+        syncPrefsToUi();
+    }
+
+    function syncPrefsToUi() {
+        const setVal = (id, val, isCheck = true) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (isCheck) el.checked = !!val;
+            else el.value = val;
+        };
+        setVal('set-compact-chat', userPrefs.compactChat);
+        setVal('set-call-banner', userPrefs.showCallBanner);
+        setVal('set-sound-alerts', userPrefs.soundAlerts);
+        setVal('set-show-presence', userPrefs.showPresence);
+        setVal('set-allow-invites', userPrefs.allowInvites);
+        setVal('set-autoplay-media', userPrefs.autoplayMedia);
+        setVal('set-audio-quality', userPrefs.audioQuality, false);
+        setVal('set-mod-mode', userPrefs.modMode);
+        applyUserPrefs();
+    }
+
+    window.saveUserPrefs = () => {
+        userPrefs.compactChat = !!document.getElementById('set-compact-chat')?.checked;
+        userPrefs.showCallBanner = !!document.getElementById('set-call-banner')?.checked;
+        userPrefs.soundAlerts = !!document.getElementById('set-sound-alerts')?.checked;
+        userPrefs.showPresence = !!document.getElementById('set-show-presence')?.checked;
+        userPrefs.allowInvites = !!document.getElementById('set-allow-invites')?.checked;
+        userPrefs.autoplayMedia = !!document.getElementById('set-autoplay-media')?.checked;
+        userPrefs.audioQuality = document.getElementById('set-audio-quality')?.value || "HD Stereo";
+        userPrefs.modMode = !!document.getElementById('set-mod-mode')?.checked;
+        try { localStorage.setItem('pqchat_v2_prefs', JSON.stringify(userPrefs)); } catch (_) {}
+        applyUserPrefs();
+    };
+
+    window.applyUserPrefs = () => {
+        document.body.classList.toggle('compact-chat', !!userPrefs.compactChat);
+        const banner = document.getElementById('active-call-banner');
+        if (banner) {
+            banner.classList.toggle('active', !!(activeCallRoom && userPrefs.showCallBanner));
+        }
+    };
 
     function cropAvatar500(file) {
         return new Promise((res) => {
@@ -1297,8 +1779,7 @@
                 const img = new Image();
                 img.onload = () => {
                     const c = document.createElement('canvas');
-                    c.width = 500;
-                    c.height = 500;
+                    c.width = 500; c.height = 500;
                     const side = Math.min(img.width, img.height);
                     const sx = (img.width - side) / 2;
                     const sy = (img.height - side) / 2;
@@ -1330,6 +1811,14 @@
         });
     }
 
+    function readFileAsDataUrl(file) {
+        return new Promise((res) => {
+            const r = new FileReader();
+            r.onload = (ev) => res(ev.target.result);
+            r.readAsDataURL(file);
+        });
+    }
+
     function extractYouTubeId(url) {
         if (!url) return null;
         const m = url.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{6,})/);
@@ -1337,6 +1826,7 @@
     }
 
     function playPokeTone() {
+        if (!userPrefs.soundAlerts) return;
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
             const osc = ctx.createOscillator();
@@ -1352,6 +1842,7 @@
     }
 
     function playNudgeTone() {
+        if (!userPrefs.soundAlerts) return;
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
             const osc = ctx.createOscillator();
@@ -1381,11 +1872,8 @@
         triggerMainShake();
     }
 
-    window.dismissPokeBanner = () => {
-        document.getElementById('poke-banner').classList.add('hidden');
-    };
+    window.dismissPokeBanner = () => document.getElementById('poke-banner').classList.add('hidden');
 
-    // TRUE MUTUAL FRIENDS CHECK
     function areMutualFriends(uidA, uidB) {
         if (!uidA || !uidB || uidA === uidB) return false;
         const a = usersMap[uidA];
@@ -1403,9 +1891,7 @@
             read: false,
             timestamp: Date.now()
         };
-        await updateDoc(doc(db, "users", targetUid), {
-            notifications: arrayUnion(notifObj)
-        }).catch(() => {});
+        await updateDoc(doc(db, "users", targetUid), { notifications: arrayUnion(notifObj) }).catch(() => {});
     }
 
     function applyAppTheme(themeId) {
@@ -1417,9 +1903,8 @@
         document.documentElement.style.setProperty('--nav-grad', th.nav);
     }
 
-    function renderThemeChoices() {
-        const grid = document.getElementById('theme-selector-grid');
-        grid.innerHTML = APP_THEMES.map(t => `
+    function renderThemeGrids() {
+        const html = APP_THEMES.map(t => `
             <button type="button" class="theme-choice ${selectedThemeId === t.id ? 'active' : ''}"
                     style="background:${t.sidebar}; color:#0f172a; border-color:${selectedThemeId === t.id ? '#0f172a' : 'transparent'};"
                     onclick="pickTheme('${t.id}')">
@@ -1427,15 +1912,32 @@
                 ${t.name}
             </button>
         `).join('');
+        const profGrid = document.getElementById('theme-selector-grid');
+        const setGrid = document.getElementById('settings-theme-grid');
+        if (profGrid) profGrid.innerHTML = html;
+        if (setGrid) setGrid.innerHTML = html;
     }
 
-    window.pickTheme = (id) => {
+    window.pickTheme = async (id) => {
         selectedThemeId = id;
         applyAppTheme(id);
-        renderThemeChoices();
+        renderThemeGrids();
+        if (me) await updateDoc(doc(db, "users", me.uid), { themeId: id }).catch(() => {});
     };
 
-    // AUTH
+    window.openSettingsModal = () => {
+        renderThemeGrids();
+        syncPrefsToUi();
+        document.getElementById('settings-modal').classList.remove('hidden');
+    };
+    window.closeSettingsModal = () => document.getElementById('settings-modal').classList.add('hidden');
+
+    window.openMyProfile = (navBtn) => {
+        const uid = me?.uid || auth.currentUser?.uid;
+        if (!uid) return;
+        openProfile(uid, navBtn || document.getElementById('nav-account-btn'));
+    };
+
     window.doRegister = async () => {
         const username = document.getElementById('auth-user').value.trim();
         const email = document.getElementById('auth-email').value.trim();
@@ -1451,9 +1953,12 @@
                 profileBg: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200&q=80",
                 themeId: "msn_classic",
                 profileFont: "'Plus Jakarta Sans', sans-serif",
+                profileTag: "",
+                profileAccent: "",
                 profileLinks: [],
                 mediaWall: [],
                 postIts: [],
+                subscribedChannels: [],
                 statusEmoji: "🐷",
                 statusIcon: "",
                 statusText: "Online",
@@ -1466,13 +1971,7 @@
                 outgoingRequests: [],
                 joinedForums: [],
                 ownedForum: "",
-                notifications: [{
-                    id: "welcome_" + Date.now(),
-                    text: `Welcome to PQChat, ${username}!`,
-                    time: today,
-                    read: false,
-                    timestamp: Date.now()
-                }],
+                notifications: [{ id: "welcome_" + Date.now(), text: `Welcome to PQChat, ${username}!`, time: today, read: false, timestamp: Date.now() }],
                 krabbels: [],
                 lastPoke: null,
                 typingTo: ""
@@ -1487,7 +1986,8 @@
     };
 
     window.doLogout = async () => {
-        if (me) await updateDoc(doc(db, "users", me.uid), { lastSeen: 0, lastOnlineDate: new Date().toLocaleDateString('en-GB'), typingTo: "" });
+        closeSettingsModal();
+        if (me) await updateDoc(doc(db, "users", me.uid), { lastSeen: 0, lastOnlineDate: new Date().toLocaleDateString('en-GB'), typingTo: "" }).catch(() => {});
         await signOut(auth);
     };
 
@@ -1495,10 +1995,8 @@
         if (!me) return;
         const ping = () => {
             if (!me) return;
-            updateDoc(doc(db, "users", me.uid), {
-                lastSeen: Date.now(),
-                lastOnlineDate: new Date().toLocaleDateString('en-GB')
-            }).catch(() => {});
+            const seenVal = userPrefs.showPresence ? Date.now() : 0;
+            updateDoc(doc(db, "users", me.uid), { lastSeen: seenVal, lastOnlineDate: new Date().toLocaleDateString('en-GB') }).catch(() => {});
         };
         ping();
         setInterval(ping, 35000);
@@ -1510,6 +2008,8 @@
     function onlineNow(u) {
         return !!(u.lastSeen && (Date.now() - u.lastSeen) < 120000);
     }
+
+    loadUserPrefs();
 
     onAuthStateChanged(auth, (u) => {
         if (u) {
@@ -1528,7 +2028,8 @@
         const iconPart = u.statusIcon
             ? `<img class="status-custom-icon" src="${u.statusIcon}" alt="icon">`
             : `<span>${u.statusEmoji || "🐷"}</span>`;
-        return `${iconPart} <span>${u.statusText || "Online"}</span>`;
+        const cleanStatus = (u.statusText || "Online").slice(0, 25);
+        return `${iconPart} <span>${cleanStatus}</span>`;
     }
 
     function connectStreams() {
@@ -1567,7 +2068,7 @@
                     if (u.ownedForum) {
                         document.getElementById('create-forum-box').innerHTML = `
                             <h3 style="font-size:15px; font-weight:800; color:#15803d;">Your Forum: f/${u.ownedForum}</h3>
-                            <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Active community space.</p>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Active community space with Moderator Tools.</p>
                         `;
                     }
                     renderNotificationsWidget(u.notifications || []);
@@ -1580,8 +2081,10 @@
             renderFriendsTab();
             renderActiveTab();
             renderDmPeers();
+            renderGroupFriendCheckboxes();
             updateTypingIndicator();
             renderWorldFeed();
+            renderMediaFeed();
             if (activeProfileUid) renderProfilePage(activeProfileUid);
         });
 
@@ -1590,6 +2093,8 @@
             snap.forEach(d => forums.push({ id: d.id, ...d.data() }));
             renderJoinedSidebar();
             renderForumsGrid();
+            renderMediaForumDropdown();
+            if (activeForum) renderForumPosts(activeForum);
         });
 
         onSnapshot(collection(db, "posts"), (snap) => {
@@ -1597,6 +2102,13 @@
             snap.forEach(d => allPosts.push({ id: d.id, ...d.data() }));
             renderWorldFeed();
             if (activeForum) renderForumPosts(activeForum);
+        });
+
+        onSnapshot(collection(db, "pqMedia"), (snap) => {
+            mediaItems = [];
+            snap.forEach(d => mediaItems.push({ id: d.id, ...d.data() }));
+            renderMediaFeed();
+            if (activePlayerMediaId) openMediaPlayer(activePlayerMediaId, true);
         });
 
         onSnapshot(collection(db, "worldChat"), (snap) => {
@@ -1624,6 +2136,13 @@
             renderDmLog();
         });
 
+        onSnapshot(collection(db, "groupChats"), (snap) => {
+            groupChats = [];
+            snap.forEach(d => groupChats.push({ id: d.id, ...d.data() }));
+            groupChats.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            renderGroupChats();
+        });
+
         onSnapshot(collection(db, "events"), (snap) => {
             eventsList = [];
             snap.forEach(d => eventsList.push({ id: d.id, ...d.data() }));
@@ -1632,12 +2151,379 @@
         });
     }
 
-    // FULL PROFILE VIEW
-    window.openProfile = (uid) => {
+    /* ================= PQCmedia Platform ================= */
+    function renderMediaForumDropdown() {
+        const sel = document.getElementById('m-forum');
+        if (!sel) return;
+        sel.innerHTML = `<option value="">No linked forum</option>` + forums.map(f => `<option value="${f.name}">f/${f.name}</option>`).join('');
+    }
+
+    window.setMediaSubTab = (tabName, btn) => {
+        activeMediaSubTab = tabName;
+        activeChannelUid = null;
+        document.getElementById('channel-back-btn').classList.add('hidden');
+        document.getElementById('channel-banner-panel').classList.add('hidden');
+        document.querySelectorAll('#pqcmedia-subnav [data-mtab]').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const uploadPanel = document.getElementById('media-upload-panel');
+        const feedEl = document.getElementById('media-items-feed');
+        if (tabName === 'upload') {
+            uploadPanel.classList.remove('hidden');
+            feedEl.classList.add('hidden');
+            document.getElementById('media-player-panel').classList.add('hidden');
+        } else {
+            uploadPanel.classList.add('hidden');
+            feedEl.classList.remove('hidden');
+            renderMediaFeed();
+        }
+    };
+
+    window.onPickMediaFile = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        const file = inp.files[0];
+        pendingMediaName = file.name;
+        document.getElementById('m-err').innerText = "";
+
+        if (file.type.startsWith('image/')) {
+            pendingMediaKind = 'image';
+            pendingMediaPayload = await compressPhoto(file, 960, 0.78);
+            document.getElementById('m-file-label').innerText = file.name;
+        } else {
+            if (file.size > 1800000) {
+                pendingMediaPayload = "";
+                document.getElementById('m-err').innerText = "Please choose a local video/audio file under ~1.8 MB for instant browser streaming.";
+                return;
+            }
+            pendingMediaKind = file.type.startsWith('video/') ? 'video' : (file.type.startsWith('audio/') ? 'audio' : 'file');
+            pendingMediaPayload = await readFileAsDataUrl(file);
+            document.getElementById('m-file-label').innerText = file.name;
+        }
+    };
+
+    window.onPickMediaThumb = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingMediaThumb = await compressPhoto(inp.files[0], 640, 0.76);
+        document.getElementById('m-thumb-label').innerText = inp.files[0].name;
+    };
+
+    window.publishMediaItem = async () => {
+        const title = document.getElementById('m-title').value.trim();
+        const desc = document.getElementById('m-desc').value.trim();
+        const category = document.getElementById('m-category').value;
+        const linkedForum = document.getElementById('m-forum').value;
+        const errEl = document.getElementById('m-err');
+
+        if (!title) { errEl.innerText = "Add a title first."; return; }
+        if (!pendingMediaPayload) { errEl.innerText = "Select your own video, audio, or image file first."; return; }
+        errEl.innerText = "";
+
+        const nextSeq = mediaItems.length + 1;
+        const codeId = formatMediaSeqId(nextSeq);
+        const finalThumb = pendingMediaThumb || (pendingMediaKind === 'image' ? pendingMediaPayload : generateDefaultThumbDataUrl(title, category));
+
+        await addDoc(collection(db, "pqMedia"), {
+            seqId: codeId,
+            seqNum: nextSeq,
+            title,
+            description: desc,
+            category,
+            linkedForum,
+            authorId: me.uid,
+            authorName: meData.username,
+            kind: pendingMediaKind,
+            fileName: pendingMediaName,
+            dataUrl: pendingMediaPayload,
+            thumbnail: finalThumb,
+            views: 0,
+            likes: [],
+            dislikes: [],
+            comments: [],
+            timestamp: Date.now(),
+            dateStr: new Date().toLocaleDateString('en-GB')
+        });
+
+        document.getElementById('m-title').value = "";
+        document.getElementById('m-desc').value = "";
+        document.getElementById('m-file').value = "";
+        document.getElementById('m-thumb').value = "";
+        document.getElementById('m-file-label').innerText = "No file chosen";
+        document.getElementById('m-thumb-label').innerText = "Auto-generated if empty";
+        pendingMediaPayload = "";
+        pendingMediaKind = "";
+        pendingMediaName = "";
+        pendingMediaThumb = "";
+
+        const homeBtn = document.querySelector('#pqcmedia-subnav [data-mtab="home"]');
+        setMediaSubTab('home', homeBtn);
+    };
+
+    window.openMediaPlayer = async (mediaId, silentRefresh = false) => {
+        const item = mediaItems.find(x => x.id === mediaId);
+        if (!item) return;
+        activePlayerMediaId = mediaId;
+
+        if (!silentRefresh) {
+            await updateDoc(doc(db, "pqMedia", mediaId), { views: (item.views || 0) + 1 }).catch(() => {});
+        }
+
+        const panel = document.getElementById('media-player-panel');
+        panel.classList.remove('hidden');
+
+        const code = item.seqId || formatMediaSeqId(item.seqNum || 1);
+        const creator = usersMap[item.authorId] || { username: item.authorName || "Creator", pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(item.authorId || 'c')}&size=500` };
+        const likes = item.likes || [];
+        const dislikes = item.dislikes || [];
+        const comments = item.comments || [];
+        const subs = meData?.subscribedChannels || [];
+        const isSubbed = subs.includes(item.authorId);
+        const subCount = allUsers.filter(u => (u.subscribedChannels || []).includes(item.authorId)).length;
+
+        document.getElementById('mp-title').innerText = item.title;
+        document.getElementById('mp-seq-badge').innerText = code;
+        document.getElementById('mp-cat-badge').innerText = item.category || "Native Media";
+        document.getElementById('mp-meta').innerText = `${(item.views || 0) + (silentRefresh ? 0 : 1)} views • Uploaded ${item.dateStr || 'today'}`;
+        document.getElementById('mp-desc').innerText = item.description || "Uploaded directly on PQChat PQCmedia.";
+
+        const stage = document.getElementById('mp-stage');
+        const autoAttr = userPrefs.autoplayMedia ? 'autoplay' : '';
+        if (item.kind === 'video') {
+            stage.innerHTML = `<video class="media-player-box" controls ${autoAttr} poster="${item.thumbnail || ''}" src="${item.dataUrl}"></video>`;
+        } else if (item.kind === 'audio') {
+            stage.innerHTML = `<div style="background:#0f172a; padding:18px; border-radius:8px; text-align:center;"><img src="${item.thumbnail || ''}" style="max-height:170px; border-radius:6px; margin-bottom:10px;"><audio controls ${autoAttr} style="width:100%;" src="${item.dataUrl}"></audio></div>`;
+        } else if (item.kind === 'image') {
+            stage.innerHTML = `<img class="thread-photo" style="max-height:460px; object-fit:contain; background:#0f172a; width:100%;" src="${item.dataUrl}" alt="${item.title}">`;
+        } else {
+            stage.innerHTML = `<div class="reply-card">📎 File: <strong>${item.fileName || "Attachment"}</strong> — <a href="${item.dataUrl}" download="${item.fileName || 'file'}">Download</a></div>`;
+        }
+
+        document.getElementById('mp-creator-av').src = creator.pfp;
+        document.getElementById('mp-creator-av').onclick = () => openChannel(item.authorId);
+        document.getElementById('mp-creator-name').innerText = creator.username;
+        document.getElementById('mp-creator-name').onclick = () => openChannel(item.authorId);
+        document.getElementById('mp-creator-subs').innerText = `${subCount} subscriber${subCount === 1 ? '' : 's'}`;
+
+        const subBtn = document.getElementById('mp-sub-btn');
+        if (item.authorId === me?.uid) {
+            subBtn.classList.add('hidden');
+        } else {
+            subBtn.classList.remove('hidden');
+            subBtn.className = isSubbed ? 'chip-btn' : 'btn-p';
+            subBtn.innerText = isSubbed ? '✓ Subscribed' : 'Subscribe';
+        }
+
+        const likeBtn = document.getElementById('mp-like-btn');
+        const dislikeBtn = document.getElementById('mp-dislike-btn');
+        likeBtn.classList.toggle('on', likes.includes(me?.uid));
+        dislikeBtn.classList.toggle('on', dislikes.includes(me?.uid));
+        document.getElementById('mp-like-count').innerText = likes.length;
+        document.getElementById('mp-dislike-count').innerText = dislikes.length;
+
+        document.getElementById('mp-forum-link').innerHTML = item.linkedForum
+            ? `<button class="act-btn" onclick="jumpForum('${item.linkedForum}')">💬 f/${item.linkedForum}</button>`
+            : '';
+
+        document.getElementById('mp-comm-count').innerText = comments.length;
+        document.getElementById('mp-comm-list').innerHTML = comments.length
+            ? comments.map((c, idx) => `
+                <div class="reply-card">
+                    <div class="reply-meta"><strong>${c.author}</strong><span>${c.time}</span></div>
+                    <div class="reply-txt">${c.text}</div>
+                    <div class="sub-thread">
+                        ${(c.replies || []).map(r => `<div class="sub-line"><strong>${r.author}:</strong> ${r.text} <span style="color:#64748b;">(${r.time})</span></div>`).join('')}
+                        <div style="display:flex; gap:5px; margin-top:4px;">
+                            <input type="text" id="mprep-${item.id}-${idx}" class="fld" style="padding:4px 8px; font-size:11px;" placeholder="Reply to comment...">
+                            <button class="chip-btn" style="padding:4px 8px; font-size:11px;" onclick="replyToMediaComment('${item.id}', ${idx})">Reply</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">No comments yet. Be the first to comment!</div>`;
+
+        if (!silentRefresh) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.closeMediaPlayer = () => {
+        activePlayerMediaId = null;
+        document.getElementById('media-player-panel').classList.add('hidden');
+        document.getElementById('mp-stage').innerHTML = '';
+    };
+
+    window.toggleSubscribeCurrentChannel = async () => {
+        const item = mediaItems.find(x => x.id === activePlayerMediaId);
+        if (!item || !me || item.authorId === me.uid) return;
+        const subs = meData?.subscribedChannels || [];
+        const isSubbed = subs.includes(item.authorId);
+        await updateDoc(doc(db, "users", me.uid), {
+            subscribedChannels: isSubbed ? arrayRemove(item.authorId) : arrayUnion(item.authorId)
+        });
+    };
+
+    window.voteCurrentMedia = async (mode) => {
+        if (!activePlayerMediaId) return;
+        await toggleMediaVote(activePlayerMediaId, mode);
+    };
+
+    window.submitPlayerMediaComment = async () => {
+        if (!activePlayerMediaId) return;
+        const inp = document.getElementById('mp-comm-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        const item = mediaItems.find(x => x.id === activePlayerMediaId);
+        const nextComments = [...(item?.comments || []), {
+            author: meData.username,
+            text,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            replies: []
+        }];
+        await updateDoc(doc(db, "pqMedia", activePlayerMediaId), { comments: nextComments });
+        inp.value = "";
+    };
+
+    window.replyToMediaComment = async (mediaId, commentIdx) => {
+        const inp = document.getElementById(`mprep-${mediaId}-${commentIdx}`);
+        const text = inp?.value.trim();
+        if (!text) return;
+        const item = mediaItems.find(x => x.id === mediaId);
+        if (!item) return;
+        const comments = [...(item.comments || [])];
+        if (!comments[commentIdx]) return;
+        const target = { ...comments[commentIdx] };
+        target.replies = [...(target.replies || []), {
+            author: meData.username,
+            text,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }];
+        comments[commentIdx] = target;
+        await updateDoc(doc(db, "pqMedia", mediaId), { comments });
+        inp.value = "";
+    };
+
+    window.toggleMediaVote = async (mediaId, mode) => {
+        const item = mediaItems.find(x => x.id === mediaId);
+        if (!item) return;
+        let likes = [...(item.likes || [])].filter(u => u !== me.uid);
+        let dislikes = [...(item.dislikes || [])].filter(u => u !== me.uid);
+        if (mode === 'like' && !(item.likes || []).includes(me.uid)) likes.push(me.uid);
+        if (mode === 'dislike' && !(item.dislikes || []).includes(me.uid)) dislikes.push(me.uid);
+        await updateDoc(doc(db, "pqMedia", mediaId), { likes, dislikes });
+    };
+
+    window.openChannel = (uid) => {
+        activeChannelUid = uid;
+        goTab('media', document.querySelectorAll('.nav-btn')[1]);
+        document.getElementById('channel-back-btn').classList.remove('hidden');
+        document.getElementById('channel-banner-panel').classList.remove('hidden');
+        document.getElementById('media-upload-panel').classList.add('hidden');
+        document.getElementById('media-items-feed').classList.remove('hidden');
+        renderMediaFeed();
+    };
+
+    window.closeChannelView = () => {
+        activeChannelUid = null;
+        document.getElementById('channel-back-btn').classList.add('hidden');
+        document.getElementById('channel-banner-panel').classList.add('hidden');
+        document.getElementById('media-view-heading').innerText = "PQCmedia";
+        renderMediaFeed();
+    };
+
+    window.sendChatRequest = async (targetUid) => {
+        if (!targetUid || targetUid === me.uid) return;
+        await pushNotification(targetUid, `💬 ${meData.username} sent you a chat request.`);
+        alert(`Chat request sent to ${usersMap[targetUid]?.username || "user"}!`);
+    };
+
+    function renderMediaFeed() {
+        const feedEl = document.getElementById('media-items-feed');
+        if (!feedEl || activeMediaSubTab === 'upload') return;
+
+        if (activeChannelUid && usersMap[activeChannelUid]) {
+            const chUser = usersMap[activeChannelUid];
+            const isMe = activeChannelUid === me?.uid;
+            const mutual = isMe || areMutualFriends(me?.uid, activeChannelUid);
+            const sent = (meData?.outgoingRequests || []).includes(activeChannelUid);
+
+            document.getElementById('media-view-heading').innerText = `${chUser.username}'s Channel`;
+            document.getElementById('ch-av').src = chUser.pfp;
+            document.getElementById('ch-name').innerText = chUser.username;
+            document.getElementById('ch-bio').innerText = chUser.bio || "PQCmedia creator channel";
+
+            document.getElementById('ch-actions').innerHTML = isMe
+                ? `<button class="btn-p" onclick="openMyProfile()">Edit Profile</button>`
+                : `
+                    ${mutual
+                        ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>`
+                        : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${activeChannelUid}')">${sent ? 'Requested' : 'Add Friend'}</button>`}
+                    <button class="btn-p" onclick="sendChatRequest('${activeChannelUid}')">Chat Request</button>
+                  `;
+        }
+
+        let list = [...mediaItems];
+        if (activeChannelUid) {
+            list = list.filter(m => m.authorId === activeChannelUid);
+        } else if (activeMediaSubTab === 'subscriptions') {
+            const subs = meData?.subscribedChannels || [];
+            list = list.filter(m => subs.includes(m.authorId));
+        } else if (activeMediaSubTab === 'library') {
+            list = list.filter(m => m.authorId === me?.uid || (m.likes || []).includes(me?.uid));
+        } else if (activeMediaSubTab === 'explore') {
+            list.sort((a, b) => ((b.likes?.length || 0) + (b.views || 0)) - ((a.likes?.length || 0) + (a.views || 0)));
+        } else {
+            list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        if (!list.length) {
+            const emptyMsg = activeMediaSubTab === 'subscriptions'
+                ? "No uploads from subscribed channels yet. Open any video and click Subscribe!"
+                : activeMediaSubTab === 'library'
+                    ? "Your Library shows your own uploads and liked PQCmedia clips."
+                    : "No native media uploaded yet. Click '+ Upload Studio' to publish your first clip!";
+            feedEl.innerHTML = `<div class="panel" style="color:var(--text-muted);">${emptyMsg}</div>`;
+            return;
+        }
+
+        feedEl.innerHTML = `<div class="media-grid-v1">` + list.map(m => {
+            const code = m.seqId || formatMediaSeqId(m.seqNum || 1);
+            const likes = m.likes || [];
+            const dislikes = m.dislikes || [];
+            const creator = usersMap[m.authorId]?.username || m.authorName || "Creator";
+            const thumb = m.thumbnail || (m.kind === 'image' ? m.dataUrl : generateDefaultThumbDataUrl(m.title, m.category));
+            const typeLabel = m.kind === 'video' ? 'VIDEO' : (m.kind === 'audio' ? 'AUDIO' : 'MEDIA');
+
+            return `
+                <div class="media-card-v1">
+                    <div class="media-thumb-wrap" onclick="openMediaPlayer('${m.id}')">
+                        <img src="${thumb}" alt="${m.title}">
+                        <span class="media-dur-badge">${typeLabel} • ${code}</span>
+                    </div>
+                    <div class="media-card-body">
+                        <div style="font-weight:800; font-size:14px; cursor:pointer; line-height:1.25;" onclick="openMediaPlayer('${m.id}')">${m.title}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted);">
+                            <span style="cursor:pointer; font-weight:700; color:var(--accent);" onclick="openChannel('${m.authorId}')">${creator}</span>
+                            <span>${m.views || 0} views • ${m.dateStr || ''}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; border-top:1px solid #f1f5f9;">
+                            <div class="btn-row">
+                                <button class="act-btn ${likes.includes(me?.uid) ? 'on' : ''}" onclick="toggleMediaVote('${m.id}', 'like')">👍 ${likes.length}</button>
+                                <button class="act-btn ${dislikes.includes(me?.uid) ? 'on' : ''}" onclick="toggleMediaVote('${m.id}', 'dislike')">👎 ${dislikes.length}</button>
+                            </div>
+                            <span class="tag-pill">${m.category || 'Media'}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('') + `</div>`;
+    }
+
+    /* ================= Profiles ================= */
+    window.openProfile = (uid, navBtn) => {
         if (!uid) return;
         activeProfileUid = uid;
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        ['tab-home', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
+        if (navBtn) navBtn.classList.add('active');
+        else if (uid === me?.uid) document.getElementById('nav-account-btn')?.classList.add('active');
+
+        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-groups', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
         document.getElementById('tab-profile').classList.remove('hidden');
@@ -1651,21 +2537,31 @@
         ed.classList.toggle('hidden');
         if (!ed.classList.contains('hidden') && meData) {
             selectedThemeId = meData.themeId || "msn_classic";
-            renderThemeChoices();
+            renderThemeGrids();
             document.getElementById('pe-font').value = meData.profileFont || "'Plus Jakarta Sans', sans-serif";
             document.getElementById('pe-song').value = meData.nowPlaying || "";
+            document.getElementById('pe-tag').value = meData.profileTag || "";
+            document.getElementById('pe-accent').value = meData.profileAccent || "";
             document.getElementById('pe-bio').value = meData.bio || "";
         }
     };
 
     function renderProfilePage(uid) {
-        const u = usersMap[uid];
-        if (!u) return;
         const isMe = uid === me?.uid;
+        const u = usersMap[uid] || (isMe ? {
+            username: me?.email?.split('@')[0] || "Account",
+            memberSince: new Date().toLocaleDateString('en-GB'),
+            pfp: `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(uid)}&size=500`,
+            statusEmoji: "🐷",
+            statusText: "Online",
+            bio: ""
+        } : null);
+        if (!u) return;
+
         const mutual = isMe || areMutualFriends(me?.uid, uid);
         const pFont = u.profileFont || "'Plus Jakarta Sans', sans-serif";
 
-        document.getElementById('prof-page-title').innerText = isMe ? "Your Profile" : `${u.username}'s Profile`;
+        document.getElementById('prof-page-title').innerText = isMe ? "Your Account & Profile" : `${u.username}'s Profile`;
         document.getElementById('prof-edit-toggle-btn').classList.toggle('hidden', !isMe);
         document.getElementById('prof-logout-btn').classList.toggle('hidden', !isMe);
 
@@ -1673,10 +2569,14 @@
         stage.style.backgroundImage = u.profileBg ? `url('${u.profileBg}')` : "none";
         stage.style.fontFamily = pFont;
 
+        const bannerCard = document.getElementById('prof-banner-card');
+        bannerCard.style.borderLeft = u.profileAccent ? `6px solid ${u.profileAccent}` : "none";
+
         document.getElementById('prof-av').src = u.pfp;
         document.getElementById('prof-above-pill').innerHTML = renderStatusBadgeHtml(u);
-        document.getElementById('prof-name').innerText = u.username;
+        document.getElementById('prof-name').innerHTML = `${u.username} ${u.ownedForum ? `<span class="mod-badge-v1" style="margin-left:6px;">MOD: f/${u.ownedForum}</span>` : ''}`;
         document.getElementById('prof-status').innerHTML = renderStatusBadgeHtml(u);
+        document.getElementById('prof-tag-role').innerText = u.profileTag || "";
         document.getElementById('prof-song').innerText = u.nowPlaying ? `♫ Now Playing: ${u.nowPlaying}` : "";
         document.getElementById('prof-bio').innerText = u.bio || "No bio yet.";
 
@@ -1688,14 +2588,18 @@
 
         const actArea = document.getElementById('prof-actions-area');
         if (isMe) {
-            actArea.innerHTML = `<span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${u.memberSince}</span>`;
+            actArea.innerHTML = `
+                <button class="btn-p" onclick="openChannel('${uid}')">Open Channel</button>
+                <span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${u.memberSince || ''}</span>
+            `;
         } else {
             const sent = (meData?.outgoingRequests || []).includes(uid);
             const incoming = (meData?.incomingRequests || []).includes(uid);
             actArea.innerHTML = `
+                <button class="btn-p" onclick="openChannel('${uid}')">Channel</button>
                 ${mutual
                     ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>
-                       <button class="btn-p" onclick="openChatWith('${uid}')">Chat</button>`
+                       <button class="btn-g" onclick="openChatWith('${uid}')">Chat</button>`
                     : incoming
                         ? `<button class="btn-g" onclick="acceptFriend('${uid}')">Accept Request</button>`
                         : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${uid}')">${sent ? 'Requested' : 'Add Friend'}</button>`}
@@ -1726,7 +2630,7 @@
     }
 
     window.openChatWith = (uid) => {
-        goTab('chat', document.querySelectorAll('.nav-btn')[3]);
+        goTab('chat', document.querySelectorAll('.nav-btn')[4]);
         pickDmPeer(uid);
     };
 
@@ -1734,9 +2638,7 @@
         if (!inp.files || !inp.files[0] || !me) return;
         const msg = document.getElementById('pe-saved-msg');
         msg.innerText = "Saving...";
-        const data = field === 'pfp'
-            ? await cropAvatar500(inp.files[0])
-            : await compressPhoto(inp.files[0], 1100, 0.78);
+        const data = field === 'pfp' ? await cropAvatar500(inp.files[0]) : await compressPhoto(inp.files[0], 1100, 0.78);
         await updateDoc(doc(db, "users", me.uid), { [field]: data });
         msg.innerText = "Saved!";
     };
@@ -1746,9 +2648,7 @@
         const msg = document.getElementById('pe-saved-msg');
         msg.innerText = "Saving...";
         const src = await compressPhoto(inp.files[0], 700, 0.74);
-        await updateDoc(doc(db, "users", me.uid), {
-            mediaWall: arrayUnion({ src, date: new Date().toLocaleDateString('en-GB') })
-        });
+        await updateDoc(doc(db, "users", me.uid), { mediaWall: arrayUnion({ src, date: new Date().toLocaleDateString('en-GB') }) });
         msg.innerText = "Saved!";
     };
 
@@ -1758,6 +2658,8 @@
             themeId: selectedThemeId,
             profileFont: document.getElementById('pe-font').value,
             nowPlaying: document.getElementById('pe-song').value.trim(),
+            profileTag: document.getElementById('pe-tag').value.trim(),
+            profileAccent: document.getElementById('pe-accent').value,
             bio: document.getElementById('pe-bio').value.trim()
         };
         const lLabel = document.getElementById('pe-link-label').value.trim();
@@ -1773,17 +2675,12 @@
 
     window.addPostIt = async () => {
         const targetUid = activeProfileUid;
-        if (!targetUid || targetUid === me.uid) return;
-        if (!areMutualFriends(me.uid, targetUid)) return;
+        if (!targetUid || targetUid === me.uid || !areMutualFriends(me.uid, targetUid)) return;
         const inp = document.getElementById('postit-input');
         const text = inp.value.trim();
         if (!text) return;
         await updateDoc(doc(db, "users", targetUid), {
-            postIts: arrayUnion({
-                from: meData.username,
-                text,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            })
+            postIts: arrayUnion({ from: meData.username, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })
         });
         await pushNotification(targetUid, `📌 ${meData.username} stuck a Post-it on your profile.`);
         inp.value = "";
@@ -1799,9 +2696,7 @@
 
         const todayStr = new Date().toLocaleDateString('en-GB');
         const myTodayNotes = (targetUser.krabbels || []).filter(k => k.fromUid === me.uid && k.dateStr === todayStr);
-        if (myTodayNotes.length >= 3) {
-            return;
-        }
+        if (myTodayNotes.length >= 3) return;
 
         await updateDoc(doc(db, "users", targetUid), {
             krabbels: arrayUnion({
@@ -1812,13 +2707,11 @@
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             })
         });
-        if (targetUid !== me.uid) {
-            await pushNotification(targetUid, `📝 ${meData.username} left a Note on your profile.`);
-        }
+        if (targetUid !== me.uid) await pushNotification(targetUid, `📝 ${meData.username} left a Note on your profile.`);
         inp.value = "";
     };
 
-    // NOTIFICATIONS
+    /* ================= Notifications & Floating Widgets ================= */
     function renderNotificationsWidget(notifs) {
         const sorted = [...notifs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         const unreadCount = sorted.filter(n => !n.read).length;
@@ -1845,7 +2738,6 @@
         await updateDoc(doc(db, "users", me.uid), { notifications: updated });
     };
 
-    // FLOATING BUTTONS
     window.toggleFloatingBox = (which) => {
         const pBox = document.getElementById('floating-post-box');
         const cBox = document.getElementById('floating-chat-box');
@@ -1864,25 +2756,25 @@
         }
     };
 
-    // GLOBAL SEARCH
     window.handleGlobalSearch = () => {
         const q = document.getElementById('search-box').value.trim().toLowerCase();
         const box = document.getElementById('search-results-box');
-        if (!q) {
-            box.classList.add('hidden');
-            renderWorldFeed();
-            return;
-        }
+        if (!q) { box.classList.add('hidden'); renderWorldFeed(); return; }
         renderWorldFeed();
 
-        const userHits = allUsers.filter(u => (u.username || '').toLowerCase().includes(q)).slice(0, 4);
-        const forumHits = forums.filter(f => (f.name || '').toLowerCase().includes(q) || (f.description || '').toLowerCase().includes(q)).slice(0, 3);
-        const postHits = allPosts.filter(p => (p.title || '').toLowerCase().includes(q) || (p.body || '').toLowerCase().includes(q)).slice(0, 4);
+        const userHits = allUsers.filter(u => (u.username || '').toLowerCase().includes(q)).slice(0, 3);
+        const mediaHits = mediaItems.filter(m => (m.title || '').toLowerCase().includes(q) || (m.seqId || '').toLowerCase().includes(q)).slice(0, 3);
+        const forumHits = forums.filter(f => (f.name || '').toLowerCase().includes(q)).slice(0, 3);
+        const postHits = allPosts.filter(p => (p.title || '').toLowerCase().includes(q) || (p.body || '').toLowerCase().includes(q)).slice(0, 3);
 
         let html = '';
         if (userHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">USERS</div>`;
             html += userHits.map(u => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); openProfile('${u.id}')"><span>👤 <strong>${u.username}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
+        }
+        if (mediaHits.length) {
+            html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">PQCMEDIA</div>`;
+            html += mediaHits.map(m => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('media', document.querySelectorAll('.nav-btn')[1]); openMediaPlayer('${m.id}');"><span>🎬 <strong>${m.title}</strong></span><span style="font-size:11px; color:var(--accent);">${m.seqId || ''}</span></div>`).join('');
         }
         if (forumHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">FORUMS</div>`;
@@ -1890,7 +2782,7 @@
         }
         if (postHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">POSTS</div>`;
-            html += postHits.map(p => `<div class="search-hit" onclick="jumpToTab('home', 0); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${p.title}</strong></span><span style="font-size:11px; color:var(--text-muted);">${p.scope}</span></div>`).join('');
+            html += postHits.map(p => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('home', document.querySelector('.nav-btn')); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${p.title}</strong></span><span style="font-size:11px; color:var(--text-muted);">${p.scope}</span></div>`).join('');
         }
         if (!html) html = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">No results.</div>`;
 
@@ -1898,22 +2790,12 @@
         box.classList.remove('hidden');
     };
 
-    window.jumpToTab = (tabName, navIndex) => {
-        document.getElementById('search-results-box').classList.add('hidden');
-        const navBtns = document.querySelectorAll('.nav-btn');
-        goTab(tabName, navBtns[navIndex] || null);
-    };
-
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.search-wrap')) {
-            document.getElementById('search-results-box')?.classList.add('hidden');
-        }
+        if (!e.target.closest('.search-wrap')) document.getElementById('search-results-box')?.classList.add('hidden');
     });
 
-    // STATUS + CUSTOM ICON
-    window.toggleStatusBubbles = (enabled) => {
-        document.body.classList.toggle('hide-status-bubbles', !enabled);
-    };
+    /* ================= Status Bubbles (Max 25 chars, NO counter) ================= */
+    window.toggleStatusBubbles = (enabled) => document.body.classList.toggle('hide-status-bubbles', !enabled);
 
     window.onPickStatusIcon = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
@@ -1923,21 +2805,17 @@
 
     window.submitStatus = async () => {
         const emoji = document.getElementById('st-emoji').value;
-        const txt = document.getElementById('st-text').value.trim();
+        const txt = document.getElementById('st-text').value.trim().slice(0, 25);
         const err = document.getElementById('st-err');
         if (!txt) { err.innerText = "Write a status first."; return; }
         err.innerText = "";
-        await updateDoc(doc(db, "users", me.uid), {
-            statusEmoji: emoji,
-            statusIcon: pendingStatusIcon || "",
-            statusText: txt
-        });
+        await updateDoc(doc(db, "users", me.uid), { statusEmoji: emoji, statusIcon: pendingStatusIcon || "", statusText: txt });
         document.getElementById('st-text').value = "";
         pendingStatusIcon = "";
         document.getElementById('st-icon-label').innerText = "Emoji";
     };
 
-    // WORLD CHAT (+ MEDIA)
+    /* ================= World Chat & Posts ================= */
     window.onPickWorldChatMedia = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
         pendingWorldChatMedia = await compressPhoto(inp.files[0], 640, 0.72);
@@ -1954,6 +2832,7 @@
         err.innerText = "";
         lastChatSent = now;
         await addDoc(collection(db, "worldChat"), {
+            senderId: me.uid,
             senderName: meData.username,
             text: msg,
             media: pendingWorldChatMedia || "",
@@ -1969,17 +2848,20 @@
     function renderWorldChat() {
         const box = document.getElementById('world-chat-list');
         box.innerHTML = worldChats.length
-            ? worldChats.map(m => `
-                <div class="chat-bubble-line">
-                    <strong>${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
-                    ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="chat media">` : ""}
-                </div>
-            `).join('')
+            ? worldChats.map(m => {
+                const col = getUserColor(m.senderId);
+                const isMine = m.senderId === me?.uid;
+                return `
+                    <div class="chat-bubble-line ${isMine ? 'mine' : ''}">
+                        <strong style="color:${col};">${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
+                        ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="chat media">` : ""}
+                    </div>
+                `;
+            }).join('')
             : `<div style="font-size:12px; color:var(--text-muted);">Say hello in World Chat!</div>`;
         box.scrollTop = box.scrollHeight;
     }
 
-    // POSTS
     window.onPickPostPhoto = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
         document.getElementById('p-file-status').innerText = inp.files[0].name;
@@ -1996,21 +2878,11 @@
 
         const now = new Date();
         await addDoc(collection(db, "posts"), {
-            scope: 'World',
-            forumName: 'World',
-            authorId: me.uid,
-            title,
-            subtitle,
-            body,
-            ytId: extractYouTubeId(ytUrl) || "",
-            image: pendingPhoto || "",
-            filterClass,
-            likedBy: [],
-            upvoters: [],
-            downvoters: [],
+            scope: 'World', forumName: 'World', authorId: me.uid, title, subtitle, body,
+            ytId: extractYouTubeId(ytUrl) || "", image: pendingPhoto || "", filterClass,
+            likedBy: [], upvoters: [], downvoters: [],
             reactions: { "👍": [], "😂": [], "🔥": [], "❤️": [] },
-            comments: [],
-            repostedBy: "",
+            comments: [], repostedBy: "",
             timestamp: Date.now(),
             timeStr: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             dateStr: now.toLocaleDateString('en-GB')
@@ -2031,19 +2903,10 @@
         if (!orig) return;
         const now = new Date();
         await addDoc(collection(db, "posts"), {
-            scope: 'World',
-            forumName: 'World',
-            authorId: orig.authorId,
-            repostedBy: meData.username,
-            title: orig.title,
-            subtitle: orig.subtitle || "",
-            body: orig.body || "",
-            ytId: orig.ytId || "",
-            image: orig.image || "",
-            filterClass: orig.filterClass || "",
-            likedBy: [],
-            upvoters: [],
-            downvoters: [],
+            scope: 'World', forumName: 'World', authorId: orig.authorId, repostedBy: meData.username,
+            title: orig.title, subtitle: orig.subtitle || "", body: orig.body || "",
+            ytId: orig.ytId || "", image: orig.image || "", filterClass: orig.filterClass || "",
+            likedBy: [], upvoters: [], downvoters: [],
             reactions: { "👍": [], "😂": [], "🔥": [], "❤️": [] },
             comments: [],
             timestamp: Date.now(),
@@ -2058,9 +2921,7 @@
         const arr = p.likedBy || [];
         const adding = !arr.includes(me.uid);
         await updateDoc(doc(db, "posts", id), { likedBy: adding ? arrayUnion(me.uid) : arrayRemove(me.uid) });
-        if (adding && p.authorId !== me.uid) {
-            await pushNotification(p.authorId, `❤️ ${meData.username} liked "${p.title}"`);
-        }
+        if (adding && p.authorId !== me.uid) await pushNotification(p.authorId, `❤️ ${meData.username} liked "${p.title}"`);
     };
 
     window.votePost = async (id, dir) => {
@@ -2083,10 +2944,11 @@
     };
 
     window.addReply = async (postId) => {
+        const p = allPosts.find(x => x.id === postId);
+        if (p?.locked) return;
         const subj = document.getElementById(`rsubj-${postId}`).value.trim();
         const body = document.getElementById(`rbody-${postId}`).value.trim();
         if (!body) return;
-        const p = allPosts.find(x => x.id === postId);
         const comments = p?.comments || [];
         comments.push({
             id: "rep_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -2097,24 +2959,40 @@
             subs: []
         });
         await updateDoc(doc(db, "posts", postId), { comments });
-        if (p && p.authorId !== me.uid) {
-            await pushNotification(p.authorId, `💬 ${meData.username} replied to "${p.title}"`);
-        }
+        if (p && p.authorId !== me.uid) await pushNotification(p.authorId, `💬 ${meData.username} replied to "${p.title}"`);
         document.getElementById(`rsubj-${postId}`).value = "";
         document.getElementById(`rbody-${postId}`).value = "";
     };
 
     window.addSubReply = async (postId, repId) => {
+        const p = allPosts.find(x => x.id === postId);
+        if (p?.locked) return;
         const inp = document.getElementById(`sub-${postId}-${repId}`);
         const text = inp.value.trim();
         if (!text) return;
-        const p = allPosts.find(x => x.id === postId);
         const comments = (p?.comments || []).map(c => c.id === repId
             ? { ...c, subs: [...(c.subs || []), { author: meData.username, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }] }
             : c
         );
         await updateDoc(doc(db, "posts", postId), { comments });
         inp.value = "";
+    };
+
+    /* ================= Forum Moderator Controls ================= */
+    window.togglePinForumPost = async (postId) => {
+        const p = allPosts.find(x => x.id === postId);
+        if (!p) return;
+        await updateDoc(doc(db, "posts", postId), { pinned: !p.pinned });
+    };
+
+    window.toggleLockForumPost = async (postId) => {
+        const p = allPosts.find(x => x.id === postId);
+        if (!p) return;
+        await updateDoc(doc(db, "posts", postId), { locked: !p.locked });
+    };
+
+    window.deleteForumPost = async (postId) => {
+        await deleteDoc(doc(db, "posts", postId)).catch(() => {});
     };
 
     window.setSort = (mode, btn) => {
@@ -2139,7 +3017,7 @@
         }).join('');
     }
 
-    function renderPostCard(p) {
+    function renderPostCard(p, forumObj = null) {
         const au = usersMap[p.authorId] || { username: "Member", memberSince: "--/--/----", pfp: "https://api.dicebear.com/9.x/identicon/svg?seed=x&size=500", statusEmoji: "🐷", statusText: "Online" };
         const likedBy = p.likedBy || [];
         const isLiked = likedBy.includes(me.uid);
@@ -2150,8 +3028,13 @@
         const rxn = p.reactions || {};
         const emojis = ["👍", "😂", "🔥", "❤️"];
 
+        const isForum = p.scope === 'Forum';
+        const isMod = isForum && forumObj && (forumObj.creatorId === me?.uid || meData?.ownedForum === forumObj.name);
+        const showModControls = isMod && userPrefs.modMode;
+        const bannerStyle = isForum && au.profileBg ? `background-image:url('${au.profileBg}');` : '';
+
         return `
-            <div class="post-box">
+            <div class="post-box" style="${p.pinned ? 'border:2px solid var(--accent);' : ''}">
                 <div class="post-aside">
                     <div class="avatar-stack">
                         <div class="above-status-pill">${renderStatusBadgeHtml(au)}</div>
@@ -2163,6 +3046,12 @@
                 </div>
                 <div class="post-main">
                     <div>
+                        ${isForum && au.profileBg ? `<div class="forum-author-banner" style="${bannerStyle}"></div>` : ''}
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                            ${p.pinned ? `<span class="pinned-badge-v1">📌 Pinned by Moderator</span>` : ''}
+                            ${p.locked ? `<span class="locked-badge-v1">🔒 Locked Thread</span>` : ''}
+                            ${isForum && forumObj?.creatorId === p.authorId ? `<span class="mod-badge-v1">Forum Moderator</span>` : ''}
+                        </div>
                         ${p.repostedBy ? `<div class="repost-banner">Reposted by ${p.repostedBy}</div>` : ""}
                         <div class="post-top">
                             <div>
@@ -2189,6 +3078,11 @@
                                 return `<button class="rxn-btn ${arr.includes(me.uid) ? 'on' : ''}" onclick="toggleRxn('${p.id}', '${em}')">${em} ${arr.length}</button>`;
                             }).join('')}
                             <button class="act-btn" onclick="repostPost('${p.id}')">Repost</button>
+                            ${showModControls ? `
+                                <button class="act-btn" style="background:#dbeafe; color:#1d4ed8;" onclick="togglePinForumPost('${p.id}')">${p.pinned ? 'Unpin' : '📌 Pin'}</button>
+                                <button class="act-btn" style="background:#fef3c7; color:#b45309;" onclick="toggleLockForumPost('${p.id}')">${p.locked ? 'Unlock' : '🔒 Lock'}</button>
+                                <button class="act-btn" style="background:#fee2e2; color:#b91c1c;" onclick="deleteForumPost('${p.id}')">🗑️ Delete</button>
+                            ` : ''}
                         </div>
 
                         <div class="thread-drawer" id="drawer-${p.id}">
@@ -2204,21 +3098,27 @@
                                     <div class="reply-txt">${c.body}</div>
                                     <div class="sub-thread">
                                         ${(c.subs || []).map(s => `<div class="sub-line"><strong>${s.author}:</strong> ${s.text} <span style="color:#64748b;">(${s.time})</span></div>`).join('')}
-                                        <div style="display:flex; gap:5px; margin-top:3px;">
-                                            <input type="text" id="sub-${p.id}-${c.id}" class="fld" style="padding:5px 8px; font-size:11.5px;" placeholder="Sub-reply...">
-                                            <button class="chip-btn" onclick="addSubReply('${p.id}', '${c.id}')">Reply</button>
-                                        </div>
+                                        ${!p.locked ? `
+                                            <div style="display:flex; gap:5px; margin-top:3px;">
+                                                <input type="text" id="sub-${p.id}-${c.id}" class="fld" style="padding:5px 8px; font-size:11.5px;" placeholder="Sub-reply...">
+                                                <button class="chip-btn" onclick="addSubReply('${p.id}', '${c.id}')">Reply</button>
+                                            </div>
+                                        ` : ''}
                                     </div>
                                 </div>
                             `).join('')}
 
-                            <div style="background:#ffffff; padding:9px; border-radius:6px; margin-top:7px;">
-                                <input type="text" id="rsubj-${p.id}" class="fld" maxlength="90" style="margin-bottom:6px; padding:7px 10px; font-size:12px;" placeholder="Reply subtitle...">
-                                <div style="display:flex; gap:7px;">
-                                    <input type="text" id="rbody-${p.id}" class="fld" maxlength="600" style="padding:7px 10px; font-size:12px;" placeholder="Write a forum reply...">
-                                    <button class="btn-p" onclick="addReply('${p.id}')">Reply</button>
-                                </div>
-                            </div>
+                            ${p.locked
+                                ? `<div style="font-size:12px; color:#b91c1c; font-weight:700; padding:6px;">🔒 This thread is locked by a moderator.</div>`
+                                : `
+                                    <div style="background:#ffffff; padding:9px; border-radius:6px; margin-top:7px;">
+                                        <input type="text" id="rsubj-${p.id}" class="fld" maxlength="90" style="margin-bottom:6px; padding:7px 10px; font-size:12px;" placeholder="Reply subtitle...">
+                                        <div style="display:flex; gap:7px;">
+                                            <input type="text" id="rbody-${p.id}" class="fld" maxlength="600" style="padding:7px 10px; font-size:12px;" placeholder="Write a forum reply...">
+                                            <button class="btn-p" onclick="addReply('${p.id}')">Reply</button>
+                                        </div>
+                                    </div>
+                                `}
                         </div>
                     </div>
                 </div>
@@ -2244,23 +3144,17 @@
         if (sortMode === 'random') list.sort(() => Math.random() - 0.5);
 
         document.getElementById('world-posts-list').innerHTML = list.length
-            ? list.map(renderPostCard).join('')
+            ? list.map(p => renderPostCard(p, null)).join('')
             : `<div class="panel" style="text-align:center; color:var(--text-muted);">No posts yet. Click + in the bottom right to post.</div>`;
     };
 
-    // FORUMS
+    /* ================= Forums ================= */
     window.makeForum = async () => {
         if (meData?.ownedForum) return;
         const name = document.getElementById('f-name').value.trim().replace(/^f\//i, '');
         const desc = document.getElementById('f-desc').value.trim();
         if (!name) return;
-        await addDoc(collection(db, "forums"), {
-            name,
-            description: desc || "Forum",
-            creatorId: me.uid,
-            creatorName: meData.username,
-            members: [me.uid]
-        });
+        await addDoc(collection(db, "forums"), { name, description: desc || "Forum", creatorId: me.uid, creatorName: meData.username, members: [me.uid] });
         await updateDoc(doc(db, "users", me.uid), { ownedForum: name, joinedForums: arrayUnion(name) });
         document.getElementById('f-name').value = "";
         document.getElementById('f-desc').value = "";
@@ -2268,9 +3162,7 @@
 
     window.toggleJoinForum = async (name) => {
         const joined = meData?.joinedForums || [];
-        await updateDoc(doc(db, "users", me.uid), {
-            joinedForums: joined.includes(name) ? arrayRemove(name) : arrayUnion(name)
-        });
+        await updateDoc(doc(db, "users", me.uid), { joinedForums: joined.includes(name) ? arrayRemove(name) : arrayUnion(name) });
     };
 
     function renderJoinedSidebar() {
@@ -2280,13 +3172,11 @@
             el.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:3px 2px;">No joined forums yet.</div>`;
             return;
         }
-        el.innerHTML = joined.map(name => `
-            <button class="joined-forum-item ${activeForum === name ? 'active' : ''}" onclick="jumpForum('${name}')">f/${name}</button>
-        `).join('');
+        el.innerHTML = joined.map(name => `<button class="joined-forum-item ${activeForum === name ? 'active' : ''}" onclick="jumpForum('${name}')">f/${name}</button>`).join('');
     }
 
     window.jumpForum = (name) => {
-        goTab('forums', document.querySelectorAll('.nav-btn')[1]);
+        goTab('forums', document.querySelectorAll('.nav-btn')[2]);
         openForum(name);
     };
 
@@ -2299,9 +3189,13 @@
         }
         g.innerHTML = forums.map(f => {
             const isJ = joined.includes(f.name);
+            const isCreator = f.creatorId === me?.uid;
             return `
                 <div class="panel" style="margin-bottom:0;">
-                    <div style="font-weight:800; font-size:15.5px; color:var(--accent);">f/${f.name}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                        <div style="font-weight:800; font-size:15.5px; color:var(--accent);">f/${f.name}</div>
+                        ${isCreator ? `<span class="mod-badge-v1">Moderator</span>` : ''}
+                    </div>
                     <p style="font-size:12px; color:var(--text-muted); margin:5px 0;">${f.description}</p>
                     <div style="font-size:11px; color:#64748b; margin-bottom:9px;">By ${f.creatorName}</div>
                     <div style="display:flex; gap:7px;">
@@ -2324,7 +3218,9 @@
             tv.classList.add('hidden'); fg.classList.remove('hidden'); bb.classList.add('hidden'); hd.innerText = "Forums";
             return;
         }
-        hd.innerText = `f/${name}`;
+        const fObj = forums.find(x => x.name === name);
+        const isMod = fObj && (fObj.creatorId === me?.uid || meData?.ownedForum === name);
+        hd.innerHTML = `f/${name} ${isMod ? `<span class="mod-badge-v1" style="margin-left:8px; vertical-align:middle;">Moderator Mode</span>` : ''}`;
         fg.classList.add('hidden'); tv.classList.remove('hidden'); bb.classList.remove('hidden');
         document.getElementById('ft-submit-btn').onclick = async () => {
             const title = document.getElementById('ft-title').value.trim();
@@ -2337,7 +3233,7 @@
                 ytId: "", image: "", filterClass: "",
                 likedBy: [], upvoters: [], downvoters: [],
                 reactions: { "👍": [], "😂": [], "🔥": [], "❤️": [] },
-                comments: [], repostedBy: "",
+                comments: [], repostedBy: "", pinned: false, locked: false,
                 timestamp: Date.now(),
                 timeStr: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 dateStr: now.toLocaleDateString('en-GB')
@@ -2350,13 +3246,16 @@
     };
 
     function renderForumPosts(name) {
-        const list = allPosts.filter(p => p.scope === 'Forum' && p.forumName === name).sort((a, b) => b.timestamp - a.timestamp);
+        const fObj = forums.find(x => x.name === name) || null;
+        const list = allPosts
+            .filter(p => p.scope === 'Forum' && p.forumName === name)
+            .sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (b.timestamp - a.timestamp));
         document.getElementById('forum-posts-container').innerHTML = list.length
-            ? list.map(renderPostCard).join('')
+            ? list.map(p => renderPostCard(p, fObj)).join('')
             : `<div class="panel" style="color:var(--text-muted);">No posts in f/${name} yet.</div>`;
     }
 
-    // MUTUAL FRIENDS, REQUESTS, POKE
+    /* ================= Friends, Active, Private Chat, Groups ================= */
     window.reqFriend = async (id) => {
         if (areMutualFriends(me.uid, id)) return;
         await updateDoc(doc(db, "users", id), { incomingRequests: arrayUnion(me.uid) });
@@ -2365,16 +3264,8 @@
     };
 
     window.acceptFriend = async (id) => {
-        await updateDoc(doc(db, "users", me.uid), {
-            incomingRequests: arrayRemove(id),
-            outgoingRequests: arrayRemove(id),
-            friends: arrayUnion(id)
-        });
-        await updateDoc(doc(db, "users", id), {
-            outgoingRequests: arrayRemove(me.uid),
-            incomingRequests: arrayRemove(me.uid),
-            friends: arrayUnion(me.uid)
-        });
+        await updateDoc(doc(db, "users", me.uid), { incomingRequests: arrayRemove(id), outgoingRequests: arrayRemove(id), friends: arrayUnion(id) });
+        await updateDoc(doc(db, "users", id), { outgoingRequests: arrayRemove(me.uid), incomingRequests: arrayRemove(me.uid), friends: arrayUnion(me.uid) });
         await pushNotification(id, `🎉 ${meData.username} accepted your friend request.`);
     };
 
@@ -2385,9 +3276,7 @@
 
     window.pokeUser = async (id) => {
         const ts = Date.now();
-        await updateDoc(doc(db, "users", id), {
-            lastPoke: { fromId: me.uid, fromName: meData.username, timestamp: ts }
-        });
+        await updateDoc(doc(db, "users", id), { lastPoke: { fromId: me.uid, fromName: meData.username, timestamp: ts } });
         await pushNotification(id, `👉 ${meData.username} poked you.`);
     };
 
@@ -2425,7 +3314,6 @@
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members.</div>`;
     }
 
-    // ACTIVE USERS
     function renderActiveTab() {
         const onList = allUsers.filter(u => onlineNow(u));
         const offList = allUsers.filter(u => !onlineNow(u));
@@ -2439,7 +3327,6 @@
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No offline users.</div>`;
     }
 
-    // PRIVATE CHAT (+ MEDIA + MUTUAL FRIENDS)
     function renderDmPeers() {
         const mutualIds = allUsers.filter(u => areMutualFriends(me?.uid, u.id)).map(u => u.id);
         const el = document.getElementById('dm-peers');
@@ -2450,14 +3337,17 @@
         el.innerHTML = mutualIds.map(id => {
             const u = usersMap[id];
             if (!u) return "";
-            return `<button class="peer-btn ${activeDmPeer === id ? 'active' : ''}" onclick="pickDmPeer('${id}')">${u.username}</button>`;
+            const col = activeDmPeer === id ? "#ffffff" : getUserColor(id);
+            return `<button class="peer-btn ${activeDmPeer === id ? 'active' : ''}" style="color:${col};" onclick="pickDmPeer('${id}')">${u.username}</button>`;
         }).join('');
     }
 
     window.pickDmPeer = (id) => {
         activeDmPeer = id;
         const u = usersMap[id];
-        document.getElementById('dm-peer-title').innerText = `Chat with ${u ? u.username : 'Friend'}`;
+        const titleEl = document.getElementById('dm-peer-title');
+        titleEl.innerText = `Chat with ${u ? u.username : 'Friend'}`;
+        titleEl.style.color = getUserColor(id);
         renderDmPeers();
         renderDmLog();
     };
@@ -2485,13 +3375,8 @@
         const text = inp.value.trim();
         if (!text && !pendingDmMedia) return;
         await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid,
-            toId: activeDmPeer,
-            senderName: meData.username,
-            text,
-            media: pendingDmMedia || "",
-            isNudge: false,
-            timestamp: Date.now(),
+            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
+            text, media: pendingDmMedia || "", isNudge: false, timestamp: Date.now(),
             timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         await updateDoc(doc(db, "users", me.uid), { typingTo: "" });
@@ -2505,13 +3390,8 @@
         if (!activeDmPeer || !areMutualFriends(me.uid, activeDmPeer)) return;
         playNudgeTone();
         await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid,
-            toId: activeDmPeer,
-            senderName: meData.username,
-            text: `⚡ ${meData.username} sent a NUDGE! ⚡`,
-            media: "",
-            isNudge: true,
-            timestamp: Date.now(),
+            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
+            text: `⚡ ${meData.username} sent a NUDGE! ⚡`, media: "", isNudge: true, timestamp: Date.now(),
             timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
     };
@@ -2523,24 +3403,133 @@
             return;
         }
         const conv = dmList.filter(m => (m.fromId === me.uid && m.toId === activeDmPeer) || (m.fromId === activeDmPeer && m.toId === me.uid));
-        log.innerHTML = conv.length ? conv.map(m => `
-            <div class="chat-bubble-line" style="${m.isNudge ? 'background:#fef3c7; font-weight:800;' : ''}">
-                <strong>${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
-                ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="dm media">` : ""}
-            </div>
-        `).join('') : `<div style="font-size:12px; color:var(--text-muted);">No messages yet.</div>`;
+        log.innerHTML = conv.length ? conv.map(m => {
+            const col = getUserColor(m.fromId);
+            const isMine = m.fromId === me?.uid;
+            return `
+                <div class="chat-bubble-line ${isMine ? 'mine' : ''}" style="${m.isNudge ? 'background:#fef3c7; font-weight:800;' : ''}">
+                    <strong style="color:${col};">${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
+                    ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="dm media">` : ""}
+                </div>
+            `;
+        }).join('') : `<div style="font-size:12px; color:var(--text-muted);">No messages yet.</div>`;
         log.scrollTop = log.scrollHeight;
     }
 
-    // HANGOUTS
+    function renderGroupFriendCheckboxes() {
+        const wrap = document.getElementById('gc-friend-checks');
+        if (!wrap || !meData) return;
+        const mutuals = allUsers.filter(u => areMutualFriends(me.uid, u.id));
+        if (!mutuals.length) {
+            wrap.innerHTML = `<span style="color:var(--text-muted);">Add mutual friends to invite them to a group.</span>`;
+            return;
+        }
+        wrap.innerHTML = mutuals.map(u => `
+            <label style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; padding:5px 9px; border-radius:6px; cursor:pointer;">
+                <input type="checkbox" class="gc-member-cb" value="${u.id}">
+                <span>${u.username}</span>
+            </label>
+        `).join('');
+    }
+
+    window.createGroupChat = async () => {
+        const name = document.getElementById('gc-name').value.trim();
+        if (!name || !me) return;
+        const picked = Array.from(document.querySelectorAll('.gc-member-cb:checked')).map(cb => cb.value);
+        const members = Array.from(new Set([me.uid, ...picked]));
+        const docRef = await addDoc(collection(db, "groupChats"), {
+            name,
+            creatorId: me.uid,
+            members,
+            messages: [],
+            timestamp: Date.now()
+        });
+        document.getElementById('gc-name').value = "";
+        document.querySelectorAll('.gc-member-cb').forEach(cb => cb.checked = false);
+        activeGroupId = docRef.id;
+    };
+
+    function renderGroupChats() {
+        const listEl = document.getElementById('gc-list');
+        if (!listEl || !me) return;
+        const myGroups = groupChats.filter(g => (g.members || []).includes(me.uid));
+        listEl.innerHTML = myGroups.length
+            ? myGroups.map(g => `<button class="peer-btn ${activeGroupId === g.id ? 'active' : ''}" onclick="selectGroupChat('${g.id}')">${g.name} (${(g.members || []).length})</button>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">No group chats yet.</div>`;
+        renderGroupLog();
+    }
+
+    window.selectGroupChat = (groupId) => {
+        activeGroupId = groupId;
+        renderGroupChats();
+    };
+
+    window.sendGroupMessage = async () => {
+        if (!activeGroupId || !me) return;
+        const inp = document.getElementById('gc-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        await updateDoc(doc(db, "groupChats", activeGroupId), {
+            messages: arrayUnion({
+                senderId: me.uid,
+                senderName: meData.username,
+                text,
+                timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            }),
+            timestamp: Date.now()
+        });
+        inp.value = "";
+    };
+
+    function renderGroupLog() {
+        const log = document.getElementById('gc-log');
+        const titleEl = document.getElementById('gc-active-title');
+        if (!log || !titleEl) return;
+        const grp = groupChats.find(g => g.id === activeGroupId);
+        if (!grp) {
+            titleEl.innerText = "Select a group chat";
+            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Choose or create a group chat on the left.</div>`;
+            return;
+        }
+        titleEl.innerText = grp.name;
+        const msgs = grp.messages || [];
+        log.innerHTML = msgs.length
+            ? msgs.map(m => `<div class="chat-bubble-line ${m.senderId === me?.uid ? 'mine' : ''}"><strong style="color:${getUserColor(m.senderId)};">${m.senderName}:</strong> ${m.text}<span class="chat-ts">${m.timeStr || ''}</span></div>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">No messages in this group yet.</div>`;
+        log.scrollTop = log.scrollHeight;
+    }
+
+    /* ================= Hangouts (Private/Public, Call Links, Places & Games) ================= */
+    window.setHangoutFilter = (mode, btn) => {
+        activeHangoutFilter = mode;
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderEvents();
+    };
+
     window.createEvent = async () => {
         const title = document.getElementById('ev-title').value.trim();
+        const privacy = document.getElementById('ev-privacy').value;
+        const place = document.getElementById('ev-place').value;
+        const game = document.getElementById('ev-game').value;
         const when = document.getElementById('ev-when').value.trim();
         const info = document.getElementById('ev-info').value.trim();
         if (!title) return;
+        const roomCode = Math.random().toString(36).substring(2, 6).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+        const callLink = `pqchat.live/call/${roomCode}`;
+
         await addDoc(collection(db, "events"), {
-            title, when: when || "Soon", info: info || "",
-            host: meData.username, going: [me.uid], timestamp: Date.now()
+            title,
+            privacy,
+            place,
+            game,
+            callLink,
+            when: when || "Live Now",
+            info: info || "",
+            hostId: me.uid,
+            host: meData.username,
+            going: [me.uid],
+            timestamp: Date.now()
         });
         document.getElementById('ev-title').value = "";
         document.getElementById('ev-when').value = "";
@@ -2554,21 +3543,95 @@
         await updateDoc(doc(db, "events", evId), { going: g.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid) });
     };
 
+    window.joinHangoutCall = (evId) => {
+        const ev = eventsList.find(e => e.id === evId);
+        if (!ev) return;
+        activeCallRoom = ev;
+        document.getElementById('active-call-title').innerText = `${ev.title} (${ev.place || 'Lounge'} • ${userPrefs.audioQuality})`;
+        document.getElementById('active-call-link').innerText = ev.callLink || `pqchat.live/call/${ev.id.slice(0, 6)}`;
+        applyUserPrefs();
+        renderEvents();
+    };
+
+    window.leaveActiveCall = () => {
+        activeCallRoom = null;
+        applyUserPrefs();
+        renderEvents();
+    };
+
+    window.copyCallLink = (linkText) => {
+        if (navigator.clipboard) navigator.clipboard.writeText(linkText).catch(() => {});
+        alert(`Call link copied: ${linkText}`);
+    };
+
+    window.copyCurrentCallLink = () => {
+        if (!activeCallRoom) return;
+        const link = activeCallRoom.callLink || `pqchat.live/call/${activeCallRoom.id.slice(0, 6)}`;
+        copyCallLink(link);
+    };
+
     function renderEvents() {
-        document.getElementById('events-grid').innerHTML = eventsList.length ? eventsList.map(ev => {
+        const grid = document.getElementById('events-grid');
+        if (!grid) return;
+        let list = [...eventsList];
+
+        // Privacy check: private hangouts visible only to host or invited/joined users
+        list = list.filter(ev => {
+            if (ev.privacy !== 'private') return true;
+            return ev.hostId === me?.uid || (ev.going || []).includes(me?.uid);
+        });
+
+        if (activeHangoutFilter === 'public') list = list.filter(ev => (ev.privacy || 'public') === 'public');
+        if (activeHangoutFilter === 'private') list = list.filter(ev => ev.privacy === 'private');
+        if (activeHangoutFilter === 'games') list = list.filter(ev => ev.game && !ev.game.includes('Chill Radio'));
+        if (activeHangoutFilter === 'places') list = list.filter(ev => !!ev.place);
+
+        grid.innerHTML = list.length ? list.map(ev => {
             const g = ev.going || [];
-            return `<div class="panel" style="margin-bottom:0;"><div style="font-weight:800; font-size:15px;">${ev.title}</div><div style="font-size:12px; color:var(--accent); font-weight:700; margin:3px 0;">${ev.when} • Host: ${ev.host}</div><p style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">${ev.info}</p><button class="btn-g" onclick="toggleRsvp('${ev.id}')">${g.includes(me.uid) ? 'Going' : 'Join'} (${g.length})</button></div>`;
-        }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangouts yet.</div>`;
+            const isPrivate = ev.privacy === 'private';
+            const link = ev.callLink || `pqchat.live/call/${ev.id.slice(0, 6).toUpperCase()}`;
+            const inThisCall = activeCallRoom && activeCallRoom.id === ev.id;
+
+            return `
+                <div class="hangout-card-v1" style="${inThisCall ? 'border:2px solid #16a34a;' : ''}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                            <span style="font-weight:800; font-size:15.5px;">${ev.title}</span>
+                            <span class="tag-pill" style="${isPrivate ? 'background:#fef3c7; color:#b45309;' : 'background:#dcfce7; color:#15803d;'}">${isPrivate ? '🔒 Private' : '🌐 Public'}</span>
+                        </div>
+                        <div style="font-size:11.5px; color:var(--accent); font-weight:700;">${ev.when} • Host: ${ev.host}</div>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+                            ${ev.place ? `<span class="tag-pill">📍 ${ev.place}</span>` : ''}
+                            ${ev.game ? `<span class="tag-pill">🎮 ${ev.game}</span>` : ''}
+                        </div>
+                        ${ev.info ? `<p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${ev.info}</p>` : ''}
+                    </div>
+                    <div>
+                        <div class="call-link-pill" style="margin-bottom:8px;">
+                            <span>🔗 ${link}</span>
+                            <button class="chip-btn" style="padding:2px 7px; font-size:10.5px;" onclick="copyCallLink('${link}')">Copy</button>
+                        </div>
+                        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                            <button class="btn-g" onclick="toggleRsvp('${ev.id}')">${g.includes(me.uid) ? '✓ Joined' : 'RSVP'} (${g.length})</button>
+                            ${inThisCall
+                                ? `<button class="btn-r" onclick="leaveActiveCall()">Leave Call</button>`
+                                : `<button class="btn-p" onclick="joinHangoutCall('${ev.id}')">📞 Join Call</button>`}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangouts in this category yet. Create one above!</div>`;
     }
 
-    // NAVIGATION
     window.goTab = (name, btn) => {
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        ['tab-home', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
+        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-groups', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
         document.getElementById(`tab-${name}`).classList.remove('hidden');
+        if (name === 'media') renderMediaFeed();
+        if (name === 'groups') { renderGroupFriendCheckboxes(); renderGroupChats(); }
     };
 </script>
 </body>
