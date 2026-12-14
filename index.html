@@ -52,6 +52,24 @@
         }
         .nudge-shake { animation: msnNudgeShake 0.48s ease-in-out; }
 
+        /* POKE TOAST BANNER */
+        .poke-banner {
+            position: fixed;
+            top: 74px;
+            right: 24px;
+            background: var(--amber-btn);
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+            z-index: 140;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
         /* TOP BAR */
         header {
             height: 62px;
@@ -274,7 +292,6 @@
         .me-song-tag { font-size: 10.5px; color: var(--accent); font-weight: 700; max-width: 135px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .me-flex { display: flex; gap: 9px; align-items: flex-start; }
 
-        /* DEFAULT SQUARE 500x500 AVATAR DISCIPLINE */
         .av-square {
             aspect-ratio: 1 / 1;
             object-fit: cover;
@@ -425,7 +442,7 @@
         .btn-a { background: var(--amber-btn); color: #fff; border: none; border-radius: 6px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
         .upload-chip { background: #e2e8f0; color: #334155; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-        /* INSTAGRAM PHOTO STORY STRIP */
+        /* PHOTO STORY STRIP */
         .story-strip {
             display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 6px;
         }
@@ -472,7 +489,7 @@
             position: fixed;
             right: 88px;
             bottom: 22px;
-            width: 370px;
+            width: 375px;
             max-width: calc(100vw - 110px);
             background: #ffffff;
             border-radius: 12px;
@@ -513,15 +530,22 @@
             box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3);
         }
 
-        /* CHATBOX */
+        /* CHATBOX + MEDIA */
         .chat-feed {
             height: 220px; overflow-y: auto; background: #f8fafd;
             border-radius: 6px; padding: 10px; margin-bottom: 9px;
             display: flex; flex-direction: column; gap: 6px;
         }
         .chat-bubble-line {
-            background: #ffffff; border-radius: 6px; padding: 6px 10px;
+            background: #ffffff; border-radius: 6px; padding: 7px 10px;
             font-size: 12.5px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .chat-media-img {
+            max-width: 100%;
+            max-height: 170px;
+            border-radius: 6px;
+            margin-top: 6px;
+            display: block;
         }
         .chat-ts { font-size: 10.5px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-left: 6px; }
 
@@ -640,7 +664,7 @@
             display: flex; flex-direction: column; gap: 6px;
         }
 
-        /* FULL PROFILE STAGE (OWN + OTHERS + EDIT + THEMES + POST-ITS + MEDIA WALL) */
+        /* FULL PROFILE STAGE */
         .profile-stage {
             border-radius: 12px;
             padding: 18px;
@@ -761,21 +785,27 @@
         <div style="font-size:28px; font-weight:800; letter-spacing:-0.6px;">
             <span style="color:#ff3b30;">PQC</span><span style="color:#1e3a8a;">hat</span>
         </div>
-        <p style="font-size:12.5px; color:var(--text-muted);">Public Quotum Chat — Sign in or register your profile.</p>
-        <input type="text" id="auth-user" class="fld" placeholder="Username (required for new accounts)">
+        <p style="font-size:12.5px; color:var(--text-muted);">Public Quotum Chat — Sign in or create your profile.</p>
+        <input type="text" id="auth-user" class="fld" placeholder="Username">
         <input type="email" id="auth-email" class="fld" placeholder="Email address">
-        <input type="password" id="auth-pass" class="fld" placeholder="Password (min. 6 characters)">
+        <input type="password" id="auth-pass" class="fld" placeholder="Password">
         <button class="btn-p" onclick="doLogin()">Sign In</button>
         <button class="chip-btn" style="padding:9px; text-align:center;" onclick="doRegister()">Create Account</button>
         <p id="auth-err" style="color:#dc2626; font-size:12px; font-weight:700;"></p>
     </div>
 </div>
 
+<!-- POKE BANNER -->
+<div id="poke-banner" class="poke-banner hidden">
+    <span id="poke-banner-msg"></span>
+    <button class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="dismissPokeBanner()">✕</button>
+</div>
+
 <!-- NOTIFICATIONS MODAL -->
 <div id="notif-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNotifModal()">
     <div class="modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h2 style="font-size:18px; font-weight:800;">All Notifications</h2>
+            <h2 style="font-size:18px; font-weight:800;">Notifications</h2>
             <div style="display:flex; gap:6px;">
                 <button class="chip-btn" onclick="markAllNotifsRead()">Mark all read</button>
                 <button class="btn-r" onclick="closeNotifModal()">Close</button>
@@ -796,7 +826,7 @@
             <div id="search-results-box" class="search-dropdown hidden"></div>
         </div>
         <div class="topbar-right-group">
-            <button class="online-pill" id="top-online" onclick="goTab('active', null)" title="View Active Users">0 users online</button>
+            <button class="online-pill" id="top-online" onclick="goTab('active', null)">0 users online</button>
         </div>
     </div>
 </header>
@@ -855,12 +885,12 @@
                 <div class="me-status-col">
                     <div class="status-line-lbl">
                         <span>Status <span class="led-green"></span></span>
-                        <label style="font-size:10px; cursor:pointer; display:flex; align-items:center; gap:3px;" title="Show status above avatars">
+                        <label style="font-size:10px; cursor:pointer; display:flex; align-items:center; gap:3px;">
                             <input type="checkbox" id="toggle-status-bubbles" checked onchange="toggleStatusBubbles(this.checked)"> Bubbles
                         </label>
                     </div>
                     <div class="status-compose">
-                        <select id="st-emoji" class="emoji-pick" title="Pick an emoji">
+                        <select id="st-emoji" class="emoji-pick">
                             <option value="🐷">🐷</option>
                             <option value="🎧">🎧</option>
                             <option value="🔥">🔥</option>
@@ -891,10 +921,10 @@
                     </div>
                     <div class="status-extra-row">
                         <label style="cursor:pointer; font-weight:700; color:var(--accent);">
-                            + Tiny icon
+                            + Icon
                             <input type="file" id="st-icon-file" accept="image/*" class="hidden" onchange="onPickStatusIcon(this)">
                         </label>
-                        <span id="st-icon-label">Default emoji</span>
+                        <span id="st-icon-label">Emoji</span>
                     </div>
                     <div class="status-err" id="st-err"></div>
                     <div class="status-bubble-live" id="st-current">🐷 Online</div>
@@ -904,7 +934,7 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main>
+    <main id="main-scroll-area">
         <!-- TAB 1: HOME -->
         <div id="tab-home">
             <div class="view-head">
@@ -941,8 +971,8 @@
 
             <div class="panel" id="create-forum-box" style="max-width:560px;">
                 <h3 style="font-size:15px; font-weight:800; margin-bottom:4px;">Create a Forum</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Limit: <strong>1 forum per profile</strong>. Join a forum to see it in your left sidebar.</p>
-                <input type="text" id="f-name" class="fld" maxlength="32" style="margin-bottom:8px;" placeholder="Forum name (e.g. RetroGames or Synth)">
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Start a community space and share it in your sidebar.</p>
+                <input type="text" id="f-name" class="fld" maxlength="32" style="margin-bottom:8px;" placeholder="Forum name">
                 <input type="text" id="f-desc" class="fld" maxlength="140" style="margin-bottom:10px;" placeholder="Short forum description...">
                 <button class="btn-p" onclick="makeForum()">Create Forum</button>
             </div>
@@ -976,9 +1006,9 @@
             <div class="grid-cards" id="members-grid"></div>
         </div>
 
-        <!-- TAB 4: PRIVATE CHAT -->
+        <!-- TAB 4: PRIVATE CHAT (FRIENDS + MEDIA) -->
         <div id="tab-chat" class="hidden">
-            <div class="view-head"><h1>Private Chat (Friends Only)</h1></div>
+            <div class="view-head"><h1>Private Chat</h1></div>
             <div class="dm-grid" id="dm-panel-wrap">
                 <div class="panel" style="margin-bottom:0;">
                     <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Friends</div>
@@ -995,9 +1025,16 @@
                         </div>
                         <div class="dm-box" id="dm-log"></div>
                     </div>
-                    <div class="row-gap" style="margin-bottom:0;">
-                        <input type="text" id="dm-input" class="fld" maxlength="400" placeholder="Type a message..." oninput="notifyTyping()">
-                        <button class="btn-p" onclick="sendDm()">Send</button>
+                    <div>
+                        <div id="dm-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:5px;"></div>
+                        <div class="row-gap" style="margin-bottom:0; align-items:center;">
+                            <label class="upload-chip" title="Attach photo">
+                                📷 Media
+                                <input type="file" id="dm-file" accept="image/*,.gif" class="hidden" onchange="onPickDmMedia(this)">
+                            </label>
+                            <input type="text" id="dm-input" class="fld" style="flex:1; min-width:140px;" maxlength="400" placeholder="Type a message..." oninput="notifyTyping()">
+                            <button class="btn-p" onclick="sendDm()">Send</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1008,8 +1045,8 @@
             <div class="view-head"><h1>Hangouts & Events</h1></div>
             <div class="panel" style="max-width:560px;">
                 <div class="row-gap">
-                    <input type="text" id="ev-title" class="fld" maxlength="80" placeholder="Event name (e.g. Friday Music Session)">
-                    <input type="text" id="ev-when" class="fld" maxlength="50" placeholder="When (e.g. Fri 20:00)">
+                    <input type="text" id="ev-title" class="fld" maxlength="80" placeholder="Event name">
+                    <input type="text" id="ev-when" class="fld" maxlength="50" placeholder="When">
                 </div>
                 <input type="text" id="ev-info" class="fld" maxlength="160" style="margin-bottom:9px;" placeholder="Details or room link...">
                 <button class="btn-p" onclick="createEvent()">Create Hangout</button>
@@ -1017,7 +1054,7 @@
             <div class="grid-cards" id="events-grid"></div>
         </div>
 
-        <!-- TAB 6: FULL PROFILE PAGE (FOR YOU AND ANY OTHER USER) -->
+        <!-- TAB 6: FULL PROFILE PAGE -->
         <div id="tab-profile" class="hidden">
             <div class="view-head">
                 <h1 id="prof-page-title">Profile</h1>
@@ -1045,37 +1082,37 @@
                     <div id="prof-actions-area" style="display:flex; gap:7px; flex-wrap:wrap;"></div>
                 </div>
 
-                <!-- EDIT MODE (ONLY FOR OWN PROFILE) -->
+                <!-- EDIT MODE (OWN PROFILE) -->
                 <div id="prof-editor-panel" class="panel hidden">
-                    <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Customize Your Profile & App Theme</h3>
+                    <h3 style="font-size:15.5px; font-weight:800; margin-bottom:10px;">Customize Profile & Theme</h3>
 
-                    <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">Choose 1 of 10 App Themes</div>
+                    <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">App Themes</div>
                     <div class="theme-grid" id="theme-selector-grid"></div>
 
                     <div class="row-gap">
                         <div style="flex:1;">
-                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Profile Font</label>
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Font</label>
                             <select id="pe-font" class="sel">
-                                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
-                                <option value="'JetBrains Mono', monospace">JetBrains Mono (Retro Code)</option>
-                                <option value="Georgia, serif">Georgia (Classic Serif)</option>
-                                <option value="'Courier New', monospace">Courier New (Typewriter)</option>
-                                <option value="'Trebuchet MS', sans-serif">Trebuchet MS (2000s Web)</option>
+                                <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                                <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                                <option value="Georgia, serif">Georgia</option>
+                                <option value="'Courier New', monospace">Courier New</option>
+                                <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
                             </select>
                         </div>
                         <div style="flex:1;">
-                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Now Playing Song</label>
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Now Playing</label>
                             <input type="text" id="pe-song" class="fld" maxlength="80" placeholder="Artist - Song...">
                         </div>
                     </div>
 
                     <div class="row-gap">
                         <div style="flex:1;">
-                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link Label (optional)</label>
-                            <input type="text" id="pe-link-label" class="fld" maxlength="30" placeholder="e.g. My Blog / SoundCloud">
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link Label</label>
+                            <input type="text" id="pe-link-label" class="fld" maxlength="30" placeholder="e.g. Portfolio / Blog">
                         </div>
                         <div style="flex:2;">
-                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link URL (optional)</label>
+                            <label style="font-size:11.5px; font-weight:700; display:block; margin-bottom:3px;">Link URL</label>
                             <input type="text" id="pe-link-url" class="fld" maxlength="160" placeholder="https://...">
                         </div>
                     </div>
@@ -1084,15 +1121,15 @@
 
                     <div class="row-gap">
                         <label class="upload-chip">
-                            Avatar (500x500)
+                            Avatar
                             <input type="file" accept="image/*" class="hidden" onchange="uploadProfileAsset(this, 'pfp')">
                         </label>
                         <label class="upload-chip">
-                            Profile Background (Image / GIF)
+                            Background
                             <input type="file" accept="image/*,.gif" class="hidden" onchange="uploadProfileAsset(this, 'profileBg')">
                         </label>
                         <label class="upload-chip">
-                            + Add to Media Wall
+                            + Media Wall
                             <input type="file" accept="image/*,.gif" class="hidden" onchange="addMediaWallItem(this)">
                         </label>
                     </div>
@@ -1111,23 +1148,22 @@
                 <div class="panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <h3 style="font-size:15.5px; font-weight:800;">📌 Friends Post-it Wall</h3>
-                        <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Only visible to friends</span>
+                        <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Friends only</span>
                     </div>
                     <div id="postit-composer-wrap" class="row-gap" style="margin-top:9px;">
-                        <input type="text" id="postit-input" class="fld" maxlength="140" placeholder="Stick a Post-it on this friend's profile...">
+                        <input type="text" id="postit-input" class="fld" maxlength="140" placeholder="Stick a Post-it...">
                         <button class="btn-a" onclick="addPostIt()">Stick Post-it</button>
                     </div>
                     <div class="postit-grid" id="prof-postits-grid"></div>
                 </div>
 
-                <!-- NOTES (MAX 3 PER PERSON PER DAY) -->
+                <!-- NOTES -->
                 <div class="panel">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
                         <h3 style="font-size:15.5px; font-weight:800;">Notes</h3>
-                        <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Max 3 Notes per person per day</span>
                     </div>
                     <div class="row-gap" style="margin-top:9px;">
-                        <input type="text" id="prof-note-input" class="fld" maxlength="200" placeholder="Write a Note on this profile...">
+                        <input type="text" id="prof-note-input" class="fld" maxlength="200" placeholder="Write a Note...">
                         <button class="btn-p" onclick="postProfileNote()">Post Note</button>
                     </div>
                     <div id="prof-notes-list" style="display:flex; flex-direction:column; gap:6px;"></div>
@@ -1150,20 +1186,20 @@
 
 <!-- FLOATING BUTTONS BOTTOM RIGHT -->
 <div class="fab-stack" id="fab-controls">
-    <button class="fab-btn fab-plus" onclick="toggleFloatingBox('post')" title="Create World Post">+</button>
-    <button class="fab-btn fab-chat" onclick="toggleFloatingBox('chat')" title="Public World Chat">💬</button>
+    <button class="fab-btn fab-plus" onclick="toggleFloatingBox('post')" title="Create Post">+</button>
+    <button class="fab-btn fab-chat" onclick="toggleFloatingBox('chat')" title="World Chat">💬</button>
 </div>
 
 <!-- FLOATING CREATE POST POPUP -->
 <div id="floating-post-box" class="floating-widget hidden">
     <div class="floating-head">
-        <strong style="font-size:14px;">Create World Post</strong>
+        <strong style="font-size:14px;">Create Post</strong>
         <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
     </div>
-    <input type="text" id="p-title" class="fld" maxlength="100" style="margin-bottom:7px;" placeholder="Post title...">
-    <input type="text" id="p-sub" class="fld" maxlength="120" style="margin-bottom:7px;" placeholder="Subtitle (optional)...">
+    <input type="text" id="p-title" class="fld" maxlength="100" style="margin-bottom:7px;" placeholder="Title...">
+    <input type="text" id="p-sub" class="fld" maxlength="120" style="margin-bottom:7px;" placeholder="Subtitle...">
     <div class="row-gap" style="margin-bottom:7px;">
-        <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube link (optional)...">
+        <input type="text" id="p-yt" class="fld" maxlength="200" placeholder="YouTube link...">
         <select id="p-filter" class="sel" style="max-width:135px;">
             <option value="">Normal</option>
             <option value="filter-warm">Warm Retro</option>
@@ -1171,7 +1207,7 @@
             <option value="filter-vivid">Vivid</option>
         </select>
     </div>
-    <textarea id="p-body" class="area" maxlength="2000" style="min-height:70px;" placeholder="Write something for World..."></textarea>
+    <textarea id="p-body" class="area" maxlength="2000" style="min-height:70px;" placeholder="Write something..."></textarea>
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <label class="upload-chip">
             Photo
@@ -1182,15 +1218,20 @@
     </div>
 </div>
 
-<!-- FLOATING WORLD CHAT POPUP -->
+<!-- FLOATING WORLD CHAT POPUP (+ MEDIA) -->
 <div id="floating-chat-box" class="floating-widget hidden">
     <div class="floating-head">
-        <strong style="font-size:14px;">Public World Chatbox</strong>
+        <strong style="font-size:14px;">World Chat</strong>
         <button class="chip-btn" onclick="toggleFloatingBox(null)">✕</button>
     </div>
     <div class="chat-feed" id="world-chat-list"></div>
-    <div class="row-gap" style="margin-bottom:3px;">
-        <input type="text" id="world-chat-input" class="fld" maxlength="160" placeholder="Message World chat...">
+    <div id="wchat-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:4px;"></div>
+    <div class="row-gap" style="margin-bottom:3px; align-items:center;">
+        <label class="upload-chip" title="Attach image">
+            📷
+            <input type="file" id="wchat-file" accept="image/*,.gif" class="hidden" onchange="onPickWorldChatMedia(this)">
+        </label>
+        <input type="text" id="world-chat-input" class="fld" style="flex:1; min-width:120px;" maxlength="160" placeholder="Message...">
         <button class="btn-p" onclick="sendWorldMessage()">Send</button>
     </div>
     <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
@@ -1244,7 +1285,10 @@
     let sortMode = 'newest';
     let pendingPhoto = "";
     let pendingStatusIcon = "";
+    let pendingDmMedia = "";
+    let pendingWorldChatMedia = "";
     let lastChatSent = 0;
+    let lastPokeTimestampShown = 0;
 
     function cropAvatar500(file) {
         return new Promise((res) => {
@@ -1292,6 +1336,21 @@
         return m ? m[1] : null;
     }
 
+    function playPokeTone() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.16);
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(); osc.stop(ctx.currentTime + 0.18);
+        } catch (_) {}
+    }
+
     function playNudgeTone() {
         try {
             const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1305,6 +1364,34 @@
             osc.connect(gain); gain.connect(ctx.destination);
             osc.start(); osc.stop(ctx.currentTime + 0.26);
         } catch (_) {}
+    }
+
+    function triggerMainShake() {
+        const area = document.getElementById('main-scroll-area');
+        area.classList.remove('nudge-shake');
+        void area.offsetWidth;
+        area.classList.add('nudge-shake');
+    }
+
+    function showPokeBanner(fromName) {
+        const banner = document.getElementById('poke-banner');
+        document.getElementById('poke-banner-msg').innerText = `👉 ${fromName} poked you!`;
+        banner.classList.remove('hidden');
+        playPokeTone();
+        triggerMainShake();
+    }
+
+    window.dismissPokeBanner = () => {
+        document.getElementById('poke-banner').classList.add('hidden');
+    };
+
+    // TRUE MUTUAL FRIENDS CHECK
+    function areMutualFriends(uidA, uidB) {
+        if (!uidA || !uidB || uidA === uidB) return false;
+        const a = usersMap[uidA];
+        const b = usersMap[uidB];
+        if (!a || !b) return false;
+        return (a.friends || []).includes(uidB) && (b.friends || []).includes(uidA);
     }
 
     async function pushNotification(targetUid, text) {
@@ -1387,6 +1474,7 @@
                     timestamp: Date.now()
                 }],
                 krabbels: [],
+                lastPoke: null,
                 typingTo: ""
             });
         } catch (e) { document.getElementById('auth-err').innerText = e.message; }
@@ -1466,6 +1554,11 @@
                     document.getElementById('st-current').innerHTML = renderStatusBadgeHtml(u);
                     document.getElementById('me-above-pill').innerHTML = renderStatusBadgeHtml(u);
 
+                    if (u.lastPoke && u.lastPoke.timestamp && u.lastPoke.timestamp > lastPokeTimestampShown) {
+                        lastPokeTimestampShown = u.lastPoke.timestamp;
+                        showPokeBanner(u.lastPoke.fromName || "Someone");
+                    }
+
                     const reqs = u.incomingRequests || [];
                     const rb = document.getElementById('req-badge');
                     rb.innerText = reqs.length;
@@ -1474,7 +1567,7 @@
                     if (u.ownedForum) {
                         document.getElementById('create-forum-box').innerHTML = `
                             <h3 style="font-size:15px; font-weight:800; color:#15803d;">Your Forum: f/${u.ownedForum}</h3>
-                            <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">1 forum per profile limit reached.</p>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Active community space.</p>
                         `;
                     }
                     renderNotificationsWidget(u.notifications || []);
@@ -1510,7 +1603,7 @@
             worldChats = [];
             snap.forEach(d => worldChats.push({ id: d.id, ...d.data() }));
             worldChats.sort((a, b) => a.timestamp - b.timestamp);
-            worldChats = worldChats.slice(-30);
+            worldChats = worldChats.slice(-35);
             renderWorldChat();
         });
 
@@ -1539,7 +1632,7 @@
         });
     }
 
-    // FULL PROFILE VIEW (OWN PROFILE + OTHER USERS' PROFILES)
+    // FULL PROFILE VIEW
     window.openProfile = (uid) => {
         if (!uid) return;
         activeProfileUid = uid;
@@ -1569,9 +1662,7 @@
         const u = usersMap[uid];
         if (!u) return;
         const isMe = uid === me?.uid;
-        const myFriends = meData?.friends || [];
-        const theirFriends = u.friends || [];
-        const areFriends = isMe || (myFriends.includes(uid) && theirFriends.includes(me?.uid));
+        const mutual = isMe || areMutualFriends(me?.uid, uid);
         const pFont = u.profileFont || "'Plus Jakarta Sans', sans-serif";
 
         document.getElementById('prof-page-title').innerText = isMe ? "Your Profile" : `${u.username}'s Profile`;
@@ -1600,59 +1691,65 @@
             actArea.innerHTML = `<span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${u.memberSince}</span>`;
         } else {
             const sent = (meData?.outgoingRequests || []).includes(uid);
+            const incoming = (meData?.incomingRequests || []).includes(uid);
             actArea.innerHTML = `
-                ${areFriends
-                    ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>`
-                    : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${uid}')">${sent ? 'Pending' : 'Add Friend'}</button>`}
+                ${mutual
+                    ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>
+                       <button class="btn-p" onclick="openChatWith('${uid}')">Chat</button>`
+                    : incoming
+                        ? `<button class="btn-g" onclick="acceptFriend('${uid}')">Accept Request</button>`
+                        : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${uid}')">${sent ? 'Requested' : 'Add Friend'}</button>`}
                 <button class="btn-a" onclick="pokeUser('${uid}')">Poke</button>
             `;
         }
 
-        // Media wall
         const mw = u.mediaWall || [];
         document.getElementById('prof-media-wall').innerHTML = mw.length
             ? mw.map(m => `<div class="media-wall-tile"><img src="${m.src}" alt="media"><div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">${m.date || ''}</div></div>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No media on wall yet.</div>`;
+            : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No media yet.</div>`;
 
-        // Friends-only post-its
-        document.getElementById('postit-composer-wrap').classList.toggle('hidden', !areFriends || isMe);
+        document.getElementById('postit-composer-wrap').classList.toggle('hidden', !mutual || isMe);
         const postItGrid = document.getElementById('prof-postits-grid');
-        if (!areFriends) {
-            postItGrid.innerHTML = `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">🔒 Post-its are only visible to ${u.username}'s friends.</div>`;
+        if (!mutual) {
+            postItGrid.innerHTML = `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">🔒 Only visible to friends.</div>`;
         } else {
             const pList = u.postIts || [];
             postItGrid.innerHTML = pList.length
                 ? pList.slice().reverse().map(pt => `<div class="postit-card"><div style="font-weight:800; margin-bottom:4px;">From ${pt.from}</div><div>${pt.text}</div><div style="font-size:10px; opacity:0.7; margin-top:5px;">${pt.time || ''}</div></div>`).join('')
-                : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No Post-its stuck here yet.</div>`;
+                : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No Post-its yet.</div>`;
         }
 
-        // Notes (max 3 per person per day)
         const notes = u.krabbels || [];
         document.getElementById('prof-notes-list').innerHTML = notes.length
             ? notes.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.dateStr || ''} ${k.time}</span></div>`).join('')
             : `<div style="font-size:12px; color:var(--text-muted);">No Notes yet.</div>`;
     }
 
+    window.openChatWith = (uid) => {
+        goTab('chat', document.querySelectorAll('.nav-btn')[3]);
+        pickDmPeer(uid);
+    };
+
     window.uploadProfileAsset = async (inp, field) => {
         if (!inp.files || !inp.files[0] || !me) return;
         const msg = document.getElementById('pe-saved-msg');
-        msg.innerText = "Processing...";
+        msg.innerText = "Saving...";
         const data = field === 'pfp'
             ? await cropAvatar500(inp.files[0])
             : await compressPhoto(inp.files[0], 1100, 0.78);
         await updateDoc(doc(db, "users", me.uid), { [field]: data });
-        msg.innerText = "Uploaded!";
+        msg.innerText = "Saved!";
     };
 
     window.addMediaWallItem = async (inp) => {
         if (!inp.files || !inp.files[0] || !me) return;
         const msg = document.getElementById('pe-saved-msg');
-        msg.innerText = "Adding to Media Wall...";
+        msg.innerText = "Saving...";
         const src = await compressPhoto(inp.files[0], 700, 0.74);
         await updateDoc(doc(db, "users", me.uid), {
             mediaWall: arrayUnion({ src, date: new Date().toLocaleDateString('en-GB') })
         });
-        msg.innerText = "Added to Media Wall!";
+        msg.innerText = "Saved!";
     };
 
     window.saveFullProfile = async () => {
@@ -1671,19 +1768,13 @@
             document.getElementById('pe-link-url').value = "";
         }
         await updateDoc(doc(db, "users", me.uid), updates);
-        document.getElementById('pe-saved-msg').innerText = "Profile saved!";
+        document.getElementById('pe-saved-msg').innerText = "Saved!";
     };
 
     window.addPostIt = async () => {
         const targetUid = activeProfileUid;
-        const targetUser = usersMap[targetUid];
-        if (!targetUid || !targetUser || targetUid === me.uid) return;
-        const myFriends = meData?.friends || [];
-        const theirFriends = targetUser.friends || [];
-        if (!myFriends.includes(targetUid) || !theirFriends.includes(me.uid)) {
-            alert("Only accepted friends can place Post-its!");
-            return;
-        }
+        if (!targetUid || targetUid === me.uid) return;
+        if (!areMutualFriends(me.uid, targetUid)) return;
         const inp = document.getElementById('postit-input');
         const text = inp.value.trim();
         if (!text) return;
@@ -1694,7 +1785,7 @@
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             })
         });
-        await pushNotification(targetUid, `📌 ${meData.username} stuck a Post-it on your profile!`);
+        await pushNotification(targetUid, `📌 ${meData.username} stuck a Post-it on your profile.`);
         inp.value = "";
     };
 
@@ -1709,7 +1800,6 @@
         const todayStr = new Date().toLocaleDateString('en-GB');
         const myTodayNotes = (targetUser.krabbels || []).filter(k => k.fromUid === me.uid && k.dateStr === todayStr);
         if (myTodayNotes.length >= 3) {
-            alert("Max 3 Notes per person per day!");
             return;
         }
 
@@ -1723,12 +1813,12 @@
             })
         });
         if (targetUid !== me.uid) {
-            await pushNotification(targetUid, `📝 ${meData.username} left a Note on your profile!`);
+            await pushNotification(targetUid, `📝 ${meData.username} left a Note on your profile.`);
         }
         inp.value = "";
     };
 
-    // NOTIFICATIONS MENU
+    // NOTIFICATIONS
     function renderNotificationsWidget(notifs) {
         const sorted = [...notifs].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
         const unreadCount = sorted.filter(n => !n.read).length;
@@ -1802,7 +1892,7 @@
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">POSTS</div>`;
             html += postHits.map(p => `<div class="search-hit" onclick="jumpToTab('home', 0); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${p.title}</strong></span><span style="font-size:11px; color:var(--text-muted);">${p.scope}</span></div>`).join('');
         }
-        if (!html) html = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">No results for "${q}".</div>`;
+        if (!html) html = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">No results.</div>`;
 
         box.innerHTML = html;
         box.classList.remove('hidden');
@@ -1820,7 +1910,7 @@
         }
     });
 
-    // STATUS + CUSTOM SMALL ICON + TOGGLE SWITCH
+    // STATUS + CUSTOM ICON
     window.toggleStatusBubbles = (enabled) => {
         document.body.classList.toggle('hide-status-bubbles', !enabled);
     };
@@ -1828,14 +1918,14 @@
     window.onPickStatusIcon = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
         pendingStatusIcon = await compressPhoto(inp.files[0], 64, 0.8);
-        document.getElementById('st-icon-label').innerText = "Custom icon ready";
+        document.getElementById('st-icon-label').innerText = inp.files[0].name;
     };
 
     window.submitStatus = async () => {
         const emoji = document.getElementById('st-emoji').value;
         const txt = document.getElementById('st-text').value.trim();
         const err = document.getElementById('st-err');
-        if (!txt) { err.innerText = "Write status text!"; return; }
+        if (!txt) { err.innerText = "Write a status first."; return; }
         err.innerText = "";
         await updateDoc(doc(db, "users", me.uid), {
             statusEmoji: emoji,
@@ -1844,43 +1934,56 @@
         });
         document.getElementById('st-text').value = "";
         pendingStatusIcon = "";
-        document.getElementById('st-icon-label').innerText = "Default emoji";
+        document.getElementById('st-icon-label').innerText = "Emoji";
     };
 
-    // WORLD CHAT
+    // WORLD CHAT (+ MEDIA)
+    window.onPickWorldChatMedia = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingWorldChatMedia = await compressPhoto(inp.files[0], 640, 0.72);
+        document.getElementById('wchat-media-preview').innerText = `Attached: ${inp.files[0].name}`;
+    };
+
     window.sendWorldMessage = async () => {
         const inp = document.getElementById('world-chat-input');
         const msg = inp.value.trim();
         const err = document.getElementById('world-chat-err');
-        if (!msg) return;
-        if (msg.length > 160) { err.innerText = "Max 160 characters."; return; }
+        if (!msg && !pendingWorldChatMedia) return;
         const now = Date.now();
-        if (now - lastChatSent < 3000) { err.innerText = "3s cooldown active."; return; }
+        if (now - lastChatSent < 2500) { err.innerText = "Slow down a moment."; return; }
         err.innerText = "";
         lastChatSent = now;
         await addDoc(collection(db, "worldChat"), {
             senderName: meData.username,
             text: msg,
+            media: pendingWorldChatMedia || "",
             timestamp: now,
             timeStr: new Date(now).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         inp.value = "";
+        document.getElementById('wchat-file').value = "";
+        document.getElementById('wchat-media-preview').innerText = "";
+        pendingWorldChatMedia = "";
     };
 
     function renderWorldChat() {
         const box = document.getElementById('world-chat-list');
         box.innerHTML = worldChats.length
-            ? worldChats.map(m => `<div class="chat-bubble-line"><strong>${m.senderName}:</strong> ${m.text}<span class="chat-ts">${m.timeStr}</span></div>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted);">World chat is quiet. Say hello!</div>`;
+            ? worldChats.map(m => `
+                <div class="chat-bubble-line">
+                    <strong>${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
+                    ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="chat media">` : ""}
+                </div>
+            `).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">Say hello in World Chat!</div>`;
         box.scrollTop = box.scrollHeight;
     }
 
     // POSTS
     window.onPickPostPhoto = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
-        document.getElementById('p-file-status').innerText = "Processing...";
-        pendingPhoto = await compressPhoto(inp.files[0], 720, 0.72);
         document.getElementById('p-file-status').innerText = inp.files[0].name;
+        pendingPhoto = await compressPhoto(inp.files[0], 720, 0.72);
     };
 
     window.publishWorldPost = async () => {
@@ -1956,7 +2059,7 @@
         const adding = !arr.includes(me.uid);
         await updateDoc(doc(db, "posts", id), { likedBy: adding ? arrayUnion(me.uid) : arrayRemove(me.uid) });
         if (adding && p.authorId !== me.uid) {
-            await pushNotification(p.authorId, `❤️ ${meData.username} liked your post "${p.title}"`);
+            await pushNotification(p.authorId, `❤️ ${meData.username} liked "${p.title}"`);
         }
     };
 
@@ -2142,7 +2245,7 @@
 
         document.getElementById('world-posts-list').innerHTML = list.length
             ? list.map(renderPostCard).join('')
-            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No World posts yet. Click + in the bottom right to post!</div>`;
+            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No posts yet. Click + in the bottom right to post.</div>`;
     };
 
     // FORUMS
@@ -2253,17 +2356,26 @@
             : `<div class="panel" style="color:var(--text-muted);">No posts in f/${name} yet.</div>`;
     }
 
-    // FRIENDS, REQUESTS, POKE
+    // MUTUAL FRIENDS, REQUESTS, POKE
     window.reqFriend = async (id) => {
+        if (areMutualFriends(me.uid, id)) return;
         await updateDoc(doc(db, "users", id), { incomingRequests: arrayUnion(me.uid) });
         await updateDoc(doc(db, "users", me.uid), { outgoingRequests: arrayUnion(id) });
-        await pushNotification(id, `🤝 ${meData.username} sent you a friend request!`);
+        await pushNotification(id, `🤝 ${meData.username} sent you a friend request.`);
     };
 
     window.acceptFriend = async (id) => {
-        await updateDoc(doc(db, "users", me.uid), { incomingRequests: arrayRemove(id), friends: arrayUnion(id) });
-        await updateDoc(doc(db, "users", id), { outgoingRequests: arrayRemove(me.uid), friends: arrayUnion(me.uid) });
-        await pushNotification(id, `🎉 ${meData.username} accepted your friend request!`);
+        await updateDoc(doc(db, "users", me.uid), {
+            incomingRequests: arrayRemove(id),
+            outgoingRequests: arrayRemove(id),
+            friends: arrayUnion(id)
+        });
+        await updateDoc(doc(db, "users", id), {
+            outgoingRequests: arrayRemove(me.uid),
+            incomingRequests: arrayRemove(me.uid),
+            friends: arrayUnion(me.uid)
+        });
+        await pushNotification(id, `🎉 ${meData.username} accepted your friend request.`);
     };
 
     window.declineFriend = async (id) => {
@@ -2272,14 +2384,19 @@
     };
 
     window.pokeUser = async (id) => {
-        await pushNotification(id, `👉 ${meData.username} poked you!`);
+        const ts = Date.now();
+        await updateDoc(doc(db, "users", id), {
+            lastPoke: { fromId: me.uid, fromName: meData.username, timestamp: ts }
+        });
+        await pushNotification(id, `👉 ${meData.username} poked you.`);
     };
 
     function renderFriendsTab() {
         if (!meData) return;
-        const fIds = meData.friends || [];
         const inc = meData.incomingRequests || [];
         const out = meData.outgoingRequests || [];
+        const mutualFriends = allUsers.filter(u => areMutualFriends(me.uid, u.id));
+        const mutualIds = mutualFriends.map(u => u.id);
 
         const reqGrid = document.getElementById('requests-grid');
         reqGrid.innerHTML = inc.length ? inc.map(id => {
@@ -2288,25 +2405,24 @@
             return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No pending requests.</div>`;
 
-        const myFriends = allUsers.filter(u => fIds.includes(u.id));
         const fGrid = document.getElementById('friends-grid');
         const hGrid = document.getElementById('home-friends-grid');
-        if (!myFriends.length) {
+        if (!mutualFriends.length) {
             const msg = `<div class="panel" style="grid-column:1/-1; font-size:12.5px; color:var(--text-muted);">No friends yet.</div>`;
             fGrid.innerHTML = msg; hGrid.innerHTML = msg;
         } else {
-            const html = myFriends.map(u => {
+            const html = mutualFriends.map(u => {
                 const on = onlineNow(u);
-                return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><button class="btn-a" style="margin-top:6px; width:fit-content;" onclick="event.stopPropagation(); pokeUser('${u.id}')">Poke</button></div></div>`;
+                return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><div style="display:flex; gap:6px; margin-top:6px;" onclick="event.stopPropagation()"><button class="btn-p" onclick="openChatWith('${u.id}')">Chat</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
             }).join('');
             fGrid.innerHTML = html; hGrid.innerHTML = html;
         }
 
-        const others = allUsers.filter(u => u.id !== me.uid && !fIds.includes(u.id) && !inc.includes(u.id));
+        const others = allUsers.filter(u => u.id !== me.uid && !mutualIds.includes(u.id) && !inc.includes(u.id));
         document.getElementById('members-grid').innerHTML = others.length ? others.map(u => {
             const sent = out.includes(u.id);
-            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Pending' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
-        }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members to add.</div>`;
+            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Requested' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
+        }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members.</div>`;
     }
 
     // ACTIVE USERS
@@ -2323,15 +2439,15 @@
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No offline users.</div>`;
     }
 
-    // PRIVATE CHAT
+    // PRIVATE CHAT (+ MEDIA + MUTUAL FRIENDS)
     function renderDmPeers() {
-        const fIds = meData?.friends || [];
+        const mutualIds = allUsers.filter(u => areMutualFriends(me?.uid, u.id)).map(u => u.id);
         const el = document.getElementById('dm-peers');
-        if (!fIds.length) {
-            el.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Add friends to use Private Chat.</div>`;
+        if (!mutualIds.length) {
+            el.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Add mutual friends to chat privately.</div>`;
             return;
         }
-        el.innerHTML = fIds.map(id => {
+        el.innerHTML = mutualIds.map(id => {
             const u = usersMap[id];
             if (!u) return "";
             return `<button class="peer-btn ${activeDmPeer === id ? 'active' : ''}" onclick="pickDmPeer('${id}')">${u.username}</button>`;
@@ -2357,43 +2473,60 @@
         el.innerText = usersMap[activeDmPeer].typingTo === me.uid ? `${usersMap[activeDmPeer].username} is typing...` : "";
     }
 
+    window.onPickDmMedia = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingDmMedia = await compressPhoto(inp.files[0], 720, 0.74);
+        document.getElementById('dm-media-preview').innerText = `Attached: ${inp.files[0].name}`;
+    };
+
     window.sendDm = async () => {
-        const fIds = meData?.friends || [];
-        if (!activeDmPeer || !fIds.includes(activeDmPeer)) return;
+        if (!activeDmPeer || !areMutualFriends(me.uid, activeDmPeer)) return;
         const inp = document.getElementById('dm-input');
         const text = inp.value.trim();
-        if (!text) return;
+        if (!text && !pendingDmMedia) return;
         await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
-            text, isNudge: false, timestamp: Date.now(),
+            fromId: me.uid,
+            toId: activeDmPeer,
+            senderName: meData.username,
+            text,
+            media: pendingDmMedia || "",
+            isNudge: false,
+            timestamp: Date.now(),
             timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         await updateDoc(doc(db, "users", me.uid), { typingTo: "" });
         inp.value = "";
+        document.getElementById('dm-file').value = "";
+        document.getElementById('dm-media-preview').innerText = "";
+        pendingDmMedia = "";
     };
 
     window.sendNudge = async () => {
-        const fIds = meData?.friends || [];
-        if (!activeDmPeer || !fIds.includes(activeDmPeer)) return;
+        if (!activeDmPeer || !areMutualFriends(me.uid, activeDmPeer)) return;
         playNudgeTone();
         await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
-            text: `⚡ ${meData.username} sent a NUDGE! ⚡`, isNudge: true, timestamp: Date.now(),
+            fromId: me.uid,
+            toId: activeDmPeer,
+            senderName: meData.username,
+            text: `⚡ ${meData.username} sent a NUDGE! ⚡`,
+            media: "",
+            isNudge: true,
+            timestamp: Date.now(),
             timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
     };
 
     function renderDmLog() {
         const log = document.getElementById('dm-log');
-        const fIds = meData?.friends || [];
-        if (!activeDmPeer || !fIds.includes(activeDmPeer)) {
-            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Select an accepted friend to chat privately.</div>`;
+        if (!activeDmPeer || !areMutualFriends(me?.uid, activeDmPeer)) {
+            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Select a mutual friend to chat.</div>`;
             return;
         }
         const conv = dmList.filter(m => (m.fromId === me.uid && m.toId === activeDmPeer) || (m.fromId === activeDmPeer && m.toId === me.uid));
         log.innerHTML = conv.length ? conv.map(m => `
             <div class="chat-bubble-line" style="${m.isNudge ? 'background:#fef3c7; font-weight:800;' : ''}">
-                <strong>${m.senderName}:</strong> ${m.text}<span class="chat-ts">${m.timeStr}</span>
+                <strong>${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
+                ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="dm media">` : ""}
             </div>
         `).join('') : `<div style="font-size:12px; color:var(--text-muted);">No messages yet.</div>`;
         log.scrollTop = log.scrollHeight;
