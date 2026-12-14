@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PQChat & PQCmedia</title>
+    <title>PQChat &amp; PQCmedia</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -231,7 +231,9 @@
             align-items: center;
         }
         .joined-forum-item {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 7px;
             width: 100%;
             text-align: left;
             background: #ffffff;
@@ -386,6 +388,7 @@
             align-items: flex-start;
             margin-bottom: 14px;
             gap: 12px;
+            flex-wrap: wrap;
         }
         .view-head h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; color: #0f172a; }
         .refresh-trigger { text-align: right; cursor: pointer; color: var(--accent); user-select: none; }
@@ -399,7 +402,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 14px;
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.85);
             padding: 8px 12px;
             border-radius: var(--r);
             box-shadow: var(--shadow);
@@ -432,7 +435,26 @@
         .btn-g { background: var(--green-btn); color: #fff; border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .btn-r { background: var(--red-btn); color: #fff; border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
         .btn-a { background: var(--amber-btn); color: #fff; border: none; border-radius: 6px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-        .upload-chip { background: #e2e8f0; color: #334155; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .upload-chip { background: #e2e8f0; color: #334155; border-radius: 6px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+
+        /* Clean Home Layout */
+        .home-layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 16px;
+            align-items: start;
+        }
+        @media (max-width: 1024px) {
+            .home-layout-grid { grid-template-columns: 1fr; }
+        }
+        .quick-composer-card {
+            background: var(--card-bg);
+            border-radius: var(--r);
+            padding: 13px 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            border-top: 3px solid var(--accent);
+        }
 
         .story-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 6px; }
         .story-tile {
@@ -618,36 +640,37 @@
         }
         .media-player-box {
             width: 100%;
-            max-height: 320px;
+            max-height: 360px;
             border-radius: 8px;
             background: #0f172a;
             margin: 8px 0;
         }
 
-        .sec-title { font-size: 20px; font-weight: 800; margin: 22px 0 11px; color: #0f172a; }
+        .sec-title { font-size: 17px; font-weight: 800; margin: 0 0 10px; color: #0f172a; }
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 13px; }
         .person-card {
             background: var(--card-bg); border-radius: var(--r); box-shadow: var(--shadow);
-            display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 96px;
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-height: 92px;
             cursor: pointer; transition: transform 0.1s ease;
         }
         .person-card:hover { transform: translateY(-2px); }
-        .person-av { width: 72px; height: 72px; border-radius: 8px; }
+        .person-av { width: 68px; height: 68px; border-radius: 8px; }
         .person-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
         .offline-stamp { font-size: 10.5px; color: var(--text-muted); font-style: italic; margin-bottom: 2px; }
         .person-name { font-size: 14.5px; font-weight: 800; }
         .person-state { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
         .person-state.online { color: #15803d; }
 
-        .dm-grid { display: grid; grid-template-columns: 245px 1fr; gap: 14px; min-height: 430px; }
+        .dm-grid { display: grid; grid-template-columns: 265px 1fr; gap: 14px; min-height: 450px; }
         .peer-btn {
-            display: block; width: 100%; text-align: left; border: none;
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; text-align: left; border: none;
             background: #f1f5f9; border-radius: 6px; padding: 8px 11px;
             font-size: 12.5px; font-weight: 700; margin-bottom: 5px; cursor: pointer;
         }
-        .peer-btn.active { background: var(--blue-btn); color: #ffffff; }
+        .peer-btn.active { background: var(--blue-btn); color: #ffffff !important; }
         .dm-box {
-            height: 275px; overflow-y: auto; background: #f8fafd;
+            height: 295px; overflow-y: auto; background: #f8fafd;
             border-radius: 6px; padding: 11px; margin-bottom: 8px;
             display: flex; flex-direction: column; gap: 6px;
         }
@@ -718,24 +741,6 @@
         }
         .hidden { display: none !important; }
 
-        /* V2 Feature Styling inside V1 Aesthetic */
-        .call-banner-v1 {
-            background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
-            color: #ffffff;
-            padding: 8px 20px;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            font-size: 12.5px;
-            font-weight: 700;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
-            position: sticky;
-            top: 62px;
-            z-index: 39;
-        }
-        .call-banner-v1.active { display: flex; }
-
         .media-subnav-bar {
             display: flex;
             flex-wrap: wrap;
@@ -797,6 +802,80 @@
             flex: 1;
         }
 
+        /* Vertical Short-Form Video Carousel */
+        .clips-carousel-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0 20px;
+        }
+        .clip-stage-card {
+            width: 100%;
+            max-width: 460px;
+            background: #0f172a;
+            color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+        .clip-video-box {
+            width: 100%;
+            aspect-ratio: 9 / 14;
+            max-height: 540px;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .clip-video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000000;
+        }
+        .clip-info-bar {
+            padding: 13px 15px;
+            background: #1e293b;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Forum Enhanced Cards */
+        .forum-card-banner {
+            height: 82px;
+            margin: -15px -17px 10px -17px;
+            border-radius: 9px 9px 0 0;
+            background-size: cover;
+            background-position: center;
+            background-color: #1e3a8a;
+            position: relative;
+        }
+        .forum-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            border: 3px solid #ffffff;
+            object-fit: cover;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .forum-hero-banner {
+            border-radius: var(--r);
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+        .forum-hero-cover {
+            height: 135px;
+            background-size: cover;
+            background-position: center;
+            background-color: #1d4ed8;
+        }
         .forum-author-banner {
             height: 68px;
             border-radius: 7px 7px 0 0;
@@ -835,6 +914,7 @@
             border-radius: 5px;
         }
 
+        /* Hangout Cards */
         .hangout-card-v1 {
             background: var(--card-bg);
             border-radius: var(--r);
@@ -844,18 +924,23 @@
             flex-direction: column;
             justify-content: space-between;
             gap: 9px;
+            overflow: hidden;
         }
-        .call-link-pill {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            background: #f1f5f9;
-            color: #334155;
-            padding: 5px 8px;
-            border-radius: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
+        .hangout-cover-img {
+            height: 92px;
+            margin: -14px -16px 8px -16px;
+            background-size: cover;
+            background-position: center;
+            background-color: #3b82f6;
+        }
+
+        /* Games Arcade */
+        .game-frame-box {
+            width: 100%;
+            height: 480px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: #0f172a;
         }
 
         .compact-chat .chat-bubble-line {
@@ -863,6 +948,13 @@
             font-size: 11.8px;
         }
 
+        @media (max-width: 820px) {
+            header { grid-template-columns: 160px 1fr; }
+            .shell { grid-template-columns: 1fr; height: auto; }
+            aside { order: 2; }
+            main { order: 1; padding: 14px 14px 90px; }
+            .dm-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -908,8 +1000,8 @@
                     <input type="checkbox" id="set-compact-chat" onchange="applyUserPrefs(); saveUserPrefs();">
                 </label>
                 <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
-                    <span>Show active hangout call banner</span>
-                    <input type="checkbox" id="set-call-banner" checked onchange="applyUserPrefs(); saveUserPrefs();">
+                    <span>Dotted retro canvas pattern</span>
+                    <input type="checkbox" id="set-bg-pattern" checked onchange="applyUserPrefs(); saveUserPrefs();">
                 </label>
             </div>
 
@@ -924,28 +1016,20 @@
                     <input type="checkbox" id="set-show-presence" checked onchange="saveUserPrefs();">
                 </label>
                 <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
-                    <span>Allow direct hangout call invites</span>
-                    <input type="checkbox" id="set-allow-invites" checked onchange="saveUserPrefs();">
+                    <span>Show Friend Activity sidebar on Home</span>
+                    <input type="checkbox" id="set-home-friends" checked onchange="applyUserPrefs(); saveUserPrefs();">
                 </label>
             </div>
 
             <div class="panel" style="background:#f8fafc; margin-bottom:12px; display:flex; flex-direction:column; gap:9px;">
-                <div style="font-size:12px; font-weight:800; color:var(--accent);">PQCmedia, Calls &amp; Moderation</div>
+                <div style="font-size:12px; font-weight:800; color:var(--accent);">PQCmedia &amp; Moderation</div>
                 <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
-                    <span>Auto-play selected PQCmedia clip</span>
+                    <span>Auto-play selected PQCmedia clip &amp; carousel</span>
                     <input type="checkbox" id="set-autoplay-media" checked onchange="saveUserPrefs();">
                 </label>
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700;">
-                    <span>Default Call Audio Quality</span>
-                    <select id="set-audio-quality" class="sel" style="width:140px; padding:5px 8px;" onchange="saveUserPrefs();">
-                        <option value="HD Stereo">HD Stereo</option>
-                        <option value="Balanced">Balanced</option>
-                        <option value="Low Data">Low Data</option>
-                    </select>
-                </div>
                 <label style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px; font-weight:700; cursor:pointer;">
                     <span>Forum Moderator Controls Active</span>
-                    <input type="checkbox" id="set-mod-mode" checked onchange="saveUserPrefs(); renderForumsGrid(); if(activeForum) renderForumPosts(activeForum);">
+                    <input type="checkbox" id="set-mod-mode" checked onchange="saveUserPrefs(); renderForumsGrid(); if(activeForum) openForum(activeForum);">
                 </label>
             </div>
 
@@ -976,7 +1060,7 @@
     </div>
     <div class="topbar-inner">
         <div class="search-wrap">
-            <input type="text" id="search-box" class="search-input" placeholder="Search posts, media, people &amp; forums..." oninput="handleGlobalSearch()" onfocus="handleGlobalSearch()">
+            <input type="text" id="search-box" class="search-input" placeholder="Search posts, media, games, people &amp; forums..." oninput="handleGlobalSearch()" onfocus="handleGlobalSearch()">
             <div id="search-results-box" class="search-dropdown hidden"></div>
         </div>
         <div class="topbar-right-group">
@@ -985,17 +1069,6 @@
         </div>
     </div>
 </header>
-
-<div id="active-call-banner" class="call-banner-v1">
-    <div>
-        <span>📞 Active Hangout Call:</span> <strong id="active-call-title">Lounge Room</strong>
-        <span id="active-call-link" style="font-family:'JetBrains Mono', monospace; margin-left:10px; background:rgba(0,0,0,0.2); padding:2px 7px; border-radius:4px;"></span>
-    </div>
-    <div style="display:flex; gap:7px;">
-        <button class="chip-btn" style="padding:4px 9px; font-size:11px;" onclick="copyCurrentCallLink()">Copy Link</button>
-        <button class="btn-r" style="padding:4px 9px; font-size:11px;" onclick="leaveActiveCall()">Leave Call</button>
-    </div>
-</div>
 
 <div class="shell" id="main-shell">
     <aside>
@@ -1008,14 +1081,17 @@
                     <span class="txt">Friends</span>
                     <span class="badge-count hidden" id="req-badge">0</span>
                 </button>
-                <button class="nav-btn" onclick="goTab('chat', this)"><span class="txt">Private Chat</span></button>
-                <button class="nav-btn" onclick="goTab('groups', this)"><span class="txt">Group Chats</span></button>
+                <button class="nav-btn" onclick="goTab('chat', this)"><span class="txt">Chats</span></button>
                 <button class="nav-btn" onclick="goTab('events', this)"><span class="txt">Hangouts</span></button>
+                <button class="nav-btn" onclick="goTab('games', this)"><span class="txt">Games</span></button>
                 <button class="nav-btn" id="nav-account-btn" onclick="openMyProfile(this)"><span class="txt">Account</span></button>
             </nav>
 
             <div class="side-block">
-                <div class="side-label">Joined Forums</div>
+                <div class="side-label">
+                    <span>Joined Forums</span>
+                    <span id="sidebar-forums-quota" style="font-size:10px; font-weight:700;">0/10</span>
+                </div>
                 <div id="sidebar-forums-list">
                     <div style="font-size:12px; color:var(--text-muted); padding:3px 2px;">No joined forums yet.</div>
                 </div>
@@ -1097,32 +1173,69 @@
     </aside>
 
     <main id="main-scroll-area">
+        <!-- HOME TAB -->
         <div id="tab-home">
             <div class="view-head">
                 <h1 id="home-title">Welcome!</h1>
                 <div class="refresh-trigger" onclick="renderWorldFeed()">
                     <strong>What's new?</strong>
-                    <span>(refreshes the page)</span>
+                    <span>(refreshes the feed)</span>
                 </div>
             </div>
 
-            <div class="bar-panel">
-                <span style="font-size:12px; font-weight:800; color:var(--text-muted);">World Feed</span>
-                <div class="btn-row">
-                    <button class="chip-btn active" onclick="setSort('newest', this)">Newest</button>
-                    <button class="chip-btn" onclick="setSort('liked', this)">Most Liked</button>
-                    <button class="chip-btn" onclick="setSort('discussed', this)">Most Discussed</button>
-                    <button class="chip-btn" onclick="setSort('random', this)">Random</button>
+            <div class="home-layout-grid">
+                <div>
+                    <!-- Inline Quick Post Composer -->
+                    <div class="quick-composer-card">
+                        <div style="font-size:12px; font-weight:800; color:var(--accent); margin-bottom:7px;">Share an update to the World Feed</div>
+                        <div class="row-gap" style="margin-bottom:7px;">
+                            <input type="text" id="home-p-title" class="fld" style="flex:2;" maxlength="100" placeholder="Headline or topic...">
+                            <input type="text" id="home-p-sub" class="fld" style="flex:1; min-width:140px;" maxlength="120" placeholder="Subtitle / tag...">
+                        </div>
+                        <textarea id="home-p-body" class="area" style="min-height:54px; margin-bottom:7px;" maxlength="2000" placeholder="What's on your mind?"></textarea>
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                                <label class="upload-chip" style="padding:5px 10px; font-size:11.5px;">
+                                    🖼️ Photo
+                                    <input type="file" id="home-p-file" accept="image/*" class="hidden" onchange="onPickHomePostPhoto(this)">
+                                </label>
+                                <select id="home-p-filter" class="sel" style="width:auto; padding:5px 9px; font-size:11.5px;">
+                                    <option value="">Normal</option>
+                                    <option value="filter-warm">Warm Retro</option>
+                                    <option value="filter-mono">Crisp Mono</option>
+                                    <option value="filter-vivid">Vivid</option>
+                                </select>
+                                <span id="home-p-file-status" style="font-size:11px; color:var(--text-muted);"></span>
+                            </div>
+                            <button class="btn-p" onclick="publishHomeQuickPost()">Post to World</button>
+                        </div>
+                    </div>
+
+                    <div class="bar-panel">
+                        <span style="font-size:12px; font-weight:800; color:var(--text-muted);">World Feed</span>
+                        <div class="btn-row">
+                            <button class="chip-btn active" onclick="setSort('newest', this)">Newest</button>
+                            <button class="chip-btn" onclick="setSort('liked', this)">Most Liked</button>
+                            <button class="chip-btn" onclick="setSort('discussed', this)">Most Discussed</button>
+                            <button class="chip-btn" onclick="setSort('random', this)">Random</button>
+                        </div>
+                    </div>
+
+                    <div class="story-strip" id="photo-snaps-strip"></div>
+                    <div id="world-posts-list"></div>
+                </div>
+
+                <!-- Clean Right Activity Sidebar -->
+                <div id="home-right-col">
+                    <div class="panel">
+                        <h2 class="sec-title">What your friends are doing:</h2>
+                        <div id="home-friends-grid" style="display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
                 </div>
             </div>
-
-            <div class="story-strip" id="photo-snaps-strip"></div>
-            <div id="world-posts-list"></div>
-
-            <h2 class="sec-title">What your friends are doing:</h2>
-            <div class="grid-cards" id="home-friends-grid"></div>
         </div>
 
+        <!-- PQCMEDIA TAB -->
         <div id="tab-media" class="hidden">
             <div class="view-head">
                 <div style="display:flex; align-items:center; gap:10px;">
@@ -1139,20 +1252,38 @@
                     </svg>
                     <div>
                         <h1 id="media-view-heading" style="line-height:1.1;">PQCmedia</h1>
-                        <div style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Self-hosted PQChat Media Platform — 100% own media uploads</div>
+                        <div style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Self-hosted PQChat Media Platform — Videos, Clips Carousel &amp; Audio</div>
                     </div>
                 </div>
-                <button class="chip-btn hidden" id="channel-back-btn" onclick="closeChannelView()">← All PQCmedia</button>
+                <div style="display:flex; gap:7px; flex-wrap:wrap;">
+                    <button class="chip-btn hidden" id="channel-back-btn" onclick="closeChannelView()">← All PQCmedia</button>
+                </div>
             </div>
 
             <div class="media-subnav-bar" id="pqcmedia-subnav">
                 <div class="btn-row">
                     <button class="chip-btn active" data-mtab="home" onclick="setMediaSubTab('home', this)">Home</button>
+                    <button class="chip-btn" data-mtab="clips" onclick="setMediaSubTab('clips', this)">🎞️ Clips Carousel</button>
                     <button class="chip-btn" data-mtab="explore" onclick="setMediaSubTab('explore', this)">Explore</button>
                     <button class="chip-btn" data-mtab="subscriptions" onclick="setMediaSubTab('subscriptions', this)">Subscriptions</button>
                     <button class="chip-btn" data-mtab="library" onclick="setMediaSubTab('library', this)">Library</button>
                 </div>
                 <button class="btn-g" data-mtab="upload" onclick="setMediaSubTab('upload', this)">+ Upload Studio</button>
+            </div>
+
+            <!-- Vertical Video Carousel View -->
+            <div class="hidden" id="media-clips-carousel-panel">
+                <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div>
+                        <strong style="font-size:14px;">🎞️ PQCmedia Video Carousel</strong>
+                        <span id="clip-counter-badge" class="tag-pill" style="margin-left:8px;">0 / 0</span>
+                    </div>
+                    <div class="btn-row">
+                        <button class="chip-btn" onclick="stepVideoCarousel(-1)">↑ Previous Clip</button>
+                        <button class="btn-p" onclick="stepVideoCarousel(1)">↓ Next Clip</button>
+                    </div>
+                </div>
+                <div id="clips-carousel-stage" class="clips-carousel-wrap"></div>
             </div>
 
             <!-- Active Media Player Panel -->
@@ -1202,7 +1333,7 @@
             <!-- Dedicated Upload Studio View -->
             <div class="panel hidden" id="media-upload-panel">
                 <h3 style="font-size:16px; font-weight:800; margin-bottom:4px;">PQCmedia Upload Studio</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Upload your own video, audio, or image file from your device with a custom thumbnail. External links are disabled — 100% native PQChat media.</p>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Upload your own video, audio, or image file from your device with a custom thumbnail. Videos of any duration are welcome in both the grid and Clips Carousel.</p>
                 <div class="row-gap">
                     <input type="text" id="m-title" class="fld" style="flex:2;" maxlength="100" placeholder="Media title...">
                     <select id="m-category" class="sel" style="flex:1; min-width:150px;">
@@ -1250,35 +1381,77 @@
             <div id="media-items-feed"></div>
         </div>
 
+        <!-- FORUMS TAB -->
         <div id="tab-forums" class="hidden">
             <div class="view-head">
-                <h1 id="forums-heading">Forums</h1>
-                <button class="chip-btn hidden" id="forums-back-btn" onclick="openForum(null)">Back to All Forums</button>
+                <div>
+                    <h1 id="forums-heading">Forums</h1>
+                    <div id="forums-limits-subtitle" style="font-size:12px; color:var(--text-muted); font-weight:700;">Create up to 2 forums • Join up to 10 forums</div>
+                </div>
+                <button class="chip-btn hidden" id="forums-back-btn" onclick="openForum(null)">← Back to All Forums</button>
             </div>
 
-            <div class="panel" id="create-forum-box" style="max-width:560px;">
-                <h3 style="font-size:15px; font-weight:800; margin-bottom:4px;">Create a Forum</h3>
-                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Start a community space and share it in your sidebar.</p>
-                <input type="text" id="f-name" class="fld" maxlength="32" style="margin-bottom:8px;" placeholder="Forum name">
-                <input type="text" id="f-desc" class="fld" maxlength="140" style="margin-bottom:10px;" placeholder="Short forum description...">
+            <div class="panel" id="create-forum-box" style="max-width:680px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <h3 style="font-size:15.5px; font-weight:800;">Create a Forum</h3>
+                    <span id="forum-create-quota-badge" class="tag-pill">0 / 2 Created</span>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Build a customized community forum with banner art, icon, rules, and custom access permissions.</p>
+                <div class="row-gap">
+                    <input type="text" id="f-name" class="fld" style="flex:1;" maxlength="32" placeholder="Forum name (e.g. RetroTech)">
+                    <input type="text" id="f-desc" class="fld" style="flex:2;" maxlength="160" placeholder="Short forum description...">
+                </div>
+                <textarea id="f-rules" class="area" style="min-height:48px;" maxlength="400" placeholder="Forum rules & guidelines (optional)..."></textarea>
+                <div class="row-gap" style="align-items:center;">
+                    <label class="upload-chip">
+                        🖼️ Forum Banner
+                        <input type="file" id="f-banner-file" accept="image/*" class="hidden" onchange="onPickForumAsset(this, 'banner')">
+                    </label>
+                    <span id="f-banner-lbl" style="font-size:11px; color:var(--text-muted);">Default banner</span>
+
+                    <label class="upload-chip">
+                        🛡️ Forum Icon
+                        <input type="file" id="f-icon-file" accept="image/*" class="hidden" onchange="onPickForumAsset(this, 'icon')">
+                    </label>
+                    <span id="f-icon-lbl" style="font-size:11px; color:var(--text-muted);">Default icon</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:16px; background:#f8fafc; padding:9px 12px; border-radius:7px; margin-bottom:10px; font-size:12.5px; font-weight:700;">
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" id="f-view-on-click" checked>
+                        <span>View upon clicking (allow non-members to read posts)</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" id="f-all-welcome" checked>
+                        <span>All members welcome (auto-join without approval)</span>
+                    </label>
+                </div>
                 <button class="btn-p" onclick="makeForum()">Create Forum</button>
+                <div id="f-create-err" style="font-size:12px; color:#dc2626; font-weight:700; margin-top:6px;"></div>
             </div>
 
             <div id="forums-grid" class="grid-cards"></div>
 
             <div id="forum-thread-view" class="hidden">
-                <div class="panel">
-                    <div class="row-gap">
-                        <input type="text" id="ft-title" class="fld" maxlength="100" placeholder="Thread title...">
-                        <input type="text" id="ft-sub" class="fld" maxlength="120" placeholder="Thread subtitle...">
+                <div id="forum-detail-header"></div>
+                <div id="forum-mod-settings-panel" class="panel hidden" style="border-left:4px solid #f59e0b;"></div>
+                <div id="forum-gated-notice" class="panel hidden" style="text-align:center; padding:24px;"></div>
+
+                <div id="forum-interactive-area">
+                    <div class="panel" id="forum-composer-panel">
+                        <div style="font-size:12.5px; font-weight:800; margin-bottom:7px; color:var(--accent);">Start a New Forum Thread</div>
+                        <div class="row-gap">
+                            <input type="text" id="ft-title" class="fld" maxlength="100" placeholder="Thread title...">
+                            <input type="text" id="ft-sub" class="fld" maxlength="120" placeholder="Thread subtitle...">
+                        </div>
+                        <textarea id="ft-body" class="area" maxlength="2000" placeholder="Write a forum post..."></textarea>
+                        <button class="btn-p" id="ft-submit-btn">Post to Forum</button>
                     </div>
-                    <textarea id="ft-body" class="area" maxlength="2000" placeholder="Write a forum post..."></textarea>
-                    <button class="btn-p" id="ft-submit-btn">Post to Forum</button>
+                    <div id="forum-posts-container"></div>
                 </div>
-                <div id="forum-posts-container"></div>
             </div>
         </div>
 
+        <!-- FRIENDS TAB -->
         <div id="tab-friends" class="hidden">
             <div class="view-head"><h1>Friends</h1></div>
 
@@ -1292,43 +1465,21 @@
             <div class="grid-cards" id="members-grid"></div>
         </div>
 
+        <!-- UNIFIED CHATS TAB (Private Direct Messages + Group Chats) -->
         <div id="tab-chat" class="hidden">
-            <div class="view-head"><h1>Private Chat</h1></div>
-            <div class="dm-grid" id="dm-panel-wrap">
-                <div class="panel" style="margin-bottom:0;">
-                    <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Friends</div>
-                    <div id="dm-peers"></div>
+            <div class="view-head">
+                <div>
+                    <h1>Chats</h1>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Direct messages with friends and multi-member group chats in one place</div>
                 </div>
-                <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
-                    <div>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <strong style="font-size:14.5px;" id="dm-peer-title">Select a friend</strong>
-                            <div style="display:flex; align-items:center; gap:8px;">
-                                <span id="dm-typing-indicator" style="font-size:11.5px; font-style:italic; color:var(--accent);"></span>
-                                <button class="btn-a" onclick="sendNudge()">Nudge!</button>
-                            </div>
-                        </div>
-                        <div class="dm-box" id="dm-log"></div>
-                    </div>
-                    <div>
-                        <div id="dm-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:5px;"></div>
-                        <div class="row-gap" style="margin-bottom:0; align-items:center;">
-                            <label class="upload-chip">
-                                📷 Media
-                                <input type="file" id="dm-file" accept="image/*,.gif" class="hidden" onchange="onPickDmMedia(this)">
-                            </label>
-                            <input type="text" id="dm-input" class="fld" style="flex:1; min-width:140px;" maxlength="400" placeholder="Type a message..." oninput="notifyTyping()">
-                            <button class="btn-p" onclick="sendDm()">Send</button>
-                        </div>
-                    </div>
-                </div>
+                <button class="btn-g" onclick="toggleGroupCreatorBox()">+ New Group Chat</button>
             </div>
-        </div>
 
-        <div id="tab-groups" class="hidden">
-            <div class="view-head"><h1>Group Chats</h1></div>
-            <div class="panel" style="margin-bottom:14px;">
-                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Create Group Chat</h3>
+            <div id="group-creator-box" class="panel hidden" style="margin-bottom:14px; border-top:3px solid #22a34a;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h3 style="font-size:15px; font-weight:800;">Create Group Chat</h3>
+                    <button class="chip-btn" onclick="toggleGroupCreatorBox()">Close</button>
+                </div>
                 <div class="row-gap">
                     <input type="text" id="gc-name" class="fld" maxlength="50" placeholder="Group chat name...">
                 </div>
@@ -1336,29 +1487,52 @@
                 <button class="btn-g" onclick="createGroupChat()">Create Group</button>
             </div>
 
-            <div class="dm-grid">
+            <div class="dm-grid" id="dm-panel-wrap">
                 <div class="panel" style="margin-bottom:0;">
-                    <div style="font-weight:800; font-size:13.5px; margin-bottom:8px;">Your Groups</div>
-                    <div id="gc-list"></div>
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
+                        <button class="chip-btn active" id="chat-filter-all" style="flex:1;" onclick="setChatSidebarFilter('all', this)">All</button>
+                        <button class="chip-btn" id="chat-filter-dm" style="flex:1;" onclick="setChatSidebarFilter('dm', this)">Direct</button>
+                        <button class="chip-btn" id="chat-filter-group" style="flex:1;" onclick="setChatSidebarFilter('group', this)">Groups</button>
+                    </div>
+                    <div id="unified-chat-peers"></div>
                 </div>
+
                 <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
                     <div>
-                        <div style="font-weight:800; font-size:14.5px; margin-bottom:8px;" id="gc-active-title">Select a group chat</div>
-                        <div class="dm-box" id="gc-log"></div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+                            <div>
+                                <strong style="font-size:15px;" id="chat-active-title">Select a conversation</strong>
+                                <div style="font-size:11px; color:var(--text-muted);" id="chat-active-sub">Choose a friend or group chat from the left</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;" id="chat-header-actions">
+                                <span id="dm-typing-indicator" style="font-size:11.5px; font-style:italic; color:var(--accent);"></span>
+                                <button class="btn-a hidden" id="chat-nudge-btn" onclick="sendNudge()">Nudge!</button>
+                                <button class="btn-r hidden" id="chat-leave-group-btn" onclick="leaveActiveGroup()">Leave Group</button>
+                            </div>
+                        </div>
+                        <div class="dm-box" id="unified-chat-log"></div>
                     </div>
-                    <div class="row-gap" style="margin-bottom:0;">
-                        <input type="text" id="gc-input" class="fld" maxlength="400" placeholder="Message group...">
-                        <button class="btn-p" onclick="sendGroupMessage()">Send</button>
+                    <div>
+                        <div id="dm-media-preview" style="font-size:11px; color:var(--accent); font-weight:700; margin-bottom:5px;"></div>
+                        <div class="row-gap" style="margin-bottom:0; align-items:center;">
+                            <label class="upload-chip" id="chat-media-upload-lbl">
+                                📷 Media
+                                <input type="file" id="dm-file" accept="image/*,.gif" class="hidden" onchange="onPickDmMedia(this)">
+                            </label>
+                            <input type="text" id="unified-chat-input" class="fld" style="flex:1; min-width:140px;" maxlength="400" placeholder="Type a message..." oninput="notifyTyping()" onkeydown="if(event.key==='Enter') sendUnifiedMessage()">
+                            <button class="btn-p" onclick="sendUnifiedMessage()">Send</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- HANGOUTS TAB (Customizable Rooms, Banners, Icons, Live Room Chat, NO Call Links) -->
         <div id="tab-events" class="hidden">
             <div class="view-head">
                 <div>
                     <h1>PQChat Hangouts</h1>
-                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Public &amp; private spaces, instant call links, places, and party games</div>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Fully customizable public &amp; private hangout spaces with live room chat</div>
                 </div>
             </div>
 
@@ -1368,13 +1542,12 @@
                     <button class="chip-btn active" onclick="setHangoutFilter('all', this)">All Spaces</button>
                     <button class="chip-btn" onclick="setHangoutFilter('public', this)">Public</button>
                     <button class="chip-btn" onclick="setHangoutFilter('private', this)">Private</button>
-                    <button class="chip-btn" onclick="setHangoutFilter('games', this)">Games</button>
-                    <button class="chip-btn" onclick="setHangoutFilter('places', this)">Places</button>
+                    <button class="chip-btn" onclick="setHangoutFilter('joined', this)">Joined</button>
                 </div>
             </div>
 
-            <div class="panel" style="max-width:660px;">
-                <h3 style="font-size:15px; font-weight:800; margin-bottom:8px;">Launch New Hangout &amp; Call Room</h3>
+            <div class="panel" style="max-width:680px;">
+                <h3 style="font-size:15.5px; font-weight:800; margin-bottom:8px;">Create Custom Hangout Room</h3>
                 <div class="row-gap">
                     <input type="text" id="ev-title" class="fld" style="flex:2;" maxlength="80" placeholder="Hangout room name...">
                     <select id="ev-privacy" class="sel" style="flex:1; min-width:130px;">
@@ -1383,28 +1556,109 @@
                     </select>
                 </div>
                 <div class="row-gap">
-                    <select id="ev-place" class="sel" style="flex:1;">
-                        <option value="Rooftop Lounge">Place: Rooftop Lounge</option>
-                        <option value="Late Night Café">Place: Late Night Café</option>
-                        <option value="Arcade Hub">Place: Arcade Hub</option>
-                        <option value="Sound Studio">Place: Sound Studio</option>
-                        <option value="Creator Loft">Place: Creator Loft</option>
-                    </select>
-                    <select id="ev-game" class="sel" style="flex:1;">
-                        <option value="Speed Chess">Game: Speed Chess</option>
-                        <option value="Trivia Night">Game: Trivia Night</option>
-                        <option value="Co-op Sketch">Game: Co-op Sketch</option>
-                        <option value="Chill Radio & Chat">Activity: Chill Radio &amp; Chat</option>
-                        <option value="Word Duel">Game: Word Duel</option>
-                    </select>
-                    <input type="text" id="ev-when" class="fld" style="flex:1;" maxlength="50" placeholder="When (e.g. Now / 20:00)">
+                    <input type="text" id="ev-place" class="fld" style="flex:1;" maxlength="50" placeholder="Custom location / vibe (e.g. Rooftop Lounge)">
+                    <input type="text" id="ev-activity" class="fld" style="flex:1;" maxlength="50" placeholder="Custom topic / activity (e.g. Late Night Music)">
+                    <input type="text" id="ev-when" class="fld" style="flex:1;" maxlength="50" placeholder="Schedule (e.g. Live Now)">
                 </div>
-                <input type="text" id="ev-info" class="fld" maxlength="160" style="margin-bottom:9px;" placeholder="Room description or topic...">
-                <button class="btn-p" onclick="createEvent()">Create Hangout &amp; Generate Call Link</button>
+                <input type="text" id="ev-info" class="fld" maxlength="180" style="margin-bottom:9px;" placeholder="Room description & welcome message...">
+                <div class="row-gap" style="align-items:center;">
+                    <label class="upload-chip">
+                        🖼️ Room Cover Banner
+                        <input type="file" id="ev-cover-file" accept="image/*" class="hidden" onchange="onPickHangoutCover(this)">
+                    </label>
+                    <span id="ev-cover-lbl" style="font-size:11.5px; color:var(--text-muted);">Optional cover image</span>
+                    <select id="ev-accent" class="sel" style="width:auto; margin-left:auto;">
+                        <option value="#2563eb">Accent: Royal Blue</option>
+                        <option value="#16a34a">Accent: Emerald</option>
+                        <option value="#db2777">Accent: Sakura Pink</option>
+                        <option value="#d97706">Accent: Sunset Gold</option>
+                        <option value="#7c3aed">Accent: Violet</option>
+                    </select>
+                </div>
+                <button class="btn-p" onclick="createEvent()">Launch Hangout Space</button>
             </div>
+
+            <!-- Active Hangout Room View -->
+            <div id="active-hangout-room-panel" class="panel hidden" style="border-top:4px solid var(--accent);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <div>
+                        <h2 id="hr-title" style="font-size:18px; font-weight:800;">Hangout Room</h2>
+                        <div id="hr-sub" style="font-size:12px; color:var(--text-muted);"></div>
+                    </div>
+                    <button class="chip-btn" onclick="closeHangoutRoom()">✕ Leave Room View</button>
+                </div>
+                <div class="dm-box" id="hr-chat-log" style="height:230px;"></div>
+                <div class="row-gap" style="margin-bottom:0;">
+                    <input type="text" id="hr-chat-input" class="fld" maxlength="300" placeholder="Say something in this hangout..." onkeydown="if(event.key==='Enter') sendHangoutMessage()">
+                    <button class="btn-p" onclick="sendHangoutMessage()">Send</button>
+                </div>
+            </div>
+
             <div class="grid-cards" id="events-grid"></div>
         </div>
 
+        <!-- GAMES TAB (Uploadable HTML5 Mini-Games & Interactive Sandboxed Player) -->
+        <div id="tab-games" class="hidden">
+            <div class="view-head">
+                <div>
+                    <h1>PQChat Arcade &amp; HTML5 Games</h1>
+                    <div style="font-size:12px; color:var(--text-muted); font-weight:600;">Upload your own single-file HTML5/JS games or mini-apps and play them directly in PQChat</div>
+                </div>
+                <button class="btn-g" onclick="toggleGameUploadPanel()">+ Upload HTML5 Game</button>
+            </div>
+
+            <div id="game-upload-panel" class="panel hidden" style="border-top:3px solid var(--accent);">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h3 style="font-size:15.5px; font-weight:800;">Publish HTML5 Game</h3>
+                    <button class="chip-btn" onclick="toggleGameUploadPanel()">Close</button>
+                </div>
+                <div class="row-gap">
+                    <input type="text" id="g-title" class="fld" style="flex:2;" maxlength="70" placeholder="Game title...">
+                    <select id="g-genre" class="sel" style="flex:1; min-width:140px;">
+                        <option value="Arcade">Arcade</option>
+                        <option value="Puzzle">Puzzle</option>
+                        <option value="Action">Action</option>
+                        <option value="Retro">Retro</option>
+                        <option value="Sandbox / Toy">Sandbox / Toy</option>
+                    </select>
+                </div>
+                <input type="text" id="g-desc" class="fld" maxlength="180" style="margin-bottom:9px;" placeholder="Controls & short description...">
+                <div class="row-gap" style="align-items:center;">
+                    <label class="upload-chip">
+                        📄 Select .html File
+                        <input type="file" id="g-html-file" accept=".html,.htm,text/html" class="hidden" onchange="onPickGameHtmlFile(this)">
+                    </label>
+                    <span id="g-file-lbl" style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Or paste HTML code below</span>
+
+                    <label class="upload-chip">
+                        🖼️ Cover Thumbnail
+                        <input type="file" id="g-thumb-file" accept="image/*" class="hidden" onchange="onPickGameThumbFile(this)">
+                    </label>
+                    <span id="g-thumb-lbl" style="font-size:11.5px; color:var(--text-muted);">Auto-generated if empty</span>
+                </div>
+                <textarea id="g-code" class="area" style="min-height:110px; font-family:'JetBrains Mono', monospace; font-size:11.5px;" placeholder="Paste complete self-contained HTML5/CSS/JS game code here (or upload an .html file above)..."></textarea>
+                <button class="btn-p" onclick="publishHtmlGame()">Publish Game to Arcade</button>
+                <div id="g-err" style="font-size:12px; color:#dc2626; font-weight:700; margin-top:5px;"></div>
+            </div>
+
+            <div id="active-game-player-panel" class="panel hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                    <div>
+                        <h2 id="gp-title" style="font-size:18px; font-weight:800;">Playing Game</h2>
+                        <div id="gp-meta" style="font-size:11.5px; color:var(--text-muted);"></div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="chip-btn" onclick="reloadActiveGame()">↻ Restart</button>
+                        <button class="btn-r" onclick="closeGamePlayer()">✕ Exit Game</button>
+                    </div>
+                </div>
+                <iframe id="gp-iframe" class="game-frame-box" sandbox="allow-scripts allow-pointer-lock"></iframe>
+            </div>
+
+            <div class="media-grid-v1" id="games-arcade-grid"></div>
+        </div>
+
+        <!-- PROFILE TAB -->
         <div id="tab-profile" class="hidden">
             <div class="view-head">
                 <h1 id="prof-page-title">Profile</h1>
@@ -1535,6 +1789,7 @@
             </div>
         </div>
 
+        <!-- ACTIVE USERS TAB -->
         <div id="tab-active" class="hidden">
             <div class="view-head"><h1>Active Users</h1></div>
 
@@ -1594,7 +1849,7 @@
                 📷
                 <input type="file" id="wchat-file" accept="image/*,.gif" class="hidden" onchange="onPickWorldChatMedia(this)">
             </label>
-            <input type="text" id="world-chat-input" class="fld" style="flex:1; min-width:120px;" maxlength="160" placeholder="Say something in World chat...">
+            <input type="text" id="world-chat-input" class="fld" style="flex:1; min-width:120px;" maxlength="160" placeholder="Say something in World chat..." onkeydown="if(event.key==='Enter') sendWorldMessage()">
             <button class="btn-p" onclick="sendWorldMessage()">Send</button>
         </div>
         <div id="world-chat-err" style="font-size:11px; color:#dc2626; font-weight:700;"></div>
@@ -1604,7 +1859,7 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, setDoc, doc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, setDoc, doc, updateDoc, deleteDoc, onSnapshot, arrayUnion, arrayRemove, increment } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyDXJFI9fSJ4VUDogQR92b24JYLE1PaNzvY",
@@ -1626,7 +1881,9 @@
         { id: "nordic_ice", name: "Nordic Ice", bg: "#e0f2fe", sidebar: "#bae6fd", accent: "#0284c7", header: "linear-gradient(180deg, #38bdf8 0%, #0284c7 100%)", nav: "linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%)", preview: "#0ea5e9" },
         { id: "royal_grape", name: "Royal Grape", bg: "#f3e8ff", sidebar: "#e9d5ff", accent: "#7c3aed", header: "linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%)", nav: "linear-gradient(180deg, #6d28d9 0%, #4c1d95 100%)", preview: "#8b5cf6" },
         { id: "mint_crisp", name: "Mint Crisp", bg: "#ccfbf1", sidebar: "#99f6e4", accent: "#0d9488", header: "linear-gradient(180deg, #2dd4bf 0%, #0d9488 100%)", nav: "linear-gradient(180deg, #0f766e 0%, #134e4a 100%)", preview: "#14b8a6" },
-        { id: "berry_wine", name: "Berry Wine", bg: "#ffe4e6", sidebar: "#fecdd3", accent: "#e11d48", header: "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)", nav: "linear-gradient(180deg, #be123c 0%, #881337 100%)", preview: "#f43f5e" }
+        { id: "berry_wine", name: "Berry Wine", bg: "#ffe4e6", sidebar: "#fecdd3", accent: "#e11d48", header: "linear-gradient(180deg, #fb7185 0%, #e11d48 100%)", nav: "linear-gradient(180deg, #be123c 0%, #881337 100%)", preview: "#f43f5e" },
+        { id: "slate_steel", name: "Slate Steel", bg: "#e2e8f0", sidebar: "#cbd5e1", accent: "#475569", header: "linear-gradient(180deg, #64748b 0%, #334155 100%)", nav: "linear-gradient(180deg, #334155 0%, #0f172a 100%)", preview: "#475569" },
+        { id: "citrus_sun", name: "Citrus Sun", bg: "#fef9c3", sidebar: "#fef08a", accent: "#ca8a04", header: "linear-gradient(180deg, #facc15 0%, #ca8a04 100%)", nav: "linear-gradient(180deg, #a16207 0%, #713f12 100%)", preview: "#eab308" }
     ];
 
     const NAME_COLORS = ["#1d4ed8", "#b91c1c", "#15803d", "#7e22ce", "#c2410c", "#0f766e", "#be185d", "#4338ca"];
@@ -1636,6 +1893,14 @@
         let sum = 0;
         for (let i = 0; i < uid.length; i++) sum += uid.charCodeAt(i);
         return NAME_COLORS[sum % NAME_COLORS.length];
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
     }
 
     function formatMediaSeqId(seqNumber) {
@@ -1692,18 +1957,26 @@
     let dmList = [];
     let groupChats = [];
     let eventsList = [];
+    let gamesList = [];
+
     let activeForum = null;
-    let activeDmPeer = null;
-    let activeGroupId = null;
+    let activeChatTarget = null; // { type: 'dm' | 'group', id: string }
+    let chatSidebarFilter = 'all';
     let activeProfileUid = null;
     let activeChannelUid = null;
     let activeMediaSubTab = 'home';
     let activePlayerMediaId = null;
+    let carouselIndex = 0;
+    let lastCountedClipId = null;
+
     let activeHangoutFilter = 'all';
-    let activeCallRoom = null;
+    let activeHangoutRoomId = null;
+    let activeGameId = null;
+
     let selectedThemeId = "msn_classic";
     let sortMode = 'newest';
     let pendingPhoto = "";
+    let pendingHomePhoto = "";
     let pendingStatusIcon = "";
     let pendingDmMedia = "";
     let pendingWorldChatMedia = "";
@@ -1711,17 +1984,21 @@
     let pendingMediaKind = "";
     let pendingMediaName = "";
     let pendingMediaThumb = "";
+    let pendingForumBanner = "";
+    let pendingForumIcon = "";
+    let pendingHangoutCover = "";
+    let pendingGameThumb = "";
+
     let lastChatSent = 0;
     let lastPokeTimestampShown = 0;
 
     let userPrefs = {
         compactChat: false,
-        showCallBanner: true,
+        bgPattern: true,
         soundAlerts: true,
         showPresence: true,
-        allowInvites: true,
+        homeFriendsSidebar: true,
         autoplayMedia: true,
-        audioQuality: "HD Stereo",
         modMode: true
     };
 
@@ -1734,31 +2011,27 @@
     }
 
     function syncPrefsToUi() {
-        const setVal = (id, val, isCheck = true) => {
+        const setVal = (id, val) => {
             const el = document.getElementById(id);
-            if (!el) return;
-            if (isCheck) el.checked = !!val;
-            else el.value = val;
+            if (el) el.checked = !!val;
         };
         setVal('set-compact-chat', userPrefs.compactChat);
-        setVal('set-call-banner', userPrefs.showCallBanner);
+        setVal('set-bg-pattern', userPrefs.bgPattern);
         setVal('set-sound-alerts', userPrefs.soundAlerts);
         setVal('set-show-presence', userPrefs.showPresence);
-        setVal('set-allow-invites', userPrefs.allowInvites);
+        setVal('set-home-friends', userPrefs.homeFriendsSidebar);
         setVal('set-autoplay-media', userPrefs.autoplayMedia);
-        setVal('set-audio-quality', userPrefs.audioQuality, false);
         setVal('set-mod-mode', userPrefs.modMode);
         applyUserPrefs();
     }
 
     window.saveUserPrefs = () => {
         userPrefs.compactChat = !!document.getElementById('set-compact-chat')?.checked;
-        userPrefs.showCallBanner = !!document.getElementById('set-call-banner')?.checked;
+        userPrefs.bgPattern = !!document.getElementById('set-bg-pattern')?.checked;
         userPrefs.soundAlerts = !!document.getElementById('set-sound-alerts')?.checked;
         userPrefs.showPresence = !!document.getElementById('set-show-presence')?.checked;
-        userPrefs.allowInvites = !!document.getElementById('set-allow-invites')?.checked;
+        userPrefs.homeFriendsSidebar = !!document.getElementById('set-home-friends')?.checked;
         userPrefs.autoplayMedia = !!document.getElementById('set-autoplay-media')?.checked;
-        userPrefs.audioQuality = document.getElementById('set-audio-quality')?.value || "HD Stereo";
         userPrefs.modMode = !!document.getElementById('set-mod-mode')?.checked;
         try { localStorage.setItem('pqchat_v2_prefs', JSON.stringify(userPrefs)); } catch (_) {}
         applyUserPrefs();
@@ -1766,10 +2039,9 @@
 
     window.applyUserPrefs = () => {
         document.body.classList.toggle('compact-chat', !!userPrefs.compactChat);
-        const banner = document.getElementById('active-call-banner');
-        if (banner) {
-            banner.classList.toggle('active', !!(activeCallRoom && userPrefs.showCallBanner));
-        }
+        document.body.style.backgroundImage = userPrefs.bgPattern ? 'var(--bg-pattern)' : 'none';
+        const homeRight = document.getElementById('home-right-col');
+        if (homeRight) homeRight.classList.toggle('hidden', !userPrefs.homeFriendsSidebar);
     };
 
     function cropAvatar500(file) {
@@ -1816,6 +2088,14 @@
             const r = new FileReader();
             r.onload = (ev) => res(ev.target.result);
             r.readAsDataURL(file);
+        });
+    }
+
+    function readFileAsText(file) {
+        return new Promise((res) => {
+            const r = new FileReader();
+            r.onload = (ev) => res(ev.target.result);
+            r.readAsText(file);
         });
     }
 
@@ -1866,7 +2146,7 @@
 
     function showPokeBanner(fromName) {
         const banner = document.getElementById('poke-banner');
-        document.getElementById('poke-banner-msg').innerText = `👉 ${fromName} poked you!`;
+        document.getElementById('poke-banner-msg').innerText = `👉 ${escapeHtml(fromName)} poked you!`;
         banner.classList.remove('hidden');
         playPokeTone();
         triggerMainShake();
@@ -1880,6 +2160,13 @@
         const b = usersMap[uidB];
         if (!a || !b) return false;
         return (a.friends || []).includes(uidB) && (b.friends || []).includes(uidA);
+    }
+
+    function getMyOwnedForumNames() {
+        if (!meData) return [];
+        const list = Array.isArray(meData.ownedForums) ? [...meData.ownedForums] : [];
+        if (meData.ownedForum && !list.includes(meData.ownedForum)) list.push(meData.ownedForum);
+        return list;
     }
 
     async function pushNotification(targetUid, text) {
@@ -1970,6 +2257,7 @@
                 incomingRequests: [],
                 outgoingRequests: [],
                 joinedForums: [],
+                ownedForums: [],
                 ownedForum: "",
                 notifications: [{ id: "welcome_" + Date.now(), text: `Welcome to PQChat, ${username}!`, time: today, read: false, timestamp: Date.now() }],
                 krabbels: [],
@@ -2028,7 +2316,7 @@
         const iconPart = u.statusIcon
             ? `<img class="status-custom-icon" src="${u.statusIcon}" alt="icon">`
             : `<span>${u.statusEmoji || "🐷"}</span>`;
-        const cleanStatus = (u.statusText || "Online").slice(0, 25);
+        const cleanStatus = escapeHtml((u.statusText || "Online").slice(0, 25));
         return `${iconPart} <span>${cleanStatus}</span>`;
     }
 
@@ -2065,10 +2353,17 @@
                     rb.innerText = reqs.length;
                     rb.classList.toggle('hidden', reqs.length === 0);
 
-                    if (u.ownedForum) {
-                        document.getElementById('create-forum-box').innerHTML = `
-                            <h3 style="font-size:15px; font-weight:800; color:#15803d;">Your Forum: f/${u.ownedForum}</h3>
-                            <p style="font-size:12px; color:var(--text-muted); margin-top:3px;">Active community space with Moderator Tools.</p>
+                    const ownedList = getMyOwnedForumNames();
+                    const quotaBadge = document.getElementById('forum-create-quota-badge');
+                    if (quotaBadge) quotaBadge.innerText = `${ownedList.length} / 2 Created`;
+                    const createBox = document.getElementById('create-forum-box');
+                    if (createBox && ownedList.length >= 2) {
+                        createBox.innerHTML = `
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3 style="font-size:15px; font-weight:800; color:#15803d;">Forum Creation Limit Reached (2 / 2)</h3>
+                                <span class="tag-pill">Owned: ${ownedList.map(n => 'f/' + n).join(', ')}</span>
+                            </div>
+                            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">You have created the maximum of 2 forums. Open any of your forums below to manage Moderator settings and member approvals.</p>
                         `;
                     }
                     renderNotificationsWidget(u.notifications || []);
@@ -2080,7 +2375,7 @@
             renderJoinedSidebar();
             renderFriendsTab();
             renderActiveTab();
-            renderDmPeers();
+            renderUnifiedChatPeers();
             renderGroupFriendCheckboxes();
             updateTypingIndicator();
             renderWorldFeed();
@@ -2094,7 +2389,7 @@
             renderJoinedSidebar();
             renderForumsGrid();
             renderMediaForumDropdown();
-            if (activeForum) renderForumPosts(activeForum);
+            if (activeForum) openForum(activeForum, true);
         });
 
         onSnapshot(collection(db, "posts"), (snap) => {
@@ -2108,6 +2403,7 @@
             mediaItems = [];
             snap.forEach(d => mediaItems.push({ id: d.id, ...d.data() }));
             renderMediaFeed();
+            if (activeMediaSubTab === 'clips') renderVideoCarousel();
             if (activePlayerMediaId) openMediaPlayer(activePlayerMediaId, true);
         });
 
@@ -2128,19 +2424,20 @@
                 const latest = dmList[dmList.length - 1];
                 if (latest.toId === me.uid && latest.isNudge) {
                     playNudgeTone();
-                    document.getElementById('dm-panel-wrap').classList.remove('nudge-shake');
-                    void document.getElementById('dm-panel-wrap').offsetWidth;
-                    document.getElementById('dm-panel-wrap').classList.add('nudge-shake');
+                    document.getElementById('dm-panel-wrap')?.classList.remove('nudge-shake');
+                    void document.getElementById('dm-panel-wrap')?.offsetWidth;
+                    document.getElementById('dm-panel-wrap')?.classList.add('nudge-shake');
                 }
             }
-            renderDmLog();
+            renderUnifiedChatLog();
         });
 
         onSnapshot(collection(db, "groupChats"), (snap) => {
             groupChats = [];
             snap.forEach(d => groupChats.push({ id: d.id, ...d.data() }));
             groupChats.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            renderGroupChats();
+            renderUnifiedChatPeers();
+            renderUnifiedChatLog();
         });
 
         onSnapshot(collection(db, "events"), (snap) => {
@@ -2148,14 +2445,22 @@
             snap.forEach(d => eventsList.push({ id: d.id, ...d.data() }));
             eventsList.sort((a, b) => b.timestamp - a.timestamp);
             renderEvents();
+            if (activeHangoutRoomId) renderHangoutRoomLog();
+        });
+
+        onSnapshot(collection(db, "pqGames"), (snap) => {
+            gamesList = [];
+            snap.forEach(d => gamesList.push({ id: d.id, ...d.data() }));
+            gamesList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            renderGamesGrid();
         });
     }
 
-    /* ================= PQCmedia Platform ================= */
+    /* ================= PQCmedia Platform + Vertical Video Carousel ================= */
     function renderMediaForumDropdown() {
         const sel = document.getElementById('m-forum');
         if (!sel) return;
-        sel.innerHTML = `<option value="">No linked forum</option>` + forums.map(f => `<option value="${f.name}">f/${f.name}</option>`).join('');
+        sel.innerHTML = `<option value="">No linked forum</option>` + forums.map(f => `<option value="${escapeHtml(f.name)}">f/${escapeHtml(f.name)}</option>`).join('');
     }
 
     window.setMediaSubTab = (tabName, btn) => {
@@ -2167,16 +2472,108 @@
         if (btn) btn.classList.add('active');
 
         const uploadPanel = document.getElementById('media-upload-panel');
+        const clipsPanel = document.getElementById('media-clips-carousel-panel');
         const feedEl = document.getElementById('media-items-feed');
+        const playerPanel = document.getElementById('media-player-panel');
+
+        uploadPanel.classList.add('hidden');
+        clipsPanel.classList.add('hidden');
+        feedEl.classList.add('hidden');
+
         if (tabName === 'upload') {
+            playerPanel.classList.add('hidden');
             uploadPanel.classList.remove('hidden');
-            feedEl.classList.add('hidden');
-            document.getElementById('media-player-panel').classList.add('hidden');
+        } else if (tabName === 'clips') {
+            playerPanel.classList.add('hidden');
+            clipsPanel.classList.remove('hidden');
+            lastCountedClipId = null;
+            renderVideoCarousel();
         } else {
-            uploadPanel.classList.add('hidden');
             feedEl.classList.remove('hidden');
             renderMediaFeed();
         }
+    };
+
+    window.stepVideoCarousel = (delta) => {
+        const videos = mediaItems
+            .filter(m => m.kind === 'video')
+            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        if (!videos.length) return;
+        carouselIndex = (carouselIndex + delta + videos.length) % videos.length;
+        renderVideoCarousel();
+    };
+
+    function renderVideoCarousel() {
+        const stage = document.getElementById('clips-carousel-stage');
+        const badge = document.getElementById('clip-counter-badge');
+        if (!stage) return;
+
+        const videos = mediaItems
+            .filter(m => m.kind === 'video')
+            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+        if (!videos.length) {
+            if (badge) badge.innerText = "0 / 0";
+            stage.innerHTML = `<div class="panel" style="width:100%; text-align:center; color:var(--text-muted);">No videos uploaded yet. Click <strong>+ Upload Studio</strong> to upload a video of any length!</div>`;
+            return;
+        }
+
+        if (carouselIndex >= videos.length) carouselIndex = 0;
+        const vid = videos[carouselIndex];
+        if (badge) badge.innerText = `${carouselIndex + 1} / ${videos.length}`;
+
+        if (lastCountedClipId !== vid.id) {
+            lastCountedClipId = vid.id;
+            updateDoc(doc(db, "pqMedia", vid.id), { views: increment(1) }).catch(() => {});
+        }
+
+        const likes = vid.likes || [];
+        const creator = usersMap[vid.authorId]?.username || vid.authorName || "Creator";
+        const subs = meData?.subscribedChannels || [];
+        const isSubbed = subs.includes(vid.authorId);
+        const autoAttr = userPrefs.autoplayMedia ? 'autoplay' : '';
+        const viewCountDisplay = Math.max(0, Number(vid.views) || 0);
+
+        stage.innerHTML = `
+            <div class="clip-stage-card">
+                <div class="clip-video-box">
+                    <video controls ${autoAttr} loop playsinline poster="${vid.thumbnail || ''}" src="${vid.dataUrl}"></video>
+                </div>
+                <div class="clip-info-bar">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                        <div>
+                            <div style="font-size:15.5px; font-weight:800;">${escapeHtml(vid.title)}</div>
+                            <div style="font-size:11.5px; color:#94a3b8; margin-top:2px;">
+                                By <strong style="color:#60a5fa; cursor:pointer;" onclick="openChannel('${vid.authorId}')">${escapeHtml(creator)}</strong> • ${viewCountDisplay} views
+                            </div>
+                        </div>
+                        ${vid.authorId !== me?.uid ? `
+                            <button class="${isSubbed ? 'chip-btn' : 'btn-p'}" style="padding:5px 10px; font-size:11.5px;" onclick="toggleSubscribeChannelId('${vid.authorId}')">${isSubbed ? '✓ Subscribed' : 'Subscribe'}</button>
+                        ` : ''}
+                    </div>
+                    ${vid.description ? `<div style="font-size:12px; color:#cbd5e1;">${escapeHtml(vid.description)}</div>` : ''}
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12);">
+                        <div class="btn-row">
+                            <button class="act-btn ${likes.includes(me?.uid) ? 'on' : ''}" onclick="toggleMediaVote('${vid.id}', 'like')">👍 ${likes.length}</button>
+                            <button class="act-btn" onclick="openMediaPlayer('${vid.id}'); setMediaSubTab('home', document.querySelector('#pqcmedia-subnav [data-mtab=home]'));">💬 Comments (${(vid.comments || []).length})</button>
+                        </div>
+                        <div class="btn-row">
+                            <button class="chip-btn" style="padding:5px 9px;" onclick="stepVideoCarousel(-1)">↑ Prev</button>
+                            <button class="btn-p" style="padding:5px 11px;" onclick="stepVideoCarousel(1)">↓ Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    window.toggleSubscribeChannelId = async (channelUid) => {
+        if (!channelUid || !me || channelUid === me.uid) return;
+        const subs = meData?.subscribedChannels || [];
+        const isSubbed = subs.includes(channelUid);
+        await updateDoc(doc(db, "users", me.uid), {
+            subscribedChannels: isSubbed ? arrayRemove(channelUid) : arrayUnion(channelUid)
+        });
     };
 
     window.onPickMediaFile = async (inp) => {
@@ -2190,9 +2587,9 @@
             pendingMediaPayload = await compressPhoto(file, 960, 0.78);
             document.getElementById('m-file-label').innerText = file.name;
         } else {
-            if (file.size > 1800000) {
+            if (file.size > 2500000) {
                 pendingMediaPayload = "";
-                document.getElementById('m-err').innerText = "Please choose a local video/audio file under ~1.8 MB for instant browser streaming.";
+                document.getElementById('m-err').innerText = "Please choose a local video/audio file under 2.5 MB for reliable storage.";
                 return;
             }
             pendingMediaKind = file.type.startsWith('video/') ? 'video' : (file.type.startsWith('audio/') ? 'audio' : 'file');
@@ -2264,7 +2661,7 @@
         activePlayerMediaId = mediaId;
 
         if (!silentRefresh) {
-            await updateDoc(doc(db, "pqMedia", mediaId), { views: (item.views || 0) + 1 }).catch(() => {});
+            await updateDoc(doc(db, "pqMedia", mediaId), { views: increment(1) }).catch(() => {});
         }
 
         const panel = document.getElementById('media-player-panel');
@@ -2278,11 +2675,12 @@
         const subs = meData?.subscribedChannels || [];
         const isSubbed = subs.includes(item.authorId);
         const subCount = allUsers.filter(u => (u.subscribedChannels || []).includes(item.authorId)).length;
+        const currentViews = Math.max(0, Number(item.views) || 0) + (silentRefresh ? 0 : 1);
 
         document.getElementById('mp-title').innerText = item.title;
         document.getElementById('mp-seq-badge').innerText = code;
         document.getElementById('mp-cat-badge').innerText = item.category || "Native Media";
-        document.getElementById('mp-meta').innerText = `${(item.views || 0) + (silentRefresh ? 0 : 1)} views • Uploaded ${item.dateStr || 'today'}`;
+        document.getElementById('mp-meta').innerText = `${currentViews} views • Uploaded ${item.dateStr || 'today'}`;
         document.getElementById('mp-desc').innerText = item.description || "Uploaded directly on PQChat PQCmedia.";
 
         const stage = document.getElementById('mp-stage');
@@ -2292,9 +2690,9 @@
         } else if (item.kind === 'audio') {
             stage.innerHTML = `<div style="background:#0f172a; padding:18px; border-radius:8px; text-align:center;"><img src="${item.thumbnail || ''}" style="max-height:170px; border-radius:6px; margin-bottom:10px;"><audio controls ${autoAttr} style="width:100%;" src="${item.dataUrl}"></audio></div>`;
         } else if (item.kind === 'image') {
-            stage.innerHTML = `<img class="thread-photo" style="max-height:460px; object-fit:contain; background:#0f172a; width:100%;" src="${item.dataUrl}" alt="${item.title}">`;
+            stage.innerHTML = `<img class="thread-photo" style="max-height:460px; object-fit:contain; background:#0f172a; width:100%;" src="${item.dataUrl}" alt="${escapeHtml(item.title)}">`;
         } else {
-            stage.innerHTML = `<div class="reply-card">📎 File: <strong>${item.fileName || "Attachment"}</strong> — <a href="${item.dataUrl}" download="${item.fileName || 'file'}">Download</a></div>`;
+            stage.innerHTML = `<div class="reply-card">📎 File: <strong>${escapeHtml(item.fileName || "Attachment")}</strong> — <a href="${item.dataUrl}" download="${escapeHtml(item.fileName || 'file')}">Download</a></div>`;
         }
 
         document.getElementById('mp-creator-av').src = creator.pfp;
@@ -2320,17 +2718,17 @@
         document.getElementById('mp-dislike-count').innerText = dislikes.length;
 
         document.getElementById('mp-forum-link').innerHTML = item.linkedForum
-            ? `<button class="act-btn" onclick="jumpForum('${item.linkedForum}')">💬 f/${item.linkedForum}</button>`
+            ? `<button class="act-btn" onclick="jumpForum('${escapeHtml(item.linkedForum)}')">💬 f/${escapeHtml(item.linkedForum)}</button>`
             : '';
 
         document.getElementById('mp-comm-count').innerText = comments.length;
         document.getElementById('mp-comm-list').innerHTML = comments.length
             ? comments.map((c, idx) => `
                 <div class="reply-card">
-                    <div class="reply-meta"><strong>${c.author}</strong><span>${c.time}</span></div>
-                    <div class="reply-txt">${c.text}</div>
+                    <div class="reply-meta"><strong>${escapeHtml(c.author)}</strong><span>${escapeHtml(c.time)}</span></div>
+                    <div class="reply-txt">${escapeHtml(c.text)}</div>
                     <div class="sub-thread">
-                        ${(c.replies || []).map(r => `<div class="sub-line"><strong>${r.author}:</strong> ${r.text} <span style="color:#64748b;">(${r.time})</span></div>`).join('')}
+                        ${(c.replies || []).map(r => `<div class="sub-line"><strong>${escapeHtml(r.author)}:</strong> ${escapeHtml(r.text)} <span style="color:#64748b;">(${escapeHtml(r.time)})</span></div>`).join('')}
                         <div style="display:flex; gap:5px; margin-top:4px;">
                             <input type="text" id="mprep-${item.id}-${idx}" class="fld" style="padding:4px 8px; font-size:11px;" placeholder="Reply to comment...">
                             <button class="chip-btn" style="padding:4px 8px; font-size:11px;" onclick="replyToMediaComment('${item.id}', ${idx})">Reply</button>
@@ -2352,11 +2750,7 @@
     window.toggleSubscribeCurrentChannel = async () => {
         const item = mediaItems.find(x => x.id === activePlayerMediaId);
         if (!item || !me || item.authorId === me.uid) return;
-        const subs = meData?.subscribedChannels || [];
-        const isSubbed = subs.includes(item.authorId);
-        await updateDoc(doc(db, "users", me.uid), {
-            subscribedChannels: isSubbed ? arrayRemove(item.authorId) : arrayUnion(item.authorId)
-        });
+        await toggleSubscribeChannelId(item.authorId);
     };
 
     window.voteCurrentMedia = async (mode) => {
@@ -2415,6 +2809,7 @@
         document.getElementById('channel-back-btn').classList.remove('hidden');
         document.getElementById('channel-banner-panel').classList.remove('hidden');
         document.getElementById('media-upload-panel').classList.add('hidden');
+        document.getElementById('media-clips-carousel-panel').classList.add('hidden');
         document.getElementById('media-items-feed').classList.remove('hidden');
         renderMediaFeed();
     };
@@ -2430,12 +2825,11 @@
     window.sendChatRequest = async (targetUid) => {
         if (!targetUid || targetUid === me.uid) return;
         await pushNotification(targetUid, `💬 ${meData.username} sent you a chat request.`);
-        alert(`Chat request sent to ${usersMap[targetUid]?.username || "user"}!`);
     };
 
     function renderMediaFeed() {
         const feedEl = document.getElementById('media-items-feed');
-        if (!feedEl || activeMediaSubTab === 'upload') return;
+        if (!feedEl || activeMediaSubTab === 'upload' || activeMediaSubTab === 'clips') return;
 
         if (activeChannelUid && usersMap[activeChannelUid]) {
             const chUser = usersMap[activeChannelUid];
@@ -2452,9 +2846,9 @@
                 ? `<button class="btn-p" onclick="openMyProfile()">Edit Profile</button>`
                 : `
                     ${mutual
-                        ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>`
+                        ? `<span class="tag-pill" style="background:#dcfce7; color:#15803d;">✓ Friends</span>
+                           <button class="btn-p" onclick="openChatWith('${activeChannelUid}')">Message</button>`
                         : `<button class="${sent ? 'chip-btn' : 'btn-g'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${activeChannelUid}')">${sent ? 'Requested' : 'Add Friend'}</button>`}
-                    <button class="btn-p" onclick="sendChatRequest('${activeChannelUid}')">Chat Request</button>
                   `;
         }
 
@@ -2489,25 +2883,26 @@
             const creator = usersMap[m.authorId]?.username || m.authorName || "Creator";
             const thumb = m.thumbnail || (m.kind === 'image' ? m.dataUrl : generateDefaultThumbDataUrl(m.title, m.category));
             const typeLabel = m.kind === 'video' ? 'VIDEO' : (m.kind === 'audio' ? 'AUDIO' : 'MEDIA');
+            const viewCount = Math.max(0, Number(m.views) || 0);
 
             return `
                 <div class="media-card-v1">
                     <div class="media-thumb-wrap" onclick="openMediaPlayer('${m.id}')">
-                        <img src="${thumb}" alt="${m.title}">
+                        <img src="${thumb}" alt="${escapeHtml(m.title)}">
                         <span class="media-dur-badge">${typeLabel} • ${code}</span>
                     </div>
                     <div class="media-card-body">
-                        <div style="font-weight:800; font-size:14px; cursor:pointer; line-height:1.25;" onclick="openMediaPlayer('${m.id}')">${m.title}</div>
+                        <div style="font-weight:800; font-size:14px; cursor:pointer; line-height:1.25;" onclick="openMediaPlayer('${m.id}')">${escapeHtml(m.title)}</div>
                         <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted);">
-                            <span style="cursor:pointer; font-weight:700; color:var(--accent);" onclick="openChannel('${m.authorId}')">${creator}</span>
-                            <span>${m.views || 0} views • ${m.dateStr || ''}</span>
+                            <span style="cursor:pointer; font-weight:700; color:var(--accent);" onclick="openChannel('${m.authorId}')">${escapeHtml(creator)}</span>
+                            <span>${viewCount} views • ${escapeHtml(m.dateStr || '')}</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; border-top:1px solid #f1f5f9;">
                             <div class="btn-row">
                                 <button class="act-btn ${likes.includes(me?.uid) ? 'on' : ''}" onclick="toggleMediaVote('${m.id}', 'like')">👍 ${likes.length}</button>
                                 <button class="act-btn ${dislikes.includes(me?.uid) ? 'on' : ''}" onclick="toggleMediaVote('${m.id}', 'dislike')">👎 ${dislikes.length}</button>
                             </div>
-                            <span class="tag-pill">${m.category || 'Media'}</span>
+                            <span class="tag-pill">${escapeHtml(m.category || 'Media')}</span>
                         </div>
                     </div>
                 </div>
@@ -2523,7 +2918,7 @@
         if (navBtn) navBtn.classList.add('active');
         else if (uid === me?.uid) document.getElementById('nav-account-btn')?.classList.add('active');
 
-        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-groups', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
+        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-games', 'tab-profile', 'tab-active'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
         document.getElementById('tab-profile').classList.remove('hidden');
@@ -2572,9 +2967,11 @@
         const bannerCard = document.getElementById('prof-banner-card');
         bannerCard.style.borderLeft = u.profileAccent ? `6px solid ${u.profileAccent}` : "none";
 
+        const userOwned = Array.isArray(u.ownedForums) ? u.ownedForums : (u.ownedForum ? [u.ownedForum] : []);
+
         document.getElementById('prof-av').src = u.pfp;
         document.getElementById('prof-above-pill').innerHTML = renderStatusBadgeHtml(u);
-        document.getElementById('prof-name').innerHTML = `${u.username} ${u.ownedForum ? `<span class="mod-badge-v1" style="margin-left:6px;">MOD: f/${u.ownedForum}</span>` : ''}`;
+        document.getElementById('prof-name').innerHTML = `${escapeHtml(u.username)} ${userOwned.length ? `<span class="mod-badge-v1" style="margin-left:6px;">MOD: ${userOwned.map(n => 'f/' + escapeHtml(n)).join(', ')}</span>` : ''}`;
         document.getElementById('prof-status').innerHTML = renderStatusBadgeHtml(u);
         document.getElementById('prof-tag-role').innerText = u.profileTag || "";
         document.getElementById('prof-song').innerText = u.nowPlaying ? `♫ Now Playing: ${u.nowPlaying}` : "";
@@ -2583,14 +2980,14 @@
         const links = u.profileLinks || [];
         document.getElementById('prof-links-list').innerHTML = links.map(l => {
             const safeUrl = l.url.startsWith('http') ? l.url : `https://${l.url}`;
-            return `<a class="profile-link-chip" href="${safeUrl}" target="_blank" rel="noopener">🔗 ${l.label}</a>`;
+            return `<a class="profile-link-chip" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">🔗 ${escapeHtml(l.label)}</a>`;
         }).join('');
 
         const actArea = document.getElementById('prof-actions-area');
         if (isMe) {
             actArea.innerHTML = `
                 <button class="btn-p" onclick="openChannel('${uid}')">Open Channel</button>
-                <span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${u.memberSince || ''}</span>
+                <span class="tag-pill" style="background:rgba(255,255,255,0.2); color:#fff;">Member since ${escapeHtml(u.memberSince || '')}</span>
             `;
         } else {
             const sent = (meData?.outgoingRequests || []).includes(uid);
@@ -2609,7 +3006,7 @@
 
         const mw = u.mediaWall || [];
         document.getElementById('prof-media-wall').innerHTML = mw.length
-            ? mw.map(m => `<div class="media-wall-tile"><img src="${m.src}" alt="media"><div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">${m.date || ''}</div></div>`).join('')
+            ? mw.map(m => `<div class="media-wall-tile"><img src="${m.src}" alt="media"><div style="font-size:10.5px; color:var(--text-muted); margin-top:4px;">${escapeHtml(m.date || '')}</div></div>`).join('')
             : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No media yet.</div>`;
 
         document.getElementById('postit-composer-wrap').classList.toggle('hidden', !mutual || isMe);
@@ -2619,19 +3016,19 @@
         } else {
             const pList = u.postIts || [];
             postItGrid.innerHTML = pList.length
-                ? pList.slice().reverse().map(pt => `<div class="postit-card"><div style="font-weight:800; margin-bottom:4px;">From ${pt.from}</div><div>${pt.text}</div><div style="font-size:10px; opacity:0.7; margin-top:5px;">${pt.time || ''}</div></div>`).join('')
+                ? pList.slice().reverse().map(pt => `<div class="postit-card"><div style="font-weight:800; margin-bottom:4px;">From ${escapeHtml(pt.from)}</div><div>${escapeHtml(pt.text)}</div><div style="font-size:10px; opacity:0.7; margin-top:5px;">${escapeHtml(pt.time || '')}</div></div>`).join('')
                 : `<div style="font-size:12px; color:var(--text-muted); grid-column:1/-1;">No Post-its yet.</div>`;
         }
 
         const notes = u.krabbels || [];
         document.getElementById('prof-notes-list').innerHTML = notes.length
-            ? notes.slice().reverse().map(k => `<div class="reply-card"><strong>${k.from}:</strong> ${k.text} <span class="chat-ts">${k.dateStr || ''} ${k.time}</span></div>`).join('')
+            ? notes.slice().reverse().map(k => `<div class="reply-card"><strong>${escapeHtml(k.from)}:</strong> ${escapeHtml(k.text)} <span class="chat-ts">${escapeHtml(k.dateStr || '')} ${escapeHtml(k.time)}</span></div>`).join('')
             : `<div style="font-size:12px; color:var(--text-muted);">No Notes yet.</div>`;
     }
 
     window.openChatWith = (uid) => {
         goTab('chat', document.querySelectorAll('.nav-btn')[4]);
-        pickDmPeer(uid);
+        pickChatTarget('dm', uid);
     };
 
     window.uploadProfileAsset = async (inp, field) => {
@@ -2722,11 +3119,11 @@
 
         const latestTwo = sorted.slice(0, 2);
         document.getElementById('side-latest-notifs').innerHTML = latestTwo.length
-            ? latestTwo.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}">${n.text}<span class="notif-time">${n.time || ''}</span></div>`).join('')
+            ? latestTwo.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}">${escapeHtml(n.text)}<span class="notif-time">${escapeHtml(n.time || '')}</span></div>`).join('')
             : `<div style="font-size:11.5px; color:var(--text-muted); padding:4px;">No notifications yet.</div>`;
 
         document.getElementById('all-notifs-list').innerHTML = sorted.length
-            ? sorted.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}" style="font-size:12.5px; padding:9px 11px;">${n.text}<span class="notif-time">${n.time || ''}</span></div>`).join('')
+            ? sorted.map(n => `<div class="notif-mini-item ${n.read ? '' : 'unread'}" style="font-size:12.5px; padding:9px 11px;">${escapeHtml(n.text)}<span class="notif-time">${escapeHtml(n.time || '')}</span></div>`).join('')
             : `<div style="font-size:12.5px; color:var(--text-muted);">No notifications yet.</div>`;
     }
 
@@ -2764,25 +3161,30 @@
 
         const userHits = allUsers.filter(u => (u.username || '').toLowerCase().includes(q)).slice(0, 3);
         const mediaHits = mediaItems.filter(m => (m.title || '').toLowerCase().includes(q) || (m.seqId || '').toLowerCase().includes(q)).slice(0, 3);
+        const gameHits = gamesList.filter(g => (g.title || '').toLowerCase().includes(q)).slice(0, 3);
         const forumHits = forums.filter(f => (f.name || '').toLowerCase().includes(q)).slice(0, 3);
         const postHits = allPosts.filter(p => (p.title || '').toLowerCase().includes(q) || (p.body || '').toLowerCase().includes(q)).slice(0, 3);
 
         let html = '';
         if (userHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">USERS</div>`;
-            html += userHits.map(u => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); openProfile('${u.id}')"><span>👤 <strong>${u.username}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
+            html += userHits.map(u => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); openProfile('${u.id}')"><span>👤 <strong>${escapeHtml(u.username)}</strong></span><span style="font-size:11px; color:var(--accent);">${onlineNow(u) ? 'Online' : 'Offline'}</span></div>`).join('');
         }
         if (mediaHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">PQCMEDIA</div>`;
-            html += mediaHits.map(m => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('media', document.querySelectorAll('.nav-btn')[1]); openMediaPlayer('${m.id}');"><span>🎬 <strong>${m.title}</strong></span><span style="font-size:11px; color:var(--accent);">${m.seqId || ''}</span></div>`).join('');
+            html += mediaHits.map(m => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('media', document.querySelectorAll('.nav-btn')[1]); openMediaPlayer('${m.id}');"><span>🎬 <strong>${escapeHtml(m.title)}</strong></span><span style="font-size:11px; color:var(--accent);">${escapeHtml(m.seqId || '')}</span></div>`).join('');
+        }
+        if (gameHits.length) {
+            html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">GAMES</div>`;
+            html += gameHits.map(g => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('games', document.querySelectorAll('.nav-btn')[6]); playHtmlGame('${g.id}');"><span>🕹️ <strong>${escapeHtml(g.title)}</strong></span><span style="font-size:11px; color:var(--accent);">${escapeHtml(g.genre || 'Game')}</span></div>`).join('');
         }
         if (forumHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">FORUMS</div>`;
-            html += forumHits.map(f => `<div class="search-hit" onclick="jumpForum('${f.name}'); document.getElementById('search-results-box').classList.add('hidden');"><span>💬 <strong>f/${f.name}</strong></span><span style="font-size:11px; color:var(--text-muted);">${f.description}</span></div>`).join('');
+            html += forumHits.map(f => `<div class="search-hit" onclick="jumpForum('${escapeHtml(f.name)}'); document.getElementById('search-results-box').classList.add('hidden');"><span>💬 <strong>f/${escapeHtml(f.name)}</strong></span><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(f.description)}</span></div>`).join('');
         }
         if (postHits.length) {
             html += `<div style="font-size:10px; font-weight:800; color:var(--text-muted); padding:4px 8px;">POSTS</div>`;
-            html += postHits.map(p => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('home', document.querySelector('.nav-btn')); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${p.title}</strong></span><span style="font-size:11px; color:var(--text-muted);">${p.scope}</span></div>`).join('');
+            html += postHits.map(p => `<div class="search-hit" onclick="document.getElementById('search-results-box').classList.add('hidden'); goTab('home', document.querySelector('.nav-btn')); document.getElementById('drawer-${p.id}')?.classList.add('open');"><span>📝 <strong>${escapeHtml(p.title)}</strong></span><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.scope)}</span></div>`).join('');
         }
         if (!html) html = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">No results.</div>`;
 
@@ -2794,7 +3196,7 @@
         if (!e.target.closest('.search-wrap')) document.getElementById('search-results-box')?.classList.add('hidden');
     });
 
-    /* ================= Status Bubbles (Max 25 chars, NO counter) ================= */
+    /* ================= Status Bubbles ================= */
     window.toggleStatusBubbles = (enabled) => document.body.classList.toggle('hide-status-bubbles', !enabled);
 
     window.onPickStatusIcon = async (inp) => {
@@ -2853,7 +3255,7 @@
                 const isMine = m.senderId === me?.uid;
                 return `
                     <div class="chat-bubble-line ${isMine ? 'mine' : ''}">
-                        <strong style="color:${col};">${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
+                        <strong style="color:${col};">${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text || "")}<span class="chat-ts">${escapeHtml(m.timeStr)}</span>
                         ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="chat media">` : ""}
                     </div>
                 `;
@@ -2861,6 +3263,39 @@
             : `<div style="font-size:12px; color:var(--text-muted);">Say hello in World Chat!</div>`;
         box.scrollTop = box.scrollHeight;
     }
+
+    window.onPickHomePostPhoto = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        document.getElementById('home-p-file-status').innerText = inp.files[0].name;
+        pendingHomePhoto = await compressPhoto(inp.files[0], 720, 0.72);
+    };
+
+    window.publishHomeQuickPost = async () => {
+        const title = document.getElementById('home-p-title').value.trim();
+        const subtitle = document.getElementById('home-p-sub').value.trim();
+        const filterClass = document.getElementById('home-p-filter').value;
+        const body = document.getElementById('home-p-body').value.trim();
+        if (!title) return;
+
+        const now = new Date();
+        await addDoc(collection(db, "posts"), {
+            scope: 'World', forumName: 'World', authorId: me.uid, title, subtitle, body,
+            ytId: "", image: pendingHomePhoto || "", filterClass,
+            likedBy: [], upvoters: [], downvoters: [],
+            reactions: { "👍": [], "😂": [], "🔥": [], "❤️": [] },
+            comments: [], repostedBy: "",
+            timestamp: Date.now(),
+            timeStr: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            dateStr: now.toLocaleDateString('en-GB')
+        });
+
+        document.getElementById('home-p-title').value = "";
+        document.getElementById('home-p-sub').value = "";
+        document.getElementById('home-p-body').value = "";
+        document.getElementById('home-p-file').value = "";
+        document.getElementById('home-p-file-status').innerText = "";
+        pendingHomePhoto = "";
+    };
 
     window.onPickPostPhoto = async (inp) => {
         if (!inp.files || !inp.files[0]) return;
@@ -3010,8 +3445,8 @@
             return `
                 <div class="story-tile" onclick="document.getElementById('drawer-${p.id}')?.classList.add('open')">
                     <img class="${p.filterClass || ''}" src="${p.image}" alt="snap">
-                    <div class="story-tile-name">${au.username}</div>
-                    <div class="story-tile-cap">${p.title}</div>
+                    <div class="story-tile-name">${escapeHtml(au.username)}</div>
+                    <div class="story-tile-cap">${escapeHtml(p.title)}</div>
                 </div>
             `;
         }).join('');
@@ -3029,7 +3464,7 @@
         const emojis = ["👍", "😂", "🔥", "❤️"];
 
         const isForum = p.scope === 'Forum';
-        const isMod = isForum && forumObj && (forumObj.creatorId === me?.uid || meData?.ownedForum === forumObj.name);
+        const isMod = isForum && forumObj && (forumObj.creatorId === me?.uid || getMyOwnedForumNames().includes(forumObj.name));
         const showModControls = isMod && userPrefs.modMode;
         const bannerStyle = isForum && au.profileBg ? `background-image:url('${au.profileBg}');` : '';
 
@@ -3052,19 +3487,19 @@
                             ${p.locked ? `<span class="locked-badge-v1">🔒 Locked Thread</span>` : ''}
                             ${isForum && forumObj?.creatorId === p.authorId ? `<span class="mod-badge-v1">Forum Moderator</span>` : ''}
                         </div>
-                        ${p.repostedBy ? `<div class="repost-banner">Reposted by ${p.repostedBy}</div>` : ""}
+                        ${p.repostedBy ? `<div class="repost-banner">Reposted by ${escapeHtml(p.repostedBy)}</div>` : ""}
                         <div class="post-top">
                             <div>
-                                <div class="post-author" onclick="openProfile('${p.authorId}')">${au.username}</div>
-                                <div class="post-meta">Member since: ${au.memberSince}</div>
+                                <div class="post-author" onclick="openProfile('${p.authorId}')">${escapeHtml(au.username)}</div>
+                                <div class="post-meta">Member since: ${escapeHtml(au.memberSince)}</div>
                             </div>
                             <div class="post-date">
-                                <div>${p.timeStr}</div>
-                                <div>${p.dateStr}</div>
+                                <div>${escapeHtml(p.timeStr)}</div>
+                                <div>${escapeHtml(p.dateStr)}</div>
                             </div>
                         </div>
-                        <div class="post-h2">${p.title}</div>
-                        ${p.subtitle ? `<div class="post-sub">${p.subtitle}</div>` : ""}
+                        <div class="post-h2">${escapeHtml(p.title)}</div>
+                        ${p.subtitle ? `<div class="post-sub">${escapeHtml(p.subtitle)}</div>` : ""}
                     </div>
 
                     <div>
@@ -3086,18 +3521,18 @@
                         </div>
 
                         <div class="thread-drawer" id="drawer-${p.id}">
-                            <div class="thread-copy">${p.body || "No body text."}</div>
-                            ${p.ytId ? `<iframe class="yt-frame" src="https://www.youtube.com/embed/${p.ytId}" allowfullscreen></iframe>` : ""}
+                            <div class="thread-copy">${escapeHtml(p.body || "No body text.")}</div>
+                            ${p.ytId ? `<iframe class="yt-frame" src="https://www.youtube.com/embed/${escapeHtml(p.ytId)}" allowfullscreen></iframe>` : ""}
                             ${p.image ? `<img class="thread-photo ${p.filterClass || ''}" src="${p.image}" alt="photo">` : ""}
 
-                            <div style="font-size:12px; font-weight:800; margin-bottom:7px;">Forum Thread Replies</div>
+                            <div style="font-size:12px; font-weight:800; margin-bottom:7px;">Thread Replies</div>
                             ${comments.map(c => `
                                 <div class="reply-card">
-                                    <div class="reply-meta"><strong>${c.author}</strong><span>${c.time}</span></div>
-                                    <div class="reply-subj">${c.subject}</div>
-                                    <div class="reply-txt">${c.body}</div>
+                                    <div class="reply-meta"><strong>${escapeHtml(c.author)}</strong><span>${escapeHtml(c.time)}</span></div>
+                                    <div class="reply-subj">${escapeHtml(c.subject)}</div>
+                                    <div class="reply-txt">${escapeHtml(c.body)}</div>
                                     <div class="sub-thread">
-                                        ${(c.subs || []).map(s => `<div class="sub-line"><strong>${s.author}:</strong> ${s.text} <span style="color:#64748b;">(${s.time})</span></div>`).join('')}
+                                        ${(c.subs || []).map(s => `<div class="sub-line"><strong>${escapeHtml(s.author)}:</strong> ${escapeHtml(s.text)} <span style="color:#64748b;">(${escapeHtml(s.time)})</span></div>`).join('')}
                                         ${!p.locked ? `
                                             <div style="display:flex; gap:5px; margin-top:3px;">
                                                 <input type="text" id="sub-${p.id}-${c.id}" class="fld" style="padding:5px 8px; font-size:11.5px;" placeholder="Sub-reply...">
@@ -3114,7 +3549,7 @@
                                     <div style="background:#ffffff; padding:9px; border-radius:6px; margin-top:7px;">
                                         <input type="text" id="rsubj-${p.id}" class="fld" maxlength="90" style="margin-bottom:6px; padding:7px 10px; font-size:12px;" placeholder="Reply subtitle...">
                                         <div style="display:flex; gap:7px;">
-                                            <input type="text" id="rbody-${p.id}" class="fld" maxlength="600" style="padding:7px 10px; font-size:12px;" placeholder="Write a forum reply...">
+                                            <input type="text" id="rbody-${p.id}" class="fld" maxlength="600" style="padding:7px 10px; font-size:12px;" placeholder="Write a reply...">
                                             <button class="btn-p" onclick="addReply('${p.id}')">Reply</button>
                                         </div>
                                     </div>
@@ -3145,34 +3580,166 @@
 
         document.getElementById('world-posts-list').innerHTML = list.length
             ? list.map(p => renderPostCard(p, null)).join('')
-            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No posts yet. Click + in the bottom right to post.</div>`;
+            : `<div class="panel" style="text-align:center; color:var(--text-muted);">No posts yet. Share an update above or click + in the bottom right!</div>`;
     };
 
-    /* ================= Forums ================= */
+    /* ================= Enhanced Forums (Max 2 Created, Max 10 Joined, Banners, Icons, Permissions) ================= */
+    window.onPickForumAsset = async (inp, kind) => {
+        if (!inp.files || !inp.files[0]) return;
+        if (kind === 'banner') {
+            pendingForumBanner = await compressPhoto(inp.files[0], 960, 0.74);
+            document.getElementById('f-banner-lbl').innerText = inp.files[0].name;
+        } else {
+            pendingForumIcon = await cropAvatar500(inp.files[0]);
+            document.getElementById('f-icon-lbl').innerText = inp.files[0].name;
+        }
+    };
+
     window.makeForum = async () => {
-        if (meData?.ownedForum) return;
+        const errEl = document.getElementById('f-create-err');
+        errEl.innerText = "";
+        const ownedList = getMyOwnedForumNames();
+        if (ownedList.length >= 2) {
+            errEl.innerText = "You can create a maximum of 2 forums.";
+            return;
+        }
+        const joined = meData?.joinedForums || [];
+        if (joined.length >= 10) {
+            errEl.innerText = "You have reached the maximum of 10 joined forums (including created forums). Leave one first.";
+            return;
+        }
         const name = document.getElementById('f-name').value.trim().replace(/^f\//i, '');
         const desc = document.getElementById('f-desc').value.trim();
-        if (!name) return;
-        await addDoc(collection(db, "forums"), { name, description: desc || "Forum", creatorId: me.uid, creatorName: meData.username, members: [me.uid] });
-        await updateDoc(doc(db, "users", me.uid), { ownedForum: name, joinedForums: arrayUnion(name) });
+        const rules = document.getElementById('f-rules').value.trim();
+        const viewUponClicking = !!document.getElementById('f-view-on-click').checked;
+        const allMembersWelcome = !!document.getElementById('f-all-welcome').checked;
+
+        if (!name) {
+            errEl.innerText = "Please enter a forum name.";
+            return;
+        }
+        if (forums.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+            errEl.innerText = "A forum with that name already exists.";
+            return;
+        }
+
+        const iconUrl = pendingForumIcon || `https://api.dicebear.com/9.x/shapes/svg?seed=${encodeURIComponent(name)}&size=200`;
+
+        await addDoc(collection(db, "forums"), {
+            name,
+            description: desc || "Community forum",
+            rules: rules || "Be respectful and stay on topic.",
+            banner: pendingForumBanner || "",
+            icon: iconUrl,
+            viewUponClicking,
+            allMembersWelcome,
+            pendingMembers: [],
+            creatorId: me.uid,
+            creatorName: meData.username,
+            members: [me.uid],
+            createdAt: Date.now()
+        });
+
+        await updateDoc(doc(db, "users", me.uid), {
+            ownedForums: arrayUnion(name),
+            ownedForum: name,
+            joinedForums: arrayUnion(name)
+        });
+
         document.getElementById('f-name').value = "";
         document.getElementById('f-desc').value = "";
+        document.getElementById('f-rules').value = "";
+        document.getElementById('f-banner-lbl').innerText = "Default banner";
+        document.getElementById('f-icon-lbl').innerText = "Default icon";
+        pendingForumBanner = "";
+        pendingForumIcon = "";
     };
 
     window.toggleJoinForum = async (name) => {
-        const joined = meData?.joinedForums || [];
-        await updateDoc(doc(db, "users", me.uid), { joinedForums: joined.includes(name) ? arrayRemove(name) : arrayUnion(name) });
+        const fObj = forums.find(f => f.name === name);
+        if (!fObj || !meData) return;
+
+        const joined = meData.joinedForums || [];
+        const isJoined = joined.includes(name);
+        const ownedList = getMyOwnedForumNames();
+
+        if (isJoined) {
+            if (ownedList.includes(name) || fObj.creatorId === me.uid) {
+                alert("As the creator of this forum, you remain a member and moderator.");
+                return;
+            }
+            await updateDoc(doc(db, "users", me.uid), { joinedForums: arrayRemove(name) });
+            await updateDoc(doc(db, "forums", fObj.id), { members: arrayRemove(me.uid) }).catch(() => {});
+            return;
+        }
+
+        if (joined.length >= 10) {
+            alert("You can join a maximum of 10 forums at a time. Leave a forum first to join another.");
+            return;
+        }
+
+        const isWelcome = fObj.allMembersWelcome !== false;
+        if (isWelcome) {
+            await updateDoc(doc(db, "users", me.uid), { joinedForums: arrayUnion(name) });
+            await updateDoc(doc(db, "forums", fObj.id), { members: arrayUnion(me.uid) }).catch(() => {});
+        } else {
+            const pending = fObj.pendingMembers || [];
+            if (!pending.includes(me.uid)) {
+                await updateDoc(doc(db, "forums", fObj.id), { pendingMembers: arrayUnion(me.uid) });
+                await pushNotification(fObj.creatorId, `🛡️ ${meData.username} requested to join f/${fObj.name}`);
+            }
+        }
+    };
+
+    window.approveForumMember = async (forumId, targetUid) => {
+        const fObj = forums.find(f => f.id === forumId);
+        if (!fObj) return;
+        await updateDoc(doc(db, "forums", forumId), {
+            pendingMembers: arrayRemove(targetUid),
+            members: arrayUnion(targetUid)
+        });
+        await updateDoc(doc(db, "users", targetUid), {
+            joinedForums: arrayUnion(fObj.name)
+        }).catch(() => {});
+        await pushNotification(targetUid, `🎉 Your request to join f/${fObj.name} was approved!`);
+    };
+
+    window.declineForumMember = async (forumId, targetUid) => {
+        await updateDoc(doc(db, "forums", forumId), {
+            pendingMembers: arrayRemove(targetUid)
+        });
+    };
+
+    window.updateForumSettings = async (forumId) => {
+        const fObj = forums.find(f => f.id === forumId);
+        if (!fObj) return;
+        const viewOnClick = !!document.getElementById('mod-f-view-click')?.checked;
+        const allWelcome = !!document.getElementById('mod-f-all-welcome')?.checked;
+        const newRules = document.getElementById('mod-f-rules')?.value.trim() || fObj.rules || "";
+        const newDesc = document.getElementById('mod-f-desc')?.value.trim() || fObj.description || "";
+        await updateDoc(doc(db, "forums", forumId), {
+            viewUponClicking: viewOnClick,
+            allMembersWelcome: allWelcome,
+            rules: newRules,
+            description: newDesc
+        });
     };
 
     function renderJoinedSidebar() {
         const joined = meData?.joinedForums || [];
+        const quotaEl = document.getElementById('sidebar-forums-quota');
+        if (quotaEl) quotaEl.innerText = `${joined.length}/10`;
+
         const el = document.getElementById('sidebar-forums-list');
         if (!joined.length) {
             el.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:3px 2px;">No joined forums yet.</div>`;
             return;
         }
-        el.innerHTML = joined.map(name => `<button class="joined-forum-item ${activeForum === name ? 'active' : ''}" onclick="jumpForum('${name}')">f/${name}</button>`).join('');
+        el.innerHTML = joined.map(name => {
+            const fObj = forums.find(f => f.name === name);
+            const icon = fObj?.icon || `https://api.dicebear.com/9.x/shapes/svg?seed=${encodeURIComponent(name)}&size=80`;
+            return `<button class="joined-forum-item ${activeForum === name ? 'active' : ''}" onclick="jumpForum('${escapeHtml(name)}')"><img src="${icon}" style="width:16px; height:16px; border-radius:4px; object-fit:cover;" alt=""> <span>f/${escapeHtml(name)}</span></button>`;
+        }).join('');
     }
 
     window.jumpForum = (name) => {
@@ -3184,45 +3751,190 @@
         const joined = meData?.joinedForums || [];
         const g = document.getElementById('forums-grid');
         if (!forums.length) {
-            g.innerHTML = `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No forums created yet.</div>`;
+            g.innerHTML = `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No forums created yet. Create the first one above!</div>`;
             return;
         }
         g.innerHTML = forums.map(f => {
             const isJ = joined.includes(f.name);
             const isCreator = f.creatorId === me?.uid;
+            const isPending = (f.pendingMembers || []).includes(me?.uid);
+            const isWelcome = f.allMembersWelcome !== false;
+            const canPreview = f.viewUponClicking !== false || isJ || isCreator;
+            const bannerStyle = f.banner ? `background-image:url('${f.banner}');` : '';
+            const iconSrc = f.icon || `https://api.dicebear.com/9.x/shapes/svg?seed=${encodeURIComponent(f.name)}&size=120`;
+            const memberCount = Math.max(1, (f.members || []).length);
+
+            let joinBtnHtml = '';
+            if (isCreator) {
+                joinBtnHtml = `<span class="mod-badge-v1">Creator &amp; Mod</span>`;
+            } else if (isJ) {
+                joinBtnHtml = `<button class="chip-btn" onclick="toggleJoinForum('${escapeHtml(f.name)}')">Leave</button>`;
+            } else if (isPending) {
+                joinBtnHtml = `<button class="chip-btn" disabled>⏳ Pending Approval</button>`;
+            } else {
+                joinBtnHtml = `<button class="btn-g" onclick="toggleJoinForum('${escapeHtml(f.name)}')">${isWelcome ? 'Join Forum' : 'Request to Join'}</button>`;
+            }
+
             return `
-                <div class="panel" style="margin-bottom:0;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <div style="font-weight:800; font-size:15.5px; color:var(--accent);">f/${f.name}</div>
-                        ${isCreator ? `<span class="mod-badge-v1">Moderator</span>` : ''}
+                <div class="panel" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                        <div class="forum-card-banner" style="${bannerStyle}"></div>
+                        <div style="display:flex; align-items:center; gap:10px; margin-top:-28px; margin-bottom:8px; position:relative;">
+                            <img class="forum-card-icon" src="${iconSrc}" alt="forum icon">
+                            <div style="padding-top:16px;">
+                                <div style="font-weight:800; font-size:15.5px; color:var(--accent); cursor:pointer;" onclick="openForum('${escapeHtml(f.name)}')">f/${escapeHtml(f.name)}</div>
+                                <div style="font-size:11px; color:var(--text-muted);">${memberCount} member${memberCount === 1 ? '' : 's'} • ${isWelcome ? 'Open Join' : 'Approval Required'}</div>
+                            </div>
+                        </div>
+                        <p style="font-size:12px; color:var(--text-dark); margin:4px 0 8px;">${escapeHtml(f.description)}</p>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;">
+                            <span class="tag-pill">${canPreview ? '👁️ Public View' : '🔒 Members-Only View'}</span>
+                            <span class="tag-pill">By ${escapeHtml(f.creatorName)}</span>
+                        </div>
                     </div>
-                    <p style="font-size:12px; color:var(--text-muted); margin:5px 0;">${f.description}</p>
-                    <div style="font-size:11px; color:#64748b; margin-bottom:9px;">By ${f.creatorName}</div>
-                    <div style="display:flex; gap:7px;">
-                        <button class="${isJ ? 'chip-btn' : 'btn-g'}" onclick="toggleJoinForum('${f.name}')">${isJ ? 'Leave' : 'Join'}</button>
-                        ${isJ ? `<button class="btn-p" onclick="openForum('${f.name}')">Open</button>` : ""}
+                    <div style="display:flex; gap:7px; align-items:center; flex-wrap:wrap;">
+                        ${joinBtnHtml}
+                        <button class="btn-p" onclick="openForum('${escapeHtml(f.name)}')">Open Forum</button>
                     </div>
                 </div>
             `;
         }).join('');
     }
 
-    window.openForum = (name) => {
+    window.openForum = (name, silentRefresh = false) => {
         activeForum = name;
         renderJoinedSidebar();
         const tv = document.getElementById('forum-thread-view');
         const fg = document.getElementById('forums-grid');
+        const createBox = document.getElementById('create-forum-box');
         const hd = document.getElementById('forums-heading');
         const bb = document.getElementById('forums-back-btn');
+
         if (!name) {
-            tv.classList.add('hidden'); fg.classList.remove('hidden'); bb.classList.add('hidden'); hd.innerText = "Forums";
+            tv.classList.add('hidden');
+            fg.classList.remove('hidden');
+            createBox.classList.remove('hidden');
+            bb.classList.add('hidden');
+            hd.innerText = "Forums";
             return;
         }
+
         const fObj = forums.find(x => x.name === name);
-        const isMod = fObj && (fObj.creatorId === me?.uid || meData?.ownedForum === name);
-        hd.innerHTML = `f/${name} ${isMod ? `<span class="mod-badge-v1" style="margin-left:8px; vertical-align:middle;">Moderator Mode</span>` : ''}`;
-        fg.classList.add('hidden'); tv.classList.remove('hidden'); bb.classList.remove('hidden');
+        if (!fObj) return;
+
+        const joined = meData?.joinedForums || [];
+        const isJoined = joined.includes(name) || fObj.creatorId === me?.uid;
+        const isMod = fObj.creatorId === me?.uid || getMyOwnedForumNames().includes(name);
+        const isPending = (fObj.pendingMembers || []).includes(me?.uid);
+        const isWelcome = fObj.allMembersWelcome !== false;
+        const canView = isJoined || isMod || (fObj.viewUponClicking !== false);
+
+        hd.innerHTML = `f/${escapeHtml(name)} ${isMod ? `<span class="mod-badge-v1" style="margin-left:8px; vertical-align:middle;">Moderator</span>` : ''}`;
+        fg.classList.add('hidden');
+        createBox.classList.add('hidden');
+        tv.classList.remove('hidden');
+        bb.classList.remove('hidden');
+
+        // Forum Hero Banner
+        const bannerStyle = fObj.banner ? `background-image:url('${fObj.banner}');` : '';
+        const iconSrc = fObj.icon || `https://api.dicebear.com/9.x/shapes/svg?seed=${encodeURIComponent(fObj.name)}&size=120`;
+        const memberCount = Math.max(1, (fObj.members || []).length);
+
+        let actionHtml = '';
+        if (isMod) {
+            actionHtml = `<span class="mod-badge-v1">Forum Owner &amp; Moderator</span>`;
+        } else if (isJoined) {
+            actionHtml = `<button class="btn-r" onclick="toggleJoinForum('${escapeHtml(fObj.name)}')">Leave Forum</button>`;
+        } else if (isPending) {
+            actionHtml = `<button class="chip-btn" disabled>⏳ Join Request Pending</button>`;
+        } else {
+            actionHtml = `<button class="btn-g" onclick="toggleJoinForum('${escapeHtml(fObj.name)}')">${isWelcome ? '+ Join Forum' : '+ Request to Join'}</button>`;
+        }
+
+        document.getElementById('forum-detail-header').innerHTML = `
+            <div class="forum-hero-banner">
+                <div class="forum-hero-cover" style="${bannerStyle}"></div>
+                <div style="padding:13px 17px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="${iconSrc}" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #e2e8f0;" alt="">
+                        <div>
+                            <div style="font-size:18px; font-weight:800;">f/${escapeHtml(fObj.name)}</div>
+                            <div style="font-size:12.5px; color:var(--text-dark);">${escapeHtml(fObj.description)}</div>
+                            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${memberCount} members • Created by ${escapeHtml(fObj.creatorName)} • Rules: ${escapeHtml(fObj.rules || 'Standard PQChat guidelines')}</div>
+                        </div>
+                    </div>
+                    <div>${actionHtml}</div>
+                </div>
+            </div>
+        `;
+
+        // Moderator Controls & Pending Member Approvals
+        const modPanel = document.getElementById('forum-mod-settings-panel');
+        if (isMod && userPrefs.modMode) {
+            const pendingList = fObj.pendingMembers || [];
+            modPanel.classList.remove('hidden');
+            if (!silentRefresh) {
+                modPanel.innerHTML = `
+                    <div style="font-size:13.5px; font-weight:800; color:#b45309; margin-bottom:8px;">🛡️ Moderator Controls — f/${escapeHtml(fObj.name)}</div>
+                    <div class="row-gap">
+                        <input type="text" id="mod-f-desc" class="fld" style="flex:1;" value="${escapeHtml(fObj.description)}" placeholder="Forum description...">
+                        <input type="text" id="mod-f-rules" class="fld" style="flex:1;" value="${escapeHtml(fObj.rules || '')}" placeholder="Forum rules...">
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:16px; margin-bottom:9px; font-size:12px; font-weight:700;">
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="mod-f-view-click" ${fObj.viewUponClicking !== false ? 'checked' : ''}>
+                            <span>View upon clicking (non-members can view threads)</span>
+                        </label>
+                        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                            <input type="checkbox" id="mod-f-all-welcome" ${fObj.allMembersWelcome !== false ? 'checked' : ''}>
+                            <span>All members welcome (auto-join enabled)</span>
+                        </label>
+                    </div>
+                    <button class="btn-a" onclick="updateForumSettings('${fObj.id}')">Save Forum Settings</button>
+                    ${pendingList.length ? `
+                        <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0;">
+                            <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Pending Join Requests (${pendingList.length})</div>
+                            ${pendingList.map(uid => {
+                                const pu = usersMap[uid] || { username: uid };
+                                return `
+                                    <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:6px 10px; border-radius:6px; margin-bottom:5px;">
+                                        <strong style="font-size:12.5px;">${escapeHtml(pu.username)}</strong>
+                                        <div style="display:flex; gap:6px;">
+                                            <button class="btn-g" style="padding:4px 9px; font-size:11px;" onclick="approveForumMember('${fObj.id}', '${uid}')">Accept</button>
+                                            <button class="btn-r" style="padding:4px 9px; font-size:11px;" onclick="declineForumMember('${fObj.id}', '${uid}')">Decline</button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : ''}
+                `;
+            }
+        } else {
+            modPanel.classList.add('hidden');
+        }
+
+        const gatedNotice = document.getElementById('forum-gated-notice');
+        const interactiveArea = document.getElementById('forum-interactive-area');
+        const composerPanel = document.getElementById('forum-composer-panel');
+
+        if (!canView) {
+            gatedNotice.classList.remove('hidden');
+            interactiveArea.classList.add('hidden');
+            gatedNotice.innerHTML = `
+                <div style="font-size:17px; font-weight:800; margin-bottom:6px;">🔒 Members-Only Forum</div>
+                <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">The creator of <strong>f/${escapeHtml(fObj.name)}</strong> has disabled public previewing. Join this forum to view and participate in threads.</p>
+                ${actionHtml}
+            `;
+            return;
+        }
+
+        gatedNotice.classList.add('hidden');
+        interactiveArea.classList.remove('hidden');
+        composerPanel.classList.toggle('hidden', !isJoined);
+
         document.getElementById('ft-submit-btn').onclick = async () => {
+            if (!isJoined) return;
             const title = document.getElementById('ft-title').value.trim();
             const subtitle = document.getElementById('ft-sub').value.trim();
             const body = document.getElementById('ft-body').value.trim();
@@ -3252,10 +3964,10 @@
             .sort((a, b) => (Number(!!b.pinned) - Number(!!a.pinned)) || (b.timestamp - a.timestamp));
         document.getElementById('forum-posts-container').innerHTML = list.length
             ? list.map(p => renderPostCard(p, fObj)).join('')
-            : `<div class="panel" style="color:var(--text-muted);">No posts in f/${name} yet.</div>`;
+            : `<div class="panel" style="color:var(--text-muted);">No posts in f/${escapeHtml(name)} yet.</div>`;
     }
 
-    /* ================= Friends, Active, Private Chat, Groups ================= */
+    /* ================= Friends & Active ================= */
     window.reqFriend = async (id) => {
         if (areMutualFriends(me.uid, id)) return;
         await updateDoc(doc(db, "users", id), { incomingRequests: arrayUnion(me.uid) });
@@ -3291,26 +4003,28 @@
         reqGrid.innerHTML = inc.length ? inc.map(id => {
             const u = usersMap[id];
             if (!u) return "";
-            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
+            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${escapeHtml(u.username)}</div><div class="person-state">Friend request</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="btn-g" onclick="acceptFriend('${u.id}')">Accept</button><button class="btn-r" onclick="declineFriend('${u.id}')">Decline</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No pending requests.</div>`;
 
         const fGrid = document.getElementById('friends-grid');
         const hGrid = document.getElementById('home-friends-grid');
         if (!mutualFriends.length) {
-            const msg = `<div class="panel" style="grid-column:1/-1; font-size:12.5px; color:var(--text-muted);">No friends yet.</div>`;
-            fGrid.innerHTML = msg; hGrid.innerHTML = msg;
+            const msg = `<div style="font-size:12.5px; color:var(--text-muted);">No friends yet. Add members in the Friends tab!</div>`;
+            fGrid.innerHTML = `<div class="panel" style="grid-column:1/-1;">${msg}</div>`;
+            hGrid.innerHTML = msg;
         } else {
             const html = mutualFriends.map(u => {
                 const on = onlineNow(u);
-                return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${u.lastOnlineDate || "recently"}</div>` : ''}<div class="person-name">${u.username}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><div style="display:flex; gap:6px; margin-top:6px;" onclick="event.stopPropagation()"><button class="btn-p" onclick="openChatWith('${u.id}')">Chat</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
+                return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info">${!on ? `<div class="offline-stamp">Last online; ${escapeHtml(u.lastOnlineDate || "recently")}</div>` : ''}<div class="person-name">${escapeHtml(u.username)}</div><div class="person-state ${on ? 'online' : ''}">${on ? 'online' : 'offline'}</div><div style="display:flex; gap:6px; margin-top:6px;" onclick="event.stopPropagation()"><button class="btn-p" onclick="openChatWith('${u.id}')">Chat</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
             }).join('');
-            fGrid.innerHTML = html; hGrid.innerHTML = html;
+            fGrid.innerHTML = html;
+            hGrid.innerHTML = html;
         }
 
         const others = allUsers.filter(u => u.id !== me.uid && !mutualIds.includes(u.id) && !inc.includes(u.id));
         document.getElementById('members-grid').innerHTML = others.length ? others.map(u => {
             const sent = out.includes(u.id);
-            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state">Member since ${u.memberSince}</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Requested' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
+            return `<div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${escapeHtml(u.username)}</div><div class="person-state">Member since ${escapeHtml(u.memberSince)}</div><div style="display:flex; gap:6px; margin-top:7px;" onclick="event.stopPropagation()"><button class="${sent ? 'chip-btn' : 'btn-p'}" ${sent ? 'disabled' : ''} onclick="reqFriend('${u.id}')">${sent ? 'Requested' : 'Add Friend'}</button><button class="btn-a" onclick="pokeUser('${u.id}')">Poke</button></div></div></div>`;
         }).join('') : `<div class="panel" style="grid-column:1/-1; font-size:12px; color:var(--text-muted);">No other members.</div>`;
     }
 
@@ -3319,102 +4033,27 @@
         const offList = allUsers.filter(u => !onlineNow(u));
 
         document.getElementById('cat-online-grid').innerHTML = onList.length ? onList.map(u => `
-            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${u.username}</div><div class="person-state online">Online</div></div></div>
+            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="person-name">${escapeHtml(u.username)}</div><div class="person-state online">Online</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No users online.</div>`;
 
         document.getElementById('cat-offline-grid').innerHTML = offList.length ? offList.map(u => `
-            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="offline-stamp">Last online; ${u.lastOnlineDate || "unknown"}</div><div class="person-name">${u.username}</div><div class="person-state">Offline</div></div></div>
+            <div class="person-card" onclick="openProfile('${u.id}')"><div class="avatar-stack"><div class="above-status-pill">${renderStatusBadgeHtml(u)}</div><img class="person-av av-square" src="${u.pfp}" alt="av"></div><div class="person-info"><div class="offline-stamp">Last online; ${escapeHtml(u.lastOnlineDate || "unknown")}</div><div class="person-name">${escapeHtml(u.username)}</div><div class="person-state">Offline</div></div></div>
         `).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No offline users.</div>`;
     }
 
-    function renderDmPeers() {
-        const mutualIds = allUsers.filter(u => areMutualFriends(me?.uid, u.id)).map(u => u.id);
-        const el = document.getElementById('dm-peers');
-        if (!mutualIds.length) {
-            el.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Add mutual friends to chat privately.</div>`;
-            return;
-        }
-        el.innerHTML = mutualIds.map(id => {
-            const u = usersMap[id];
-            if (!u) return "";
-            const col = activeDmPeer === id ? "#ffffff" : getUserColor(id);
-            return `<button class="peer-btn ${activeDmPeer === id ? 'active' : ''}" style="color:${col};" onclick="pickDmPeer('${id}')">${u.username}</button>`;
-        }).join('');
-    }
-
-    window.pickDmPeer = (id) => {
-        activeDmPeer = id;
-        const u = usersMap[id];
-        const titleEl = document.getElementById('dm-peer-title');
-        titleEl.innerText = `Chat with ${u ? u.username : 'Friend'}`;
-        titleEl.style.color = getUserColor(id);
-        renderDmPeers();
-        renderDmLog();
+    /* ================= Unified Chats (Direct Messages + Group Chats) ================= */
+    window.setChatSidebarFilter = (mode, btn) => {
+        chatSidebarFilter = mode;
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderUnifiedChatPeers();
     };
 
-    window.notifyTyping = async () => {
-        if (!me || !activeDmPeer) return;
-        await updateDoc(doc(db, "users", me.uid), { typingTo: activeDmPeer }).catch(() => {});
+    window.toggleGroupCreatorBox = () => {
+        const box = document.getElementById('group-creator-box');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) renderGroupFriendCheckboxes();
     };
-
-    function updateTypingIndicator() {
-        const el = document.getElementById('dm-typing-indicator');
-        if (!activeDmPeer || !usersMap[activeDmPeer]) { el.innerText = ""; return; }
-        el.innerText = usersMap[activeDmPeer].typingTo === me.uid ? `${usersMap[activeDmPeer].username} is typing...` : "";
-    }
-
-    window.onPickDmMedia = async (inp) => {
-        if (!inp.files || !inp.files[0]) return;
-        pendingDmMedia = await compressPhoto(inp.files[0], 720, 0.74);
-        document.getElementById('dm-media-preview').innerText = `Attached: ${inp.files[0].name}`;
-    };
-
-    window.sendDm = async () => {
-        if (!activeDmPeer || !areMutualFriends(me.uid, activeDmPeer)) return;
-        const inp = document.getElementById('dm-input');
-        const text = inp.value.trim();
-        if (!text && !pendingDmMedia) return;
-        await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
-            text, media: pendingDmMedia || "", isNudge: false, timestamp: Date.now(),
-            timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        await updateDoc(doc(db, "users", me.uid), { typingTo: "" });
-        inp.value = "";
-        document.getElementById('dm-file').value = "";
-        document.getElementById('dm-media-preview').innerText = "";
-        pendingDmMedia = "";
-    };
-
-    window.sendNudge = async () => {
-        if (!activeDmPeer || !areMutualFriends(me.uid, activeDmPeer)) return;
-        playNudgeTone();
-        await addDoc(collection(db, "privateMessages"), {
-            fromId: me.uid, toId: activeDmPeer, senderName: meData.username,
-            text: `⚡ ${meData.username} sent a NUDGE! ⚡`, media: "", isNudge: true, timestamp: Date.now(),
-            timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-    };
-
-    function renderDmLog() {
-        const log = document.getElementById('dm-log');
-        if (!activeDmPeer || !areMutualFriends(me?.uid, activeDmPeer)) {
-            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Select a mutual friend to chat.</div>`;
-            return;
-        }
-        const conv = dmList.filter(m => (m.fromId === me.uid && m.toId === activeDmPeer) || (m.fromId === activeDmPeer && m.toId === me.uid));
-        log.innerHTML = conv.length ? conv.map(m => {
-            const col = getUserColor(m.fromId);
-            const isMine = m.fromId === me?.uid;
-            return `
-                <div class="chat-bubble-line ${isMine ? 'mine' : ''}" style="${m.isNudge ? 'background:#fef3c7; font-weight:800;' : ''}">
-                    <strong style="color:${col};">${m.senderName}:</strong> ${m.text || ""}<span class="chat-ts">${m.timeStr}</span>
-                    ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="dm media">` : ""}
-                </div>
-            `;
-        }).join('') : `<div style="font-size:12px; color:var(--text-muted);">No messages yet.</div>`;
-        log.scrollTop = log.scrollHeight;
-    }
 
     function renderGroupFriendCheckboxes() {
         const wrap = document.getElementById('gc-friend-checks');
@@ -3427,7 +4066,7 @@
         wrap.innerHTML = mutuals.map(u => `
             <label style="display:inline-flex; align-items:center; gap:5px; background:#f1f5f9; padding:5px 9px; border-radius:6px; cursor:pointer;">
                 <input type="checkbox" class="gc-member-cb" value="${u.id}">
-                <span>${u.username}</span>
+                <span>${escapeHtml(u.username)}</span>
             </label>
         `).join('');
     }
@@ -3446,60 +4085,201 @@
         });
         document.getElementById('gc-name').value = "";
         document.querySelectorAll('.gc-member-cb').forEach(cb => cb.checked = false);
-        activeGroupId = docRef.id;
+        document.getElementById('group-creator-box').classList.add('hidden');
+        pickChatTarget('group', docRef.id);
     };
 
-    function renderGroupChats() {
-        const listEl = document.getElementById('gc-list');
-        if (!listEl || !me) return;
+    window.leaveActiveGroup = async () => {
+        if (!activeChatTarget || activeChatTarget.type !== 'group' || !me) return;
+        await updateDoc(doc(db, "groupChats", activeChatTarget.id), {
+            members: arrayRemove(me.uid)
+        }).catch(() => {});
+        activeChatTarget = null;
+        renderUnifiedChatPeers();
+        renderUnifiedChatLog();
+    };
+
+    function renderUnifiedChatPeers() {
+        const el = document.getElementById('unified-chat-peers');
+        if (!el || !me) return;
+
+        const mutualIds = allUsers.filter(u => areMutualFriends(me.uid, u.id)).map(u => u.id);
         const myGroups = groupChats.filter(g => (g.members || []).includes(me.uid));
-        listEl.innerHTML = myGroups.length
-            ? myGroups.map(g => `<button class="peer-btn ${activeGroupId === g.id ? 'active' : ''}" onclick="selectGroupChat('${g.id}')">${g.name} (${(g.members || []).length})</button>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted);">No group chats yet.</div>`;
-        renderGroupLog();
+
+        let html = '';
+
+        if (chatSidebarFilter === 'all' || chatSidebarFilter === 'dm') {
+            html += `<div style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin:4px 0 6px;">Direct Messages (${mutualIds.length})</div>`;
+            if (!mutualIds.length) {
+                html += `<div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">Add mutual friends to start chatting.</div>`;
+            } else {
+                html += mutualIds.map(id => {
+                    const u = usersMap[id];
+                    if (!u) return "";
+                    const isAct = activeChatTarget && activeChatTarget.type === 'dm' && activeChatTarget.id === id;
+                    const col = isAct ? "#ffffff" : getUserColor(id);
+                    const on = onlineNow(u);
+                    return `<button class="peer-btn ${isAct ? 'active' : ''}" style="color:${col};" onclick="pickChatTarget('dm', '${id}')"><span>👤 ${escapeHtml(u.username)}</span><span style="font-size:10px; opacity:0.85;">${on ? '●' : ''}</span></button>`;
+                }).join('');
+            }
+        }
+
+        if (chatSidebarFilter === 'all' || chatSidebarFilter === 'group') {
+            html += `<div style="font-size:10.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin:10px 0 6px;">Group Chats (${myGroups.length})</div>`;
+            if (!myGroups.length) {
+                html += `<div style="font-size:11.5px; color:var(--text-muted);">No group chats yet.</div>`;
+            } else {
+                html += myGroups.map(g => {
+                    const isAct = activeChatTarget && activeChatTarget.type === 'group' && activeChatTarget.id === g.id;
+                    return `<button class="peer-btn ${isAct ? 'active' : ''}" onclick="pickChatTarget('group', '${g.id}')"><span>👥 ${escapeHtml(g.name)}</span><span style="font-size:10.5px;">(${(g.members || []).length})</span></button>`;
+                }).join('');
+            }
+        }
+
+        el.innerHTML = html;
     }
 
-    window.selectGroupChat = (groupId) => {
-        activeGroupId = groupId;
-        renderGroupChats();
+    window.pickChatTarget = (type, id) => {
+        activeChatTarget = { type, id };
+        const titleEl = document.getElementById('chat-active-title');
+        const subEl = document.getElementById('chat-active-sub');
+        const nudgeBtn = document.getElementById('chat-nudge-btn');
+        const leaveBtn = document.getElementById('chat-leave-group-btn');
+        const mediaLbl = document.getElementById('chat-media-upload-lbl');
+
+        if (type === 'dm') {
+            const u = usersMap[id];
+            titleEl.innerText = u ? u.username : 'Friend';
+            titleEl.style.color = getUserColor(id);
+            subEl.innerText = u && onlineNow(u) ? "Online • Private Direct Message" : "Private Direct Message";
+            nudgeBtn.classList.remove('hidden');
+            leaveBtn.classList.add('hidden');
+            mediaLbl.classList.remove('hidden');
+        } else {
+            const grp = groupChats.find(g => g.id === id);
+            const memberNames = (grp?.members || []).map(uid => usersMap[uid]?.username || "Member").join(', ');
+            titleEl.innerText = grp ? grp.name : 'Group Chat';
+            titleEl.style.color = 'var(--text-dark)';
+            subEl.innerText = `Group Members: ${memberNames}`;
+            nudgeBtn.classList.add('hidden');
+            leaveBtn.classList.remove('hidden');
+            mediaLbl.classList.add('hidden');
+        }
+
+        renderUnifiedChatPeers();
+        renderUnifiedChatLog();
     };
 
-    window.sendGroupMessage = async () => {
-        if (!activeGroupId || !me) return;
-        const inp = document.getElementById('gc-input');
-        const text = inp.value.trim();
-        if (!text) return;
-        await updateDoc(doc(db, "groupChats", activeGroupId), {
-            messages: arrayUnion({
-                senderId: me.uid,
-                senderName: meData.username,
-                text,
-                timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            }),
-            timestamp: Date.now()
-        });
-        inp.value = "";
+    window.notifyTyping = async () => {
+        if (!me || !activeChatTarget || activeChatTarget.type !== 'dm') return;
+        await updateDoc(doc(db, "users", me.uid), { typingTo: activeChatTarget.id }).catch(() => {});
     };
 
-    function renderGroupLog() {
-        const log = document.getElementById('gc-log');
-        const titleEl = document.getElementById('gc-active-title');
-        if (!log || !titleEl) return;
-        const grp = groupChats.find(g => g.id === activeGroupId);
-        if (!grp) {
-            titleEl.innerText = "Select a group chat";
-            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Choose or create a group chat on the left.</div>`;
+    function updateTypingIndicator() {
+        const el = document.getElementById('dm-typing-indicator');
+        if (!activeChatTarget || activeChatTarget.type !== 'dm' || !usersMap[activeChatTarget.id]) {
+            el.innerText = "";
             return;
         }
-        titleEl.innerText = grp.name;
-        const msgs = grp.messages || [];
-        log.innerHTML = msgs.length
-            ? msgs.map(m => `<div class="chat-bubble-line ${m.senderId === me?.uid ? 'mine' : ''}"><strong style="color:${getUserColor(m.senderId)};">${m.senderName}:</strong> ${m.text}<span class="chat-ts">${m.timeStr || ''}</span></div>`).join('')
-            : `<div style="font-size:12px; color:var(--text-muted);">No messages in this group yet.</div>`;
+        const peer = usersMap[activeChatTarget.id];
+        el.innerText = peer.typingTo === me.uid ? `${peer.username} is typing...` : "";
+    }
+
+    window.onPickDmMedia = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingDmMedia = await compressPhoto(inp.files[0], 720, 0.74);
+        document.getElementById('dm-media-preview').innerText = `Attached: ${inp.files[0].name}`;
+    };
+
+    window.sendUnifiedMessage = async () => {
+        if (!activeChatTarget || !me) return;
+        const inp = document.getElementById('unified-chat-input');
+        const text = inp.value.trim();
+
+        if (activeChatTarget.type === 'dm') {
+            const peerId = activeChatTarget.id;
+            if (!areMutualFriends(me.uid, peerId)) return;
+            if (!text && !pendingDmMedia) return;
+            await addDoc(collection(db, "privateMessages"), {
+                fromId: me.uid, toId: peerId, senderName: meData.username,
+                text, media: pendingDmMedia || "", isNudge: false, timestamp: Date.now(),
+                timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            await updateDoc(doc(db, "users", me.uid), { typingTo: "" });
+            inp.value = "";
+            document.getElementById('dm-file').value = "";
+            document.getElementById('dm-media-preview').innerText = "";
+            pendingDmMedia = "";
+        } else {
+            if (!text) return;
+            await updateDoc(doc(db, "groupChats", activeChatTarget.id), {
+                messages: arrayUnion({
+                    senderId: me.uid,
+                    senderName: meData.username,
+                    text,
+                    timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                }),
+                timestamp: Date.now()
+            });
+            inp.value = "";
+        }
+    };
+
+    window.sendNudge = async () => {
+        if (!activeChatTarget || activeChatTarget.type !== 'dm') return;
+        const peerId = activeChatTarget.id;
+        if (!areMutualFriends(me.uid, peerId)) return;
+        playNudgeTone();
+        await addDoc(collection(db, "privateMessages"), {
+            fromId: me.uid, toId: peerId, senderName: meData.username,
+            text: `⚡ ${meData.username} sent a NUDGE! ⚡`, media: "", isNudge: true, timestamp: Date.now(),
+            timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+    };
+
+    function renderUnifiedChatLog() {
+        const log = document.getElementById('unified-chat-log');
+        if (!log) return;
+
+        if (!activeChatTarget) {
+            log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Select a direct message or group chat from the left sidebar.</div>`;
+            return;
+        }
+
+        if (activeChatTarget.type === 'dm') {
+            const peerId = activeChatTarget.id;
+            if (!areMutualFriends(me?.uid, peerId)) {
+                log.innerHTML = `<div style="font-size:12px; color:var(--text-muted);">Select a mutual friend to chat.</div>`;
+                return;
+            }
+            const conv = dmList.filter(m => (m.fromId === me.uid && m.toId === peerId) || (m.fromId === peerId && m.toId === me.uid));
+            log.innerHTML = conv.length ? conv.map(m => {
+                const col = getUserColor(m.fromId);
+                const isMine = m.fromId === me?.uid;
+                return `
+                    <div class="chat-bubble-line ${isMine ? 'mine' : ''}" style="${m.isNudge ? 'background:#fef3c7; font-weight:800;' : ''}">
+                        <strong style="color:${col};">${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text || "")}<span class="chat-ts">${escapeHtml(m.timeStr)}</span>
+                        ${m.media ? `<img class="chat-media-img" src="${m.media}" alt="dm media">` : ""}
+                    </div>
+                `;
+            }).join('') : `<div style="font-size:12px; color:var(--text-muted);">No messages yet. Say hi!</div>`;
+        } else {
+            const grp = groupChats.find(g => g.id === activeChatTarget.id);
+            const msgs = grp?.messages || [];
+            log.innerHTML = msgs.length
+                ? msgs.map(m => `<div class="chat-bubble-line ${m.senderId === me?.uid ? 'mine' : ''}"><strong style="color:${getUserColor(m.senderId)};">${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text)}<span class="chat-ts">${escapeHtml(m.timeStr || '')}</span></div>`).join('')
+                : `<div style="font-size:12px; color:var(--text-muted);">No messages in this group yet.</div>`;
+        }
         log.scrollTop = log.scrollHeight;
     }
 
-    /* ================= Hangouts (Private/Public, Call Links, Places & Games) ================= */
+    /* ================= Customizable Hangouts (NO Call Links) ================= */
+    window.onPickHangoutCover = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingHangoutCover = await compressPhoto(inp.files[0], 900, 0.74);
+        document.getElementById('ev-cover-lbl').innerText = inp.files[0].name;
+    };
+
     window.setHangoutFilter = (mode, btn) => {
         activeHangoutFilter = mode;
         btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
@@ -3510,128 +4290,284 @@
     window.createEvent = async () => {
         const title = document.getElementById('ev-title').value.trim();
         const privacy = document.getElementById('ev-privacy').value;
-        const place = document.getElementById('ev-place').value;
-        const game = document.getElementById('ev-game').value;
+        const place = document.getElementById('ev-place').value.trim();
+        const activity = document.getElementById('ev-activity').value.trim();
         const when = document.getElementById('ev-when').value.trim();
         const info = document.getElementById('ev-info').value.trim();
+        const accentColor = document.getElementById('ev-accent').value;
+
         if (!title) return;
-        const roomCode = Math.random().toString(36).substring(2, 6).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
-        const callLink = `pqchat.live/call/${roomCode}`;
 
         await addDoc(collection(db, "events"), {
             title,
             privacy,
-            place,
-            game,
-            callLink,
+            place: place || "Custom Lounge",
+            game: activity || "Open Hangout",
+            coverImage: pendingHangoutCover || "",
+            accentColor,
             when: when || "Live Now",
             info: info || "",
             hostId: me.uid,
             host: meData.username,
             going: [me.uid],
+            roomMessages: [],
             timestamp: Date.now()
         });
+
         document.getElementById('ev-title').value = "";
+        document.getElementById('ev-place').value = "";
+        document.getElementById('ev-activity').value = "";
         document.getElementById('ev-when').value = "";
         document.getElementById('ev-info').value = "";
+        document.getElementById('ev-cover-lbl').innerText = "Optional cover image";
+        pendingHangoutCover = "";
     };
 
-    window.toggleRsvp = async (evId) => {
-        const ev = eventsList.find(e => e.id === evId);
+    window.rsvpEvent = async (id) => {
+        const ev = eventsList.find(e => e.id === id);
         if (!ev) return;
-        const g = ev.going || [];
-        await updateDoc(doc(db, "events", evId), { going: g.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid) });
+        const going = ev.going || [];
+        await updateDoc(doc(db, "events", id), { going: going.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid) });
     };
 
-    window.joinHangoutCall = (evId) => {
-        const ev = eventsList.find(e => e.id === evId);
+    window.openHangoutRoom = (id) => {
+        const ev = eventsList.find(e => e.id === id);
         if (!ev) return;
-        activeCallRoom = ev;
-        document.getElementById('active-call-title').innerText = `${ev.title} (${ev.place || 'Lounge'} • ${userPrefs.audioQuality})`;
-        document.getElementById('active-call-link').innerText = ev.callLink || `pqchat.live/call/${ev.id.slice(0, 6)}`;
-        applyUserPrefs();
-        renderEvents();
+        activeHangoutRoomId = id;
+        const panel = document.getElementById('active-hangout-room-panel');
+        panel.classList.remove('hidden');
+        panel.style.borderTopColor = ev.accentColor || 'var(--accent)';
+        document.getElementById('hr-title').innerText = `${ev.title} (${ev.privacy === 'private' ? '🔒 Private' : '🌐 Public'})`;
+        document.getElementById('hr-sub').innerText = `${ev.place || 'Lounge'} • ${ev.game || 'Open Hangout'} • Hosted by ${ev.host}`;
+        renderHangoutRoomLog();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    window.leaveActiveCall = () => {
-        activeCallRoom = null;
-        applyUserPrefs();
-        renderEvents();
+    window.closeHangoutRoom = () => {
+        activeHangoutRoomId = null;
+        document.getElementById('active-hangout-room-panel').classList.add('hidden');
     };
 
-    window.copyCallLink = (linkText) => {
-        if (navigator.clipboard) navigator.clipboard.writeText(linkText).catch(() => {});
-        alert(`Call link copied: ${linkText}`);
+    window.sendHangoutMessage = async () => {
+        if (!activeHangoutRoomId || !me) return;
+        const inp = document.getElementById('hr-chat-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        await updateDoc(doc(db, "events", activeHangoutRoomId), {
+            roomMessages: arrayUnion({
+                senderId: me.uid,
+                senderName: meData.username,
+                text,
+                timeStr: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            })
+        });
+        inp.value = "";
     };
 
-    window.copyCurrentCallLink = () => {
-        if (!activeCallRoom) return;
-        const link = activeCallRoom.callLink || `pqchat.live/call/${activeCallRoom.id.slice(0, 6)}`;
-        copyCallLink(link);
-    };
+    function renderHangoutRoomLog() {
+        const log = document.getElementById('hr-chat-log');
+        if (!log || !activeHangoutRoomId) return;
+        const ev = eventsList.find(e => e.id === activeHangoutRoomId);
+        const msgs = ev?.roomMessages || [];
+        log.innerHTML = msgs.length
+            ? msgs.map(m => `<div class="chat-bubble-line ${m.senderId === me?.uid ? 'mine' : ''}"><strong style="color:${getUserColor(m.senderId)};">${escapeHtml(m.senderName)}:</strong> ${escapeHtml(m.text)}<span class="chat-ts">${escapeHtml(m.timeStr || '')}</span></div>`).join('')
+            : `<div style="font-size:12px; color:var(--text-muted);">Welcome to ${escapeHtml(ev?.title || 'this hangout')}! Say hello in the room chat.</div>`;
+        log.scrollTop = log.scrollHeight;
+    }
 
     function renderEvents() {
         const grid = document.getElementById('events-grid');
-        if (!grid) return;
-        let list = [...eventsList];
+        let list = eventsList.filter(ev => {
+            const isPriv = ev.privacy === 'private';
+            const going = ev.going || [];
+            const isMember = going.includes(me?.uid) || ev.hostId === me?.uid;
+            if (isPriv && !isMember && !areMutualFriends(me?.uid, ev.hostId)) return false;
 
-        // Privacy check: private hangouts visible only to host or invited/joined users
-        list = list.filter(ev => {
-            if (ev.privacy !== 'private') return true;
-            return ev.hostId === me?.uid || (ev.going || []).includes(me?.uid);
+            if (activeHangoutFilter === 'public') return !isPriv;
+            if (activeHangoutFilter === 'private') return isPriv;
+            if (activeHangoutFilter === 'joined') return isMember;
+            return true;
         });
 
-        if (activeHangoutFilter === 'public') list = list.filter(ev => (ev.privacy || 'public') === 'public');
-        if (activeHangoutFilter === 'private') list = list.filter(ev => ev.privacy === 'private');
-        if (activeHangoutFilter === 'games') list = list.filter(ev => ev.game && !ev.game.includes('Chill Radio'));
-        if (activeHangoutFilter === 'places') list = list.filter(ev => !!ev.place);
-
         grid.innerHTML = list.length ? list.map(ev => {
-            const g = ev.going || [];
-            const isPrivate = ev.privacy === 'private';
-            const link = ev.callLink || `pqchat.live/call/${ev.id.slice(0, 6).toUpperCase()}`;
-            const inThisCall = activeCallRoom && activeCallRoom.id === ev.id;
+            const going = ev.going || [];
+            const isG = going.includes(me?.uid);
+            const isPriv = ev.privacy === 'private';
+            const accent = ev.accentColor || '#2563eb';
+            const coverStyle = ev.coverImage ? `background-image:url('${ev.coverImage}');` : `background:${accent};`;
 
             return `
-                <div class="hangout-card-v1" style="${inThisCall ? 'border:2px solid #16a34a;' : ''}">
+                <div class="hangout-card-v1" style="border-top:4px solid ${escapeHtml(accent)};">
                     <div>
+                        <div class="hangout-cover-img" style="${coverStyle}"></div>
                         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
-                            <span style="font-weight:800; font-size:15.5px;">${ev.title}</span>
-                            <span class="tag-pill" style="${isPrivate ? 'background:#fef3c7; color:#b45309;' : 'background:#dcfce7; color:#15803d;'}">${isPrivate ? '🔒 Private' : '🌐 Public'}</span>
+                            <div style="font-weight:800; font-size:15.5px; color:${escapeHtml(accent)};">${escapeHtml(ev.title)}</div>
+                            <span class="tag-pill" style="${isPriv ? 'background:#fef3c7; color:#b45309;' : 'background:#dcfce7; color:#15803d;'}">${isPriv ? '🔒 Private' : '🌐 Public'}</span>
                         </div>
-                        <div style="font-size:11.5px; color:var(--accent); font-weight:700;">${ev.when} • Host: ${ev.host}</div>
-                        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
-                            ${ev.place ? `<span class="tag-pill">📍 ${ev.place}</span>` : ''}
-                            ${ev.game ? `<span class="tag-pill">🎮 ${ev.game}</span>` : ''}
-                        </div>
-                        ${ev.info ? `<p style="font-size:12px; color:var(--text-muted); margin-top:6px;">${ev.info}</p>` : ''}
+                        <div style="font-size:12px; font-weight:700; margin-bottom:3px;">📍 ${escapeHtml(ev.place || "Custom Lounge")} • ✨ ${escapeHtml(ev.game || "Open Hangout")}</div>
+                        <div style="font-size:11.5px; color:var(--text-muted);">🕒 ${escapeHtml(ev.when)} • Host: ${escapeHtml(ev.host)}</div>
+                        ${ev.info ? `<p style="font-size:12px; margin-top:6px;">${escapeHtml(ev.info)}</p>` : ""}
                     </div>
-                    <div>
-                        <div class="call-link-pill" style="margin-bottom:8px;">
-                            <span>🔗 ${link}</span>
-                            <button class="chip-btn" style="padding:2px 7px; font-size:10.5px;" onclick="copyCallLink('${link}')">Copy</button>
-                        </div>
-                        <div style="display:flex; gap:7px; flex-wrap:wrap;">
-                            <button class="btn-g" onclick="toggleRsvp('${ev.id}')">${g.includes(me.uid) ? '✓ Joined' : 'RSVP'} (${g.length})</button>
-                            ${inThisCall
-                                ? `<button class="btn-r" onclick="leaveActiveCall()">Leave Call</button>`
-                                : `<button class="btn-p" onclick="joinHangoutCall('${ev.id}')">📞 Join Call</button>`}
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; border-top:1px solid #f1f5f9; padding-top:8px;">
+                        <button class="${isG ? 'chip-btn' : 'btn-g'}" onclick="rsvpEvent('${ev.id}')">${isG ? `✓ Joined (${going.length})` : `Join (${going.length})`}</button>
+                        <button class="btn-p" onclick="openHangoutRoom('${ev.id}')">💬 Enter Room</button>
+                    </div>
+                </div>
+            `;
+        }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangout spaces match this filter yet. Create one above!</div>`;
+    }
+
+    /* ================= HTML5 Games Arcade ================= */
+    window.toggleGameUploadPanel = () => {
+        document.getElementById('game-upload-panel').classList.toggle('hidden');
+    };
+
+    window.onPickGameHtmlFile = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        const txt = await readFileAsText(inp.files[0]);
+        document.getElementById('g-code').value = txt;
+        document.getElementById('g-file-lbl').innerText = inp.files[0].name;
+    };
+
+    window.onPickGameThumbFile = async (inp) => {
+        if (!inp.files || !inp.files[0]) return;
+        pendingGameThumb = await compressPhoto(inp.files[0], 640, 0.76);
+        document.getElementById('g-thumb-lbl').innerText = inp.files[0].name;
+    };
+
+    window.publishHtmlGame = async () => {
+        const title = document.getElementById('g-title').value.trim();
+        const genre = document.getElementById('g-genre').value;
+        const desc = document.getElementById('g-desc').value.trim();
+        const htmlCode = document.getElementById('g-code').value.trim();
+        const errEl = document.getElementById('g-err');
+
+        if (!title) { errEl.innerText = "Enter a game title first."; return; }
+        if (!htmlCode) { errEl.innerText = "Upload an .html file or paste your HTML5 game code."; return; }
+        if (htmlCode.length > 750000) { errEl.innerText = "HTML game file is too large (max ~750 KB)."; return; }
+        errEl.innerText = "";
+
+        const thumb = pendingGameThumb || generateDefaultThumbDataUrl(title, genre + " Game");
+
+        await addDoc(collection(db, "pqGames"), {
+            title,
+            genre,
+            description: desc || "Community HTML5 game",
+            htmlCode,
+            thumbnail: thumb,
+            authorId: me.uid,
+            authorName: meData.username,
+            likes: [],
+            plays: 0,
+            timestamp: Date.now(),
+            dateStr: new Date().toLocaleDateString('en-GB')
+        });
+
+        document.getElementById('g-title').value = "";
+        document.getElementById('g-desc').value = "";
+        document.getElementById('g-code').value = "";
+        document.getElementById('g-file-lbl').innerText = "Or paste HTML code below";
+        document.getElementById('g-thumb-lbl').innerText = "Auto-generated if empty";
+        pendingGameThumb = "";
+        document.getElementById('game-upload-panel').classList.add('hidden');
+    };
+
+    window.playHtmlGame = async (gameId) => {
+        const g = gamesList.find(x => x.id === gameId);
+        if (!g) return;
+        activeGameId = gameId;
+
+        await updateDoc(doc(db, "pqGames", gameId), { plays: increment(1) }).catch(() => {});
+
+        const panel = document.getElementById('active-game-player-panel');
+        panel.classList.remove('hidden');
+        document.getElementById('gp-title').innerText = `🕹️ ${g.title}`;
+        document.getElementById('gp-meta').innerText = `${g.genre} • Created by ${g.authorName} • ${(g.plays || 0) + 1} plays`;
+
+        const frame = document.getElementById('gp-iframe');
+        frame.srcdoc = g.htmlCode;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.reloadActiveGame = () => {
+        if (!activeGameId) return;
+        const g = gamesList.find(x => x.id === activeGameId);
+        if (!g) return;
+        const frame = document.getElementById('gp-iframe');
+        frame.srcdoc = g.htmlCode;
+    };
+
+    window.closeGamePlayer = () => {
+        activeGameId = null;
+        const panel = document.getElementById('active-game-player-panel');
+        panel.classList.add('hidden');
+        document.getElementById('gp-iframe').srcdoc = "";
+    };
+
+    window.toggleLikeGame = async (gameId) => {
+        const g = gamesList.find(x => x.id === gameId);
+        if (!g || !me) return;
+        const likes = g.likes || [];
+        await updateDoc(doc(db, "pqGames", gameId), {
+            likes: likes.includes(me.uid) ? arrayRemove(me.uid) : arrayUnion(me.uid)
+        });
+    };
+
+    function renderGamesGrid() {
+        const grid = document.getElementById('games-arcade-grid');
+        if (!grid) return;
+
+        if (!gamesList.length) {
+            grid.innerHTML = `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No HTML5 games uploaded yet. Click <strong>+ Upload HTML5 Game</strong> to share your own single-file HTML5 game!</div>`;
+            return;
+        }
+
+        grid.innerHTML = gamesList.map(g => {
+            const likes = g.likes || [];
+            const isLiked = likes.includes(me?.uid);
+            const thumb = g.thumbnail || generateDefaultThumbDataUrl(g.title, g.genre);
+            return `
+                <div class="media-card-v1">
+                    <div class="media-thumb-wrap" onclick="playHtmlGame('${g.id}')">
+                        <img src="${thumb}" alt="${escapeHtml(g.title)}">
+                        <span class="media-dur-badge">HTML5 • ${escapeHtml(g.genre || 'Arcade')}</span>
+                    </div>
+                    <div class="media-card-body">
+                        <div style="font-weight:800; font-size:14.5px; cursor:pointer;" onclick="playHtmlGame('${g.id}')">${escapeHtml(g.title)}</div>
+                        <div style="font-size:11.5px; color:var(--text-muted);">By <strong>${escapeHtml(g.authorName)}</strong> • ${g.plays || 0} plays</div>
+                        <p style="font-size:12px; color:#334155;">${escapeHtml(g.description || '')}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:7px; border-top:1px solid #f1f5f9;">
+                            <button class="act-btn ${isLiked ? 'on' : ''}" onclick="toggleLikeGame('${g.id}')">👍 ${likes.length}</button>
+                            <button class="btn-g" onclick="playHtmlGame('${g.id}')">▶ Play Game</button>
                         </div>
                     </div>
                 </div>
             `;
-        }).join('') : `<div class="panel" style="grid-column:1/-1; color:var(--text-muted);">No hangouts in this category yet. Create one above!</div>`;
+        }).join('');
     }
 
-    window.goTab = (name, btn) => {
+    /* ================= Tab Navigation ================= */
+    window.goTab = (tab, btn) => {
+        if (tab === 'profile') {
+            openMyProfile(btn);
+            return;
+        }
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
-        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-groups', 'tab-events', 'tab-profile', 'tab-active'].forEach(id => {
+        ['tab-home', 'tab-media', 'tab-forums', 'tab-friends', 'tab-chat', 'tab-events', 'tab-games', 'tab-profile', 'tab-active'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
-        document.getElementById(`tab-${name}`).classList.remove('hidden');
-        if (name === 'media') renderMediaFeed();
-        if (name === 'groups') { renderGroupFriendCheckboxes(); renderGroupChats(); }
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        if (tab === 'forums') openForum(null);
+        if (tab === 'media') {
+            renderMediaFeed();
+            if (activeMediaSubTab === 'clips') renderVideoCarousel();
+        }
+        if (tab === 'chat') {
+            renderUnifiedChatPeers();
+            renderUnifiedChatLog();
+        }
+        if (tab === 'games') renderGamesGrid();
     };
 </script>
 </body>
